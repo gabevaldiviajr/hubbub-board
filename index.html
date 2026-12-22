@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF8EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1814" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Hubbub Web Companion: a relative's shared family board, right in the browser. No app, no account.">
+<!-- A live link carries its key and share token in the address; never pass that along. -->
+<meta name="referrer" content="no-referrer">
+<title>Grandma Rose's Family Board · Hubbub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B2%3C/text%3E%3C/svg%3E">
+<style>
+  /* Hubbub's palette, straight from HubbubTheme.swift: warm paper, crayon-box member colors. */
+  :root {
+    --paper: #FFF8EC;
+    --card: #FFFFFF;
+    --sunken: #F6ECDB;
+    --ink: #2B2118;
+    --ink-soft: #6B5D4F;
+    --hairline: #EADFCB;
+    --brand: #FF5A5F;
+    --on-brand: #2B2118;
+    --dot: rgba(43, 33, 24, 0.075);
+    --shadow: rgba(43, 33, 24, 0.16);
+
+    --coral-solid: #FF6B5E;     --coral-tint: #FFE4DF;     --coral-on: #2B2118;
+    --sunflower-solid: #FFC13B; --sunflower-tint: #FFF2CC; --sunflower-on: #2B2118;
+    --mint-solid: #34C9A3;      --mint-tint: #D9F6EC;      --mint-on: #2B2118;
+    --blueberry-solid: #3F6BE8; --blueberry-tint: #E0E9FF; --blueberry-on: #FFFFFF;
+    --grape-solid: #8355EE;     --grape-tint: #ECE2FF;     --grape-on: #FFFFFF;
+    --bubblegum-solid: #FF7DB4; --bubblegum-tint: #FFE2EE; --bubblegum-on: #2B2118;
+    --caramel-solid: #C98A4B;   --caramel-tint: #F7E8D6;   --caramel-on: #2B2118;
+
+    --radius-card: 22px;
+    --radius-chip: 14px;
+    --rounded: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+    --handwritten: "Noteworthy", "Bradley Hand", "Segoe Print", "Chalkboard SE", "Comic Sans MS", cursive;
+
+    /* A circle whose radius rides a sine wave: the same bottle-cap edge as ScallopedBadgeShape. */
+    --scallop: polygon(50.0% 0.0%,52.6% 0.3%,55.1% 1.3%,57.5% 2.6%,59.8% 4.0%,62.0% 5.3%,64.2% 6.3%,66.6% 6.8%,69.1% 7.1%,71.8% 7.2%,74.5% 7.6%,77.1% 8.3%,79.4% 9.5%,81.3% 11.4%,82.8% 13.6%,83.9% 16.1%,84.9% 18.6%,86.0% 20.9%,87.2% 23.0%,88.8% 24.8%,90.7% 26.5%,92.8% 28.2%,94.8% 30.1%,96.4% 32.2%,97.6% 34.5%,98.0% 37.1%,97.9% 39.8%,97.4% 42.5%,96.7% 45.1%,96.2% 47.6%,96.0% 50.0%,96.2% 52.4%,96.7% 54.9%,97.4% 57.5%,97.9% 60.2%,98.0% 62.9%,97.6% 65.5%,96.4% 67.8%,94.8% 69.9%,92.8% 71.8%,90.7% 73.5%,88.8% 75.2%,87.2% 77.0%,86.0% 79.1%,84.9% 81.4%,83.9% 83.9%,82.8% 86.4%,81.3% 88.6%,79.4% 90.5%,77.1% 91.7%,74.5% 92.4%,71.8% 92.8%,69.1% 92.9%,66.6% 93.2%,64.2% 93.7%,62.0% 94.7%,59.8% 96.0%,57.5% 97.4%,55.1% 98.7%,52.6% 99.7%,50.0% 100.0%,47.4% 99.7%,44.9% 98.7%,42.5% 97.4%,40.2% 96.0%,38.0% 94.7%,35.8% 93.7%,33.4% 93.2%,30.9% 92.9%,28.2% 92.8%,25.5% 92.4%,22.9% 91.7%,20.6% 90.5%,18.7% 88.6%,17.2% 86.4%,16.1% 83.9%,15.1% 81.4%,14.0% 79.1%,12.8% 77.0%,11.2% 75.2%,9.3% 73.5%,7.2% 71.8%,5.2% 69.9%,3.6% 67.8%,2.4% 65.5%,2.0% 62.9%,2.1% 60.2%,2.6% 57.5%,3.3% 54.9%,3.8% 52.4%,4.0% 50.0%,3.8% 47.6%,3.3% 45.1%,2.6% 42.5%,2.1% 39.8%,2.0% 37.1%,2.4% 34.5%,3.6% 32.2%,5.2% 30.1%,7.2% 28.2%,9.3% 26.5%,11.2% 24.8%,12.8% 23.0%,14.0% 20.9%,15.1% 18.6%,16.1% 16.1%,17.2% 13.6%,18.7% 11.4%,20.6% 9.5%,22.9% 8.3%,25.5% 7.6%,28.2% 7.2%,30.9% 7.1%,33.4% 6.8%,35.8% 6.3%,38.0% 5.3%,40.2% 4.0%,42.5% 2.6%,44.9% 1.3%,47.4% 0.3%);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #1C1814;
+      --card: #2A241E;
+      --sunken: #231E19;
+      --ink: #FBF3E6;
+      --ink-soft: #BDAF9E;
+      --hairline: #3A322A;
+      --brand: #FF7A7E;
+      --on-brand: #1C1814;
+      --dot: rgba(251, 243, 230, 0.06);
+      --shadow: rgba(0, 0, 0, 0.5);
+
+      --coral-solid: #FF8B7E;     --coral-tint: #4A2A26;     --coral-on: #1C1814;
+      --sunflower-solid: #FFD166; --sunflower-tint: #4A3C17; --sunflower-on: #1C1814;
+      --mint-solid: #5FDDBB;      --mint-tint: #1B3F35;      --mint-on: #1C1814;
+      --blueberry-solid: #86A6FA; --blueberry-tint: #222F52; --blueberry-on: #1C1814;
+      --grape-solid: #B79AF8;     --grape-tint: #35284F;     --grape-on: #1C1814;
+      --bubblegum-solid: #FF9DC8; --bubblegum-tint: #4B2437; --bubblegum-on: #1C1814;
+      --caramel-solid: #DDA872;   --caramel-tint: #41301F;   --caramel-on: #1C1814;
+    }
+  }
+
+  .t-coral     { --solid: var(--coral-solid);     --tint: var(--coral-tint);     --on: var(--coral-on); }
+  .t-sunflower { --solid: var(--sunflower-solid); --tint: var(--sunflower-tint); --on: var(--sunflower-on); }
+  .t-mint      { --solid: var(--mint-solid);      --tint: var(--mint-tint);      --on: var(--mint-on); }
+  .t-blueberry { --solid: var(--blueberry-solid); --tint: var(--blueberry-tint); --on: var(--blueberry-on); }
+  .t-grape     { --solid: var(--grape-solid);     --tint: var(--grape-tint);     --on: var(--grape-on); }
+  .t-bubblegum { --solid: var(--bubblegum-solid); --tint: var(--bubblegum-tint); --on: var(--bubblegum-on); }
+  .t-caramel   { --solid: var(--caramel-solid);   --tint: var(--caramel-tint);   --on: var(--caramel-on); }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: var(--ink);
+    font: 500 1rem/1.45 var(--rounded);
+    background-color: var(--paper);
+    /* The sketchbook's staggered dot grid. */
+    background-image:
+      radial-gradient(circle, var(--dot) 0.9px, transparent 1.3px),
+      radial-gradient(circle, var(--dot) 0.9px, transparent 1.3px);
+    background-size: 28px 28px;
+    background-position: 7px 7px, 21px 21px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px max(18px, env(safe-area-inset-right)) 64px max(18px, env(safe-area-inset-left));
+  }
+
+  h1, h2, h3, h4, p { margin: 0; }
+  button { font: inherit; color: inherit; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  :focus-visible { outline: 3px solid var(--blueberry-solid); outline-offset: 3px; }
+
+  /* ---------- Scalloped sticker badge ---------- */
+  .sticker {
+    --size: 56px;
+    position: relative;
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    filter: drop-shadow(0 2px 3px var(--shadow));
+  }
+  .sticker::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--card);
+    -webkit-clip-path: var(--scallop);
+    clip-path: var(--scallop);
+  }
+  .sticker__face {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 88%;
+    height: 88%;
+    background: var(--tint);
+    -webkit-clip-path: var(--scallop);
+    clip-path: var(--scallop);
+    font-size: calc(var(--size) * 0.46);
+    line-height: 1;
+  }
+
+  /* ---------- Header ---------- */
+  .masthead {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 6px;
+  }
+  .masthead .sticker { --size: 76px; transform: rotate(-7deg); }
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  h1 {
+    font-size: clamp(1.75rem, 6.4vw, 2.5rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  .masthead p.sub {
+    margin-top: 4px;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+
+  .note {
+    margin: 18px 0 0;
+    padding: 12px 16px;
+    font-family: var(--handwritten);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+    background: linear-gradient(135deg, var(--sunflower-tint), var(--bubblegum-tint));
+    border: 1.5px dashed var(--ink-soft);
+    border: 1.5px dashed color-mix(in srgb, var(--ink-soft) 45%, transparent);
+    border-radius: var(--radius-card);
+  }
+
+  /* ---------- Sections ---------- */
+  section { margin-top: 34px; }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .section-head h2 { font-size: 1.4rem; font-weight: 800; }
+  .section-head .emoji { font-size: 1.25rem; }
+  .section-head .count {
+    margin-left: auto;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--sunken);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* ---------- Filter chips ---------- */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 0;
+    border: 0;
+  }
+  .filters legend { padding: 0; margin-bottom: 8px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 5px 16px 5px 6px;
+    font-weight: 800;
+    font-size: 0.98rem;
+    color: var(--ink);
+    background: var(--card);
+    border: 2px solid var(--hairline);
+    border-radius: 999px;
+    box-shadow: 0 2px 5px var(--shadow);
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.3, 1.5, 0.6, 1), background-color 0.18s, border-color 0.18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .chip__avatar {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+    line-height: 1;
+    background: var(--tint);
+    border: 2.5px solid var(--card);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1.5px var(--solid);
+  }
+  .chip:active { transform: scale(0.94) rotate(-2deg); }
+  .chip[aria-pressed="true"] {
+    color: var(--on);
+    background: var(--solid);
+    border-color: var(--card);
+  }
+  .chip[aria-pressed="true"] .chip__avatar { box-shadow: none; }
+
+  /* ---------- Countdown tiles ---------- */
+  .countdowns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .countdown {
+    position: relative;
+    padding: 26px 8px 14px;
+    text-align: center;
+    background: var(--tint);
+    border: 3px solid var(--card);
+    border-radius: var(--radius-card);
+    box-shadow: 0 3px 8px var(--shadow);
+  }
+  .countdown:nth-child(odd) { transform: rotate(-1.6deg); }
+  .countdown:nth-child(even) { transform: rotate(1.6deg); }
+  .countdown .sticker { --size: 42px; position: absolute; top: -16px; right: -8px; transform: rotate(10deg); }
+  .countdown__days {
+    display: block;
+    font-size: clamp(2.4rem, 11vw, 3rem);
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .countdown__unit {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--ink-soft);
+  }
+  .countdown__title {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--handwritten);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .countdown__date { display: block; margin-top: 2px; font-size: 0.8rem; color: var(--ink-soft); }
+
+  /* ---------- Events ---------- */
+  .day { margin-top: 20px; }
+  .day:first-child { margin-top: 0; }
+  .day__label {
+    display: inline-block;
+    margin: 0 0 10px 2px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--sunken);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+  }
+  .day__label.is-today { color: var(--on-brand); background: var(--brand); border-color: var(--card); }
+  .day__events { display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; }
+
+  .event {
+    position: relative;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+    box-shadow: 0 3px 8px var(--shadow);
+    box-shadow: 0 3px 8px color-mix(in srgb, var(--shadow) 60%, transparent);
+    overflow: hidden;
+  }
+  /* The member's color runs down the edge, like the event cards in the app. */
+  .event::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 6px;
+    background: var(--solid);
+  }
+  .event__top { display: flex; align-items: flex-start; gap: 12px; padding-left: 4px; }
+  .event__top .sticker { --size: 54px; transform: rotate(-6deg); }
+  .event__body { min-width: 0; flex: 1; }
+  .event__title { font-size: 1.12rem; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+  .event__time {
+    margin-top: 2px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .event__place { margin-top: 1px; font-size: 0.9rem; color: var(--ink-soft); }
+  .big-flag {
+    flex: none;
+    align-self: flex-start;
+    padding: 3px 9px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sunflower-on);
+    background: var(--sunflower-solid);
+    border: 2px solid var(--card);
+    border-radius: 999px;
+    box-shadow: 0 1px 3px var(--shadow);
+    transform: rotate(4deg);
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0 0 0 4px; list-style: none; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--tint, var(--sunken));
+    border: 1.5px solid var(--solid, var(--hairline));
+    border-radius: 999px;
+  }
+
+  .rsvp { margin: 14px 0 0; padding: 12px 0 0 4px; border: 0; border-top: 1px dashed var(--hairline); min-width: 0; }
+  .rsvp legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .rsvp__options { clear: both; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .rsvp__btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 60px;
+    padding: 8px 6px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--ink);
+    background: var(--sunken);
+    border: 2px solid var(--hairline);
+    border-radius: var(--radius-chip);
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.3, 1.5, 0.6, 1), background-color 0.18s, border-color 0.18s, box-shadow 0.18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .rsvp__btn .emoji { font-size: 1.35rem; line-height: 1; transition: transform 0.25s cubic-bezier(0.3, 1.7, 0.6, 1); }
+  .rsvp__btn:active { transform: scale(0.95); }
+  .rsvp__btn[aria-pressed="true"] {
+    color: var(--on);
+    background: var(--solid);
+    border-color: var(--card);
+    box-shadow: 0 0 0 2px var(--solid), 0 3px 7px var(--shadow);
+  }
+  .rsvp__btn[aria-pressed="true"] .emoji { transform: scale(1.25) rotate(-8deg); }
+  .rsvp__status { margin-top: 8px; font-size: 0.86rem; font-weight: 700; color: var(--ink-soft); min-height: 1.3em; }
+  .rsvp__status.is-set { font-family: var(--handwritten); font-size: 1rem; color: var(--ink); }
+
+  .empty {
+    padding: 22px 16px;
+    text-align: center;
+    color: var(--ink-soft);
+    background: var(--sunken);
+    background: color-mix(in srgb, var(--sunken) 60%, transparent);
+    border: 1.5px dashed var(--ink-soft);
+    border: 1.5px dashed color-mix(in srgb, var(--ink-soft) 45%, transparent);
+    border-radius: var(--radius-card);
+  }
+  .empty strong { display: block; color: var(--ink); font-size: 1.05rem; }
+  .empty .emoji { display: block; font-size: 2rem; }
+
+  /* ---------- Actions & footer ---------- */
+  .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 30px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 10px 18px;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--sunken);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.3, 1.5, 0.6, 1), opacity 0.18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(0.95); }
+  .btn--primary {
+    color: var(--mint-on);
+    background: var(--mint-solid);
+    border: 2.5px solid var(--card);
+    box-shadow: 0 2px 6px var(--shadow);
+  }
+  .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+  .hint { margin-top: 10px; font-size: 0.86rem; color: var(--ink-soft); text-align: center; }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--hairline);
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  footer strong { color: var(--ink); }
+
+  /* ---------- Live board (opened with ?url=&key=&token=) ---------- */
+  [hidden] { display: none !important; }
+
+  /* The sample family stays out of sight until the real board arrives, or if it can't. */
+  .is-loading header, .is-loading footer,
+  .is-loading main > :not(#live-status), .is-error main > :not(#live-status),
+  .is-error .masthead .sub, .is-error .note { display: none; }
+
+  .live-dot {
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-right: 0.45em;
+    vertical-align: 0.05em;
+    background: var(--mint-solid);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--mint-tint);
+  }
+
+  .status-card { margin-top: 26px; }
+  .status-card .btn { margin-top: 14px; }
+  .spinner {
+    display: block;
+    width: 34px;
+    height: 34px;
+    margin: 0 auto 10px;
+    border: 4px solid var(--hairline);
+    border-top-color: var(--brand);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .rsvp__btn[disabled] { opacity: 0.6; cursor: progress; }
+  .rsvp__feedback { min-height: 0; margin-top: 6px; }
+  .rsvp__feedback:empty { display: none; }
+  .saved-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 13px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--mint-on);
+    background: var(--mint-solid);
+    border: 2px solid var(--card);
+    border-radius: 999px;
+    box-shadow: 0 1px 4px var(--shadow);
+    animation: pop 0.32s cubic-bezier(0.3, 1.6, 0.6, 1);
+  }
+  .saved-pill.is-saving { color: var(--ink-soft); background: var(--sunken); border-color: var(--hairline); box-shadow: none; animation: none; }
+  .saved-pill.is-error { color: var(--ink); background: var(--coral-tint); border-color: var(--coral-solid); box-shadow: none; }
+  @keyframes pop { from { transform: scale(0.7); opacity: 0; } }
+
+  .dinners { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+  .dinners .pill { padding: 7px 13px; font-size: 0.92rem; }
+  .fridge-notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .fridge-note {
+    padding: 14px;
+    font-family: var(--handwritten);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    background: var(--tint);
+    border: 3px solid var(--card);
+    border-radius: var(--radius-chip);
+    box-shadow: 0 3px 8px var(--shadow);
+  }
+  .fridge-note:nth-child(odd) { transform: rotate(-1.2deg); }
+  .fridge-note:nth-child(even) { transform: rotate(1.2deg); }
+
+  /* ---------- Shared photos ---------- */
+  .photos, .lightbox {
+    /* Photo paper stays photo paper in the dark, just a touch dimmer. */
+    --photo-paper: #FFFFFF;
+    --photo-ink: #2B2118;
+    --photo-ink-soft: #6B5D4F;
+  }
+  @media (prefers-color-scheme: dark) {
+    .photos, .lightbox { --photo-paper: #F1E8D8; --photo-ink-soft: #5C4F42; }
+  }
+  .photos {
+    display: flex;
+    gap: 18px;
+    /* Room for the tape, the tilt and the shadow inside the scrolling strip. */
+    margin: -4px -18px 0;
+    padding: 16px 22px 18px;
+    overflow-x: auto;
+    list-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .photos > li { flex: none; }
+  .photos > li:nth-child(odd) { transform: rotate(-2deg); }
+  .photos > li:nth-child(even) { transform: rotate(1.6deg); }
+  .polaroid {
+    position: relative;
+    display: block;
+    width: 180px;
+    padding: 10px 10px 14px;
+    text-align: left;
+    color: var(--photo-ink);
+    background: var(--photo-paper);
+    border: 0;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px var(--shadow);
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.3, 1.5, 0.6, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .polaroid:active { transform: scale(0.96); }
+  .polaroid[aria-disabled="true"] { cursor: progress; }
+  .polaroid::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: calc(50% - 29px);
+    width: 58px;
+    height: 18px;
+    background: var(--solid);
+    border-radius: 2px;
+    opacity: 0.75;
+    transform: rotate(-4deg);
+  }
+  .polaroid__window {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 6px;
+    width: 160px;
+    height: 160px;
+    padding: 0;
+    overflow: hidden;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--ink);
+    background: var(--tint);
+    border-radius: 3px;
+  }
+  .polaroid__window .emoji { font-size: 2.6rem; line-height: 1; }
+  .polaroid__window img { display: block; width: 160px; height: 160px; object-fit: cover; }
+  .polaroid__caption, .polaroid__event {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  .polaroid__caption { margin-top: 10px; font-family: var(--handwritten); font-size: 1.05rem; font-weight: 700; line-height: 1.4; padding-bottom: 2px; }
+  .polaroid__event { margin-top: 4px; font-size: 0.8rem; font-weight: 700; line-height: 1.3; color: var(--photo-ink-soft); }
+
+  .lightbox {
+    width: calc(100% - 32px);
+    max-width: 640px;
+    max-height: calc(100% - 32px);
+    margin: auto;
+    padding: 14px;
+    overflow: auto;
+    color: var(--photo-ink);
+    background: var(--photo-paper);
+    border: 0;
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+  /* Browsers without modal dialogs still get the photo pinned over the page. */
+  .lightbox[open] { position: fixed; inset: 0; z-index: 10; }
+  .lightbox:not([open]) { display: none; }
+  .lightbox::backdrop { background: rgba(28, 24, 20, 0.78); }
+  .lightbox img { display: block; max-width: 100%; max-height: 66vh; margin: 0 auto; border-radius: 4px; }
+  .lightbox h3 { margin-top: 14px; font-family: var(--handwritten); font-size: 1.35rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .lightbox p { margin-top: 4px; font-size: 0.92rem; font-weight: 700; color: var(--photo-ink-soft); overflow-wrap: anywhere; }
+  .lightbox .btn { width: 100%; margin-top: 14px; color: var(--mint-on); }
+
+  @media (max-width: 380px) {
+    .rsvp__btn { font-size: 0.78rem; padding: 8px 3px; }
+    .masthead .sticker { --size: 62px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .countdown, .masthead .sticker, .event__top .sticker, .big-flag, .fridge-note, .photos > li { transform: none !important; }
+  }
+
+  /* ---------- Print: one tidy page for the real fridge ---------- */
+  @media print {
+    :root {
+      --paper: #FFFFFF; --card: #FFFFFF; --sunken: #F6ECDB; --ink: #2B2118; --ink-soft: #6B5D4F;
+      --hairline: #EADFCB; --brand: #FF5A5F; --on-brand: #2B2118; --shadow: transparent; --dot: transparent;
+      --coral-solid: #FF6B5E;     --coral-tint: #FFE4DF;     --coral-on: #2B2118;
+      --sunflower-solid: #FFC13B; --sunflower-tint: #FFF2CC; --sunflower-on: #2B2118;
+      --mint-solid: #34C9A3;      --mint-tint: #D9F6EC;      --mint-on: #2B2118;
+      --blueberry-solid: #3F6BE8; --blueberry-tint: #E0E9FF; --blueberry-on: #FFFFFF;
+      --grape-solid: #8355EE;     --grape-tint: #ECE2FF;     --grape-on: #FFFFFF;
+      --bubblegum-solid: #FF7DB4; --bubblegum-tint: #FFE2EE; --bubblegum-on: #2B2118;
+      --caramel-solid: #C98A4B;   --caramel-tint: #F7E8D6;   --caramel-on: #2B2118;
+    }
+    body { background: #FFFFFF; font-size: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .wrap { max-width: none; padding: 0; }
+    .filters, .actions, .hint, .note, .rsvp__feedback, #live-status, .rsvp__btn:not([aria-pressed="true"]) { display: none !important; }
+    .rsvp__options { display: block; }
+    .rsvp__btn[aria-pressed="true"] { display: inline-flex; flex-direction: row; gap: 6px; min-height: 0; padding: 4px 12px; box-shadow: none; }
+    .rsvp__status { display: none; }
+    .rsvp:not(:has([aria-pressed="true"])) { display: none; }
+    section { margin-top: 20px; }
+    .event, .countdown, .day__label, .fridge-note { break-inside: avoid; page-break-inside: avoid; }
+    .fridge-note { transform: none !important; }
+    .day__label { break-after: avoid; page-break-after: avoid; }
+    .countdown { transform: none !important; }
+    .day__events { grid-template-columns: 1fr 1fr; gap: 10px; }
+    /* Only photos that finished loading make it onto paper. */
+    .lightbox, .photos > li:not(.is-ready), #photos-section:not(:has(.is-ready)) { display: none !important; }
+    .photos { --photo-paper: #FFFFFF; --photo-ink-soft: #6B5D4F; flex-wrap: wrap; overflow: visible; margin: 0; padding: 12px 0 0; }
+    .photos > li { transform: none !important; break-inside: avoid; page-break-inside: avoid; }
+    .polaroid { border: 1px solid var(--hairline); }
+    @page { margin: 14mm; }
+  }
+</style>
+<script>
+  // A live link must never flash the sample family, so hide the board before the first paint.
+  if (/[?&#](url|key|token)=/.test(window.location.search + window.location.hash)) {
+    document.documentElement.className = "is-live is-loading";
+  }
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="masthead">
+      <span class="sticker t-bubblegum" id="board-sticker" aria-hidden="true"><span class="sticker__face">👵</span></span>
+      <div>
+        <p class="eyebrow" id="board-eyebrow">Hubbub · Web Companion</p>
+        <h1 id="board-title">Grandma Rose's Family Board</h1>
+        <p class="sub" id="board-sub">Shared with you by The&nbsp;Marlowes&nbsp;💛</p>
+      </div>
+    </div>
+    <p class="note" id="board-note">You're following Mia &amp; Theo. School, sports, music and birthdays land here, plus anything the family shares with the whole circle. No app needed!</p>
+  </header>
+
+  <main>
+    <!-- Live boards report here while they load, and if a link stops working. -->
+    <div class="empty status-card" id="live-status" role="status" aria-live="polite" hidden></div>
+
+    <fieldset class="filters" id="filters">
+      <legend>Whose plans?</legend>
+      <!-- Filter chips are rendered by the script below. -->
+    </fieldset>
+
+    <section aria-labelledby="countdowns-title" id="countdowns-section">
+      <div class="section-head">
+        <span class="emoji" aria-hidden="true">⏳</span>
+        <h2 id="countdowns-title">Countdowns</h2>
+      </div>
+      <ul class="countdowns" id="countdowns"></ul>
+    </section>
+
+    <section aria-labelledby="events-title">
+      <div class="section-head">
+        <span class="emoji" aria-hidden="true">🗓️</span>
+        <h2 id="events-title">Coming Up</h2>
+        <span class="count" id="rsvp-count" aria-live="polite"></span>
+      </div>
+      <div id="events"></div>
+    </section>
+
+    <!-- Only on live boards, when an event shared with this relative has photos. -->
+    <section aria-labelledby="photos-title" id="photos-section" hidden>
+      <div class="section-head">
+        <span class="emoji" aria-hidden="true">📸</span>
+        <h2 id="photos-title">Shared Photo Memories</h2>
+      </div>
+      <ul class="photos" id="photos"></ul>
+    </section>
+
+    <!-- Only on live boards, and only when the family shares them with this relative. -->
+    <section aria-labelledby="dinners-title" id="dinners-section" hidden>
+      <div class="section-head">
+        <span class="emoji" aria-hidden="true">🍽️</span>
+        <h2 id="dinners-title">What's for Dinner</h2>
+      </div>
+      <ul class="dinners" id="dinners"></ul>
+    </section>
+
+    <section aria-labelledby="notes-title" id="notes-section" hidden>
+      <div class="section-head">
+        <span class="emoji" aria-hidden="true">📝</span>
+        <h2 id="notes-title">Fridge Notes</h2>
+      </div>
+      <ul class="fridge-notes" id="notes"></ul>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn btn--primary" id="send-rsvps">💌 Send my RSVPs to the family</button>
+      <button type="button" class="btn btn--primary" id="refresh-board" hidden>🔄 Check for new plans</button>
+      <button type="button" class="btn" id="print-board">🖨️ Print for the fridge</button>
+    </div>
+    <p class="hint" id="send-hint">Your answers are saved in this browser. Send them so the family sees them too.</p>
+  </main>
+
+  <footer>
+    <p><strong>Hubbub</strong> · the family fridge, in your pocket 🧲</p>
+    <p id="footer-note">This showcase uses the sample Marlowe family. In the app, a parent taps <strong>Share Web Board (Android)</strong> on your card to send your real one.</p>
+  </footer>
+</div>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+  <img id="lightbox-image" alt="">
+  <h3 id="lightbox-title"></h3>
+  <p id="lightbox-event"></p>
+  <button type="button" class="btn btn--primary" id="lightbox-close">Close</button>
+</dialog>
+
+<noscript>
+  <p style="max-width:760px;margin:0 auto;padding:0 18px 40px;">This board needs JavaScript to show the schedule and remember your RSVPs.</p>
+</noscript>
+
+<script>
+(function () {
+  "use strict";
+
+  // This page runs two ways:
+  //  - Opened plainly, it shows the sample Marlowe family, so it works straight from a folder.
+  //  - Opened with ?url=<supabase_url>&key=<anon_key>&token=<share_token>, it fetches one relative's
+  //    real board from the family's Supabase project and sends RSVPs straight back.
+  // Everything that comes from the network is written with textContent, never as markup.
+
+  // ---- Sample board: what Grandma Rose is allowed to see of the Marlowes' week. ----
+  // Days are offsets from today, so the showcase always looks current.
+  var SAMPLE_MEMBERS = {
+    mia:  { name: "Mia",  avatar: "🦄", token: "grape" },
+    theo: { name: "Theo", avatar: "🦖", token: "mint" }
+  };
+
+  var SAMPLE_EVENTS = [
+    { id: "library", title: "Theo’s library time", sticker: "📚", day: 0, start: [10, 0], minutes: 45,
+      place: "Oak Elementary", members: ["theo"] },
+    { id: "soccer", title: "Mia’s soccer practice", sticker: "⚽️", day: 0, start: [16, 30], minutes: 75,
+      place: "Maple Park • Field 2", members: ["mia"], driver: "Jo", rsvp: "going" },
+    { id: "piano", title: "Theo’s piano lesson", sticker: "🎹", day: 2, start: [16, 0], minutes: 45,
+      place: "", members: ["theo"], driver: "Jo" },
+    { id: "brunch", title: "Grandma’s brunch", sticker: "🥞", day: 5, start: [10, 30], minutes: 90,
+      place: "Rose’s kitchen", members: [], token: "bubblegum", rsvp: "going" },
+    { id: "science-fair", title: "School science fair", sticker: "🔬", day: 6, start: [17, 30], minutes: 90,
+      place: "School gym", members: ["mia", "theo"], driver: "Sam", big: true },
+    { id: "soccer", title: "Mia’s soccer practice", sticker: "⚽️", day: 7, start: [16, 30], minutes: 75,
+      place: "Maple Park • Field 2", members: ["mia"], driver: "Jo" },
+    { id: "grandpa-birthday", title: "Grandpa’s birthday", sticker: "🎂", day: 9, start: [12, 0], minutes: 120,
+      place: "Grandpa’s house", members: [], token: "sunflower", big: true }
+  ];
+
+  var SAMPLE_COUNTDOWNS = [
+    { title: "Tooth fairy watch", emoji: "🦷", day: 5, token: "mint" },
+    { title: "Beach trip", emoji: "🏖️", day: 12, token: "blueberry" },
+    { title: "Mia turns 10", emoji: "🎂", day: 23, token: "grape" }
+  ];
+
+  // The same three answers as RSVPStatus in the app.
+  var RSVP = [
+    { id: "going",    emoji: "🎉", label: "We’re coming!",       token: "mint" },
+    { id: "maybe",    emoji: "🤔", label: "Maybe",                token: "sunflower" },
+    { id: "cheering", emoji: "📣", label: "Cheering from home!", token: "bubblegum" }
+  ];
+
+  // The crayon box, and the color each kind of event falls back to when its people aren't known.
+  var TOKENS = ["coral", "sunflower", "mint", "blueberry", "grape", "bubblegum", "caramel"];
+  var CATEGORY_LOOK = {
+    school: ["blueberry", "🎒"], sports: ["mint", "⚽️"], work: ["caramel", "💼"], appointment: ["coral", "🩺"],
+    birthday: ["sunflower", "🎂"], family: ["coral", "🏡"], travel: ["blueberry", "✈️"], chore: ["caramel", "🧹"],
+    meal: ["sunflower", "🍽️"], pet: ["caramel", "🐾"], music: ["grape", "🎵"], other: ["bubblegum", "📌"]
+  };
+
+  var SAMPLE_STORAGE_KEY = "hubbub.webcompanion.rsvps.v1";
+  var LIVE_STORAGE_PREFIX = "hubbub.webcompanion.live.v1.";
+  var BOARD_DAYS = 30;
+  var REQUEST_TIMEOUT = 15000;
+  var STALE_AFTER = 2 * 60 * 1000;
+  var MAX_PHOTOS = 24;
+  var PHOTOS_AT_ONCE = 3;
+
+  // ---- Small helpers ----
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function has(object, key) {
+    return Object.prototype.hasOwnProperty.call(object, key);
+  }
+
+  function list(value) {
+    return Array.isArray(value) ? value : [];
+  }
+
+  function startOfDay(date) {
+    var day = new Date(date.getTime());
+    day.setHours(0, 0, 0, 0);
+    return day;
+  }
+
+  function addDays(date, count) {
+    var day = new Date(date.getTime());
+    day.setDate(day.getDate() + count);
+    return day;
+  }
+
+  /** Whole calendar days between two dates, immune to daylight-saving hours. */
+  function dayDiff(from, to) {
+    return Math.round((Date.UTC(to.getFullYear(), to.getMonth(), to.getDate()) -
+      Date.UTC(from.getFullYear(), from.getMonth(), from.getDate())) / 86400000);
+  }
+
+  function isoDay(date) {
+    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+  }
+
+  var today = startOfDay(new Date());
+
+  var timeFormat = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
+  var dayFormat = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "short", day: "numeric" });
+  var shortDayFormat = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" });
+  var weekdayFormat = new Intl.DateTimeFormat(undefined, { weekday: "long" });
+  var countdownDate = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
+  var stampFormat = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+
+  function dayLabel(date) {
+    var offset = dayDiff(today, date);
+    var text = dayFormat.format(date);
+    if (offset === 0) return "Today · " + text;
+    if (offset === 1) return "Tomorrow · " + text;
+    return text;
+  }
+
+  function sticker(emoji, token) {
+    var badge = el("span", "sticker t-" + token);
+    badge.setAttribute("aria-hidden", "true");
+    badge.appendChild(el("span", "sticker__face", emoji));
+    return badge;
+  }
+
+  // ---- Reading what the family's server sent ----
+  // Nothing below trusts the shape of the data: every value is checked before it is used.
+
+  /** Finds a field whether it arrived as `memberIDs`, `member_ids`, or `memberIds`. */
+  function field(object, name) {
+    if (!object || typeof object !== "object") return undefined;
+    if (has(object, name)) return object[name];
+    var wanted = name.toLowerCase();
+    var keys = Object.keys(object);
+    for (var index = 0; index < keys.length; index++) {
+      if (keys[index].replace(/_/g, "").toLowerCase() === wanted) return object[keys[index]];
+    }
+    return undefined;
+  }
+
+  /** A trimmed string no longer than `max` characters, or the fallback. */
+  function clip(value, fallback, max) {
+    if (typeof value !== "string") return fallback;
+    var trimmed = value.trim();
+    if (!trimmed) return fallback;
+    var characters = Array.from(trimmed);
+    return characters.length > max ? characters.slice(0, max).join("") + "…" : trimmed;
+  }
+
+  /** An emoji (or a few), never a paragraph. */
+  function glyph(value, fallback) {
+    if (typeof value !== "string" || !value.trim()) return fallback;
+    return Array.from(value.trim()).slice(0, 8).join("");
+  }
+
+  /** Only real crayon names become CSS classes. */
+  function safeToken(value, fallback) {
+    return TOKENS.indexOf(value) !== -1 ? value : fallback;
+  }
+
+  /** A lowercase UUID, or "" for anything that isn't one. */
+  function uuid(value) {
+    if (typeof value !== "string") return "";
+    var lowered = value.trim().toLowerCase();
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(lowered) ? lowered : "";
+  }
+
+  /** A photo's name exactly as the family's phone wrote it (the server matches it letter for letter), or "". */
+  function photoName(value) {
+    return typeof value === "string" && /\.jpg$/i.test(value) && uuid(value.slice(0, -4)) && value === value.trim() ? value : "";
+  }
+
+  function validStatus(value) {
+    return RSVP.some(function (option) { return option.id === value; }) ? value : null;
+  }
+
+  /** Dates arrive as ISO text, or as numbers counted from 1970 or (Swift's default) from 2001. */
+  function parseDate(value) {
+    var time = NaN;
+    if (typeof value === "string") {
+      time = Date.parse(value);
+    } else if (typeof value === "number" && isFinite(value)) {
+      if (value > 1e11) time = value;
+      else if (value > 1.2e9) time = value * 1000;
+      else time = (value + 978307200) * 1000;
+    }
+    return isNaN(time) ? null : new Date(time);
+  }
+
+  /** The RPC may hand back the board itself, or wrap it in a row or an envelope. */
+  function unwrapBoard(data) {
+    function parsed(value) {
+      if (typeof value !== "string") return value;
+      try { return JSON.parse(value); } catch (error) { return null; }
+    }
+    data = parsed(data);
+    if (Array.isArray(data)) data = parsed(data[0]);
+    if (!data || typeof data !== "object") return null;
+    var candidates = [data];
+    ["payload", "scopedPayloadJson", "scopedPayload", "board", "data"].forEach(function (name) {
+      candidates.push(parsed(field(data, name)));
+    });
+    for (var index = 0; index < candidates.length; index++) {
+      var candidate = candidates[index];
+      if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) continue;
+      var member = field(candidate, "member");
+      if (Array.isArray(field(candidate, "events")) || (member && typeof member === "object")) {
+        return { payload: candidate, envelope: data };
+      }
+    }
+    return null;
+  }
+
+  /** Every day an event lands on inside the window. Mirrors RecurrenceEngine in the app. */
+  function expand(event, windowStart, windowEnd) {
+    var result = [];
+    var anchor = startOfDay(event.start);
+    // Nothing on a family calendar runs for months; the cap keeps odd data from stalling the page.
+    var span = Math.min(60, Math.max(event.allDay ? 1 : 0, dayDiff(anchor, startOfDay(event.end))));
+    var length = Math.max(60000, event.end.getTime() - event.start.getTime());
+    var repeating = event.rule !== "none";
+    var lastDay = event.recurrenceEnd ? startOfDay(event.recurrenceEnd) : null;
+
+    function matches(day) {
+      switch (event.rule) {
+        case "weekdays": return day.getDay() >= 1 && day.getDay() <= 5;
+        case "weekly": return dayDiff(anchor, day) % 7 === 0;
+        case "biweekly": return dayDiff(anchor, day) % 14 === 0;
+        case "monthly": return day.getDate() === anchor.getDate();
+        case "yearly": return day.getDate() === anchor.getDate() && day.getMonth() === anchor.getMonth();
+        default: return true;
+      }
+    }
+
+    // Start early enough to catch something already underway when the window opens.
+    var day = anchor;
+    if (repeating) {
+      var earliest = addDays(startOfDay(windowStart), -span);
+      if (earliest > anchor) day = earliest;
+    }
+    for (; day < windowEnd; day = addDays(day, 1)) {
+      if (repeating && lastDay && day > lastDay) break;
+      if (matches(day)) {
+        var start;
+        if (event.allDay) {
+          start = day;
+        } else if (dayDiff(anchor, day) === 0) {
+          start = event.start;
+        } else {
+          start = new Date(day.getTime());
+          start.setHours(event.start.getHours(), event.start.getMinutes(), 0, 0);
+        }
+        var end = event.allDay ? addDays(day, span) : new Date(start.getTime() + length);
+        var key = isoDay(day);
+        var done = event.completedDays.indexOf(key) !== -1 || (!repeating && event.completed);
+        if (start < windowEnd && end > windowStart && !done && event.excludedDays.indexOf(key) === -1) {
+          result.push({ start: start, end: end, dayKey: key });
+        }
+      }
+      if (!repeating) break;
+    }
+    return result;
+  }
+
+  // ---- Boards ----
+  // Both modes build the same plain object, so one set of renderers draws either.
+
+  function sampleBoard() {
+    var occurrences = SAMPLE_EVENTS.map(function (event) {
+      var start = addDays(today, event.day);
+      start.setHours(event.start[0], event.start[1], 0, 0);
+      var key = event.id + "@" + isoDay(start);
+      return {
+        key: key, rsvpKey: key, eventId: event.id, title: event.title, sticker: event.sticker,
+        startDate: start, endDate: new Date(start.getTime() + event.minutes * 60000), allDay: false,
+        place: event.place, memberIds: event.members, members: event.members,
+        color: event.token || (event.members.length ? SAMPLE_MEMBERS[event.members[0]].token : "coral"),
+        driver: event.driver || null, big: Boolean(event.big), rsvp: event.rsvp || null, rsvpAt: 0
+      };
+    });
+    return {
+      live: false,
+      familyName: "Marlowes",
+      viewer: { id: "rose", name: "Grandma Rose", avatar: "👵", token: "bubblegum" },
+      members: SAMPLE_MEMBERS,
+      memberOrder: Object.keys(SAMPLE_MEMBERS),
+      occurrences: occurrences,
+      countdowns: SAMPLE_COUNTDOWNS.map(function (item) {
+        return { title: item.title, emoji: item.emoji, days: item.day, date: addDays(today, item.day), token: item.token };
+      }),
+      dinners: [],
+      notes: [],
+      photos: [],
+      canRSVP: true,
+      generatedAt: null
+    };
+  }
+
+  function liveBoard(payload, envelope) {
+    var memberRaw = field(payload, "member");
+    if (!memberRaw || typeof memberRaw !== "object") memberRaw = {};
+    var viewerId = uuid(field(memberRaw, "id"));
+    var isCircle = field(memberRaw, "role") === "extendedFamily";
+    var rule = field(memberRaw, "sharingRule");
+    if (!rule || typeof rule !== "object") rule = null;
+
+    /** A relative sees an extra only when their sharing rule says so. */
+    function allows(name) {
+      if (!isCircle || !rule) return true;
+      var value = field(rule, name);
+      return value === undefined ? true : value === true;
+    }
+
+    // Names for the people on events, when the family's server includes them.
+    var members = Object.create(null);
+    var memberOrder = [];
+    list(field(payload, "members")).concat(list(field(envelope, "members"))).forEach(function (raw) {
+      var id = uuid(field(raw, "id"));
+      var name = clip(field(raw, "name"), "", 40);
+      if (!id || !name || id === viewerId || members[id] || field(raw, "role") === "extendedFamily") return;
+      members[id] = { name: name, avatar: glyph(field(raw, "avatar"), "🙂"), token: safeToken(field(raw, "colorToken"), "coral") };
+      memberOrder.push(id);
+    });
+
+    // Answers sent from this page live in their own table until the family's phone syncs.
+    var serverAnswers = Object.create(null);
+    function noteAnswer(eventId, raw) {
+      var who = uuid(field(raw, "memberID"));
+      if (!eventId || (who && who !== viewerId)) return;
+      var stamp = parseDate(field(raw, "updatedAt"));
+      var at = stamp ? stamp.getTime() : 0;
+      if (!serverAnswers[eventId] || at >= serverAnswers[eventId].at) {
+        serverAnswers[eventId] = { status: validStatus(field(raw, "status")), at: at };
+      }
+    }
+    list(field(envelope, "rsvps")).concat(list(field(payload, "rsvps"))).forEach(function (raw) {
+      noteAnswer(uuid(field(raw, "eventID")), raw);
+    });
+
+    /** The server already scopes the board. This repeats VisibilityEngine.canView as a second lock. */
+    function canView(raw, category, memberIds) {
+      if (!isCircle) return true;
+      var visibility = field(raw, "visibility");
+      if (visibility === "householdOnly") return false;
+      if (visibility === "custom") {
+        return list(field(raw, "sharedWithMemberIDs")).map(uuid).indexOf(viewerId) !== -1;
+      }
+      if (visibility !== "autoCircle" || !rule) return true;
+      var categories = field(rule, "autoSharedCategories");
+      if (Array.isArray(categories) && categories.indexOf(category) === -1) return false;
+      var followed = list(field(rule, "followedMemberIDs")).map(uuid).filter(Boolean);
+      if (followed.length && memberIds.length) {
+        return memberIds.some(function (id) { return followed.indexOf(id) !== -1; });
+      }
+      return true;
+    }
+
+    var windowStart = new Date();
+    var windowEnd = addDays(today, BOARD_DAYS + 1);
+    var seen = Object.create(null);
+    var occurrences = [];
+    var photos = [];
+    var seenPhotos = Object.create(null);
+
+    list(field(payload, "events")).forEach(function (raw) {
+      var id = uuid(field(raw, "id"));
+      var start = parseDate(field(raw, "startDate"));
+      if (!id || !start) return;
+      var end = parseDate(field(raw, "endDate"));
+      if (!end || end < start) end = new Date(start.getTime() + 3600000);
+      var category = field(raw, "category");
+      var look = has(CATEGORY_LOOK, category) ? CATEGORY_LOOK[category] : CATEGORY_LOOK.other;
+      var memberIds = list(field(raw, "memberIDs")).map(uuid).filter(Boolean);
+      if (!canView(raw, category, memberIds)) return;
+
+      list(field(raw, "rsvps")).forEach(function (answer) { noteAnswer(id, answer); });
+      var known = memberIds.filter(function (memberId) { return Boolean(members[memberId]); });
+      var driver = members[uuid(field(raw, "driverMemberID"))];
+      var repeat = field(raw, "recurrenceRule");
+      var event = {
+        start: start,
+        end: end,
+        allDay: field(raw, "isAllDay") === true,
+        rule: typeof repeat === "string" ? repeat : "none",
+        recurrenceEnd: parseDate(field(raw, "recurrenceEnd")),
+        excludedDays: list(field(raw, "excludedDays")),
+        completedDays: list(field(raw, "completedDays")),
+        completed: field(raw, "isCompleted") === true
+      };
+      var answer = serverAnswers[id] || { status: null, at: 0 };
+
+      // Photos usually come from plans that already happened, so they don't wait for an upcoming day.
+      list(field(raw, "memories")).forEach(function (memory) {
+        var filename = photoName(field(memory, "filename"));
+        var key = id + "/" + filename;
+        if (!filename || seenPhotos[key]) return;
+        seenPhotos[key] = true;
+        photos.push({
+          key: key,
+          eventId: id,
+          filename: filename,
+          caption: clip(field(memory, "caption"), "", 200),
+          eventTitle: clip(field(raw, "title"), "Family plan", 120),
+          sticker: glyph(field(raw, "sticker"), look[1]),
+          color: known.length ? members[known[0]].token : look[0],
+          takenAt: parseDate(field(memory, "takenAt")) || start
+        });
+      });
+
+      expand(event, windowStart, windowEnd).forEach(function (occurrence) {
+        var key = id + "@" + occurrence.dayKey;
+        if (seen[key] || occurrences.length >= 300) return;
+        seen[key] = true;
+        occurrences.push({
+          key: key,
+          rsvpKey: id,
+          eventId: id,
+          title: clip(field(raw, "title"), "Family plan", 120),
+          sticker: glyph(field(raw, "sticker"), look[1]),
+          startDate: occurrence.start,
+          endDate: occurrence.end,
+          allDay: event.allDay,
+          place: clip(field(raw, "location"), "", 120),
+          memberIds: memberIds,
+          members: known,
+          color: known.length ? members[known[0]].token : look[0],
+          driver: driver ? driver.name : null,
+          big: field(raw, "isBigEvent") === true,
+          rsvp: answer.status,
+          rsvpAt: answer.at
+        });
+      });
+    });
+
+    photos.sort(function (a, b) { return b.takenAt - a.takenAt; });
+    photos = photos.slice(0, MAX_PHOTOS);
+
+    var countdowns = [];
+    if (allows("canSeeCountdowns")) {
+      list(field(payload, "countdowns")).forEach(function (raw) {
+        var target = parseDate(field(raw, "targetDate"));
+        if (!target) return;
+        var days = dayDiff(today, target);
+        if (days < 0) return;
+        countdowns.push({
+          title: clip(field(raw, "title"), "Big day", 60), emoji: glyph(field(raw, "emoji"), "⏳"),
+          days: days, date: target, token: safeToken(field(raw, "colorToken"), "sunflower")
+        });
+      });
+      countdowns.sort(function (a, b) { return a.days - b.days; });
+      countdowns = countdowns.slice(0, 12);
+    }
+
+    var dinners = [];
+    if (allows("canSeeDinners")) {
+      list(field(payload, "dinners")).forEach(function (raw) {
+        var date = parseDate(field(raw, "date"));
+        var title = clip(field(raw, "mealTitle"), "", 80);
+        if (!date || !title) return;
+        var offset = dayDiff(today, date);
+        if (offset < 0 || offset > 6) return;
+        dinners.push({
+          offset: offset, title: title, emoji: glyph(field(raw, "emoji"), "🍽️"),
+          when: offset === 0 ? "Tonight" : offset === 1 ? "Tomorrow" : weekdayFormat.format(date)
+        });
+      });
+      dinners.sort(function (a, b) { return a.offset - b.offset; });
+    }
+
+    var notes = [];
+    if (allows("canSeeFridgeNotes")) {
+      list(field(payload, "notes")).forEach(function (raw) {
+        var text = clip(field(raw, "text"), "", 280);
+        if (!text) return;
+        var order = field(raw, "sortOrder");
+        notes.push({
+          text: text, token: safeToken(field(raw, "colorToken"), "sunflower"),
+          pinned: field(raw, "isPinned") === true, order: typeof order === "number" ? order : 0
+        });
+      });
+      notes.sort(function (a, b) { return (b.pinned - a.pinned) || (a.order - b.order); });
+      notes = notes.slice(0, 12);
+    }
+
+    return {
+      live: true,
+      familyName: clip(field(payload, "familyName"), "", 60),
+      viewer: {
+        id: viewerId,
+        name: clip(field(memberRaw, "name"), "", 40),
+        avatar: glyph(field(memberRaw, "avatar"), "💛"),
+        token: safeToken(field(memberRaw, "colorToken"), "bubblegum")
+      },
+      members: members,
+      memberOrder: memberOrder,
+      occurrences: occurrences,
+      countdowns: countdowns,
+      dinners: dinners,
+      notes: notes,
+      photos: photos,
+      canRSVP: allows("canRSVP"),
+      generatedAt: parseDate(field(payload, "generatedAt"))
+    };
+  }
+
+  // ---- Live connection ----
+
+  function readLink() {
+    var found = {};
+    [window.location.search, window.location.hash].forEach(function (part) {
+      var query = part.replace(/^[?#]/, "");
+      if (!query) return;
+      var params;
+      try { params = new URLSearchParams(query); } catch (error) { return; }
+      ["url", "key", "token"].forEach(function (name) {
+        var value = params.get(name);
+        if (value && value.trim() && !found[name]) found[name] = value.trim();
+      });
+    });
+    return found;
+  }
+
+  /** The Supabase project's address. HTTPS only, apart from a project running on this computer. */
+  function projectBase(raw) {
+    try {
+      var address = new URL(raw);
+      var isLocal = address.hostname === "localhost" || address.hostname === "127.0.0.1";
+      if (address.protocol !== "https:" && !(isLocal && address.protocol === "http:")) return null;
+      if (address.username || address.password) return null;
+      return address.origin + address.pathname.replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
+    } catch (error) {
+      return null;
+    }
+  }
+
+  var link = readLink();
+  var isLive = Boolean(link.url || link.key || link.token);
+  var live = isLive && link.url && link.key && link.token && projectBase(link.url)
+    ? { base: projectBase(link.url), key: link.key, token: link.token }
+    : null;
+
+  function rpc(name, body) {
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = controller ? window.setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT) : null;
+    function settle() { if (timer) window.clearTimeout(timer); }
+    return window.fetch(live.base + "/rest/v1/rpc/" + name, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "apikey": live.key,
+        "Authorization": "Bearer " + live.key
+      },
+      body: JSON.stringify(body),
+      cache: "no-store",
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      signal: controller ? controller.signal : undefined
+    }).then(function (response) {
+      if (!response.ok) {
+        settle();
+        var failure = new Error("Request failed: " + response.status);
+        failure.status = response.status;
+        throw failure;
+      }
+      return response.text().then(function (text) {
+        settle();
+        return text ? JSON.parse(text) : null;
+      });
+    }, function (error) {
+      settle();
+      throw error;
+    });
+  }
+
+  // ---- RSVP memory ----
+  // Sample answers stay in this browser. Live answers go to the family, and are also remembered
+  // here so a reload shows them before the family's phone has synced.
+  var storageKey = live ? LIVE_STORAGE_PREFIX + live.token : SAMPLE_STORAGE_KEY;
+  var saved = {};
+  try {
+    saved = JSON.parse(window.localStorage.getItem(storageKey) || "{}") || {};
+    if (typeof saved !== "object" || Array.isArray(saved)) saved = {};
+  } catch (error) {
+    saved = {};
+  }
+
+  function persist() {
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(saved));
+    } catch (error) { /* Private mode or blocked storage: answers last until the tab closes. */ }
+  }
+
+  var board = null;
+
+  /** The answer to show: the newest of what this browser sent and what the family has on file. */
+  function answerFor(occurrence) {
+    if (has(saved, occurrence.rsvpKey)) {
+      var entry = saved[occurrence.rsvpKey];
+      if (!board.live) return validStatus(entry);
+      if (entry && typeof entry === "object" && !(occurrence.rsvpAt > entry.t)) return validStatus(entry.s);
+    }
+    return occurrence.rsvp || null;
+  }
+
+  function rsvpOption(id) {
+    return RSVP.filter(function (option) { return option.id === id; })[0] || null;
+  }
+
+  // ---- Page furniture ----
+  var root = document.documentElement;
+  var statusNode = document.getElementById("live-status");
+  var filtersNode = document.getElementById("filters");
+  var countdownsSection = document.getElementById("countdowns-section");
+  var countdownsNode = document.getElementById("countdowns");
+  var eventsNode = document.getElementById("events");
+  var countNode = document.getElementById("rsvp-count");
+  var dinnersSection = document.getElementById("dinners-section");
+  var dinnersNode = document.getElementById("dinners");
+  var notesSection = document.getElementById("notes-section");
+  var notesNode = document.getElementById("notes");
+  var photosSection = document.getElementById("photos-section");
+  var photosNode = document.getElementById("photos");
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImage = document.getElementById("lightbox-image");
+  var sendButton = document.getElementById("send-rsvps");
+  var refreshButton = document.getElementById("refresh-board");
+  var hintNode = document.getElementById("send-hint");
+  var footerNote = document.getElementById("footer-note");
+
+  function familyLabel() {
+    return board.familyName ? "The " + board.familyName + " family" : "your family";
+  }
+
+  function setHeader(avatar, token, eyebrow, title, sub, note) {
+    var badge = document.getElementById("board-sticker");
+    badge.className = "sticker t-" + token;
+    badge.firstElementChild.textContent = avatar;
+    var eyebrowNode = document.getElementById("board-eyebrow");
+    eyebrowNode.textContent = "";
+    if (board) eyebrowNode.appendChild(el("span", "live-dot"));
+    eyebrowNode.appendChild(document.createTextNode(eyebrow));
+    document.getElementById("board-title").textContent = title;
+    document.getElementById("board-sub").textContent = sub;
+    document.getElementById("board-note").textContent = note;
+    document.title = title + " · Hubbub";
+  }
+
+  function renderHeader() {
+    // The sample board's header is already written into the page.
+    if (!board.live) return;
+    var name = board.viewer.name;
+    setHeader(
+      board.viewer.avatar,
+      board.viewer.token,
+      "Hubbub · Live Family Board",
+      name ? name + "’s Family Board" : "Your Family Board",
+      "Shared with you by " + familyLabel() + " 💛",
+      "This board is live: it shows just what the family shares with you, and it changes when their plans do. No app needed!" +
+        (board.canRSVP ? " Tap an answer and it lands on their calendar." : "")
+    );
+    hintNode.textContent = board.canRSVP
+      ? "Your answers go straight to the family calendar. There’s nothing else to send."
+      : "This board changes whenever the family’s plans do.";
+    footerNote.textContent = board.generatedAt
+      ? "Live from " + familyLabel() + ". Last updated " + stampFormat.format(board.generatedAt) + "."
+      : "Live from " + familyLabel() + ".";
+  }
+
+  // ---- Filters ----
+  var activeFilter = "everyone";
+
+  function matchesFilter(occurrence) {
+    // An event with no members listed is for the whole family, so it shows under every filter.
+    return activeFilter === "everyone" || occurrence.memberIds.length === 0 ||
+      occurrence.memberIds.indexOf(activeFilter) !== -1;
+  }
+
+  function addFilter(id, label, avatar, token) {
+    var chip = el("button", "chip t-" + token);
+    chip.type = "button";
+    chip.dataset.filter = id;
+    chip.setAttribute("aria-pressed", String(id === activeFilter));
+    var face = el("span", "chip__avatar", avatar);
+    face.setAttribute("aria-hidden", "true");
+    chip.appendChild(face);
+    chip.appendChild(el("span", null, label));
+    chip.addEventListener("click", function () {
+      // Tapping the chip that is already on goes back to everyone.
+      activeFilter = activeFilter === id ? "everyone" : id;
+      Array.prototype.forEach.call(filtersNode.querySelectorAll(".chip"), function (other) {
+        other.setAttribute("aria-pressed", String(other.dataset.filter === activeFilter));
+      });
+      renderEvents();
+    });
+    filtersNode.appendChild(chip);
+  }
+
+  function renderFilters() {
+    Array.prototype.slice.call(filtersNode.querySelectorAll(".chip")).forEach(function (chip) {
+      filtersNode.removeChild(chip);
+    });
+    if (board.memberOrder.indexOf(activeFilter) === -1) activeFilter = "everyone";
+    // With nobody to pick between, the filter row only gets in the way.
+    filtersNode.hidden = board.memberOrder.length === 0;
+    if (filtersNode.hidden) return;
+    addFilter("everyone", "Everyone", "🏡", "coral");
+    board.memberOrder.forEach(function (id) {
+      addFilter(id, board.members[id].name, board.members[id].avatar, board.members[id].token);
+    });
+  }
+
+  // ---- Countdowns, dinners, notes ----
+  function renderCountdowns() {
+    countdownsNode.textContent = "";
+    countdownsSection.hidden = board.countdowns.length === 0;
+    board.countdowns.forEach(function (item) {
+      var tile = el("li", "countdown t-" + item.token);
+      tile.appendChild(sticker(item.emoji, item.token));
+      tile.appendChild(el("span", "countdown__days", item.days === 0 ? "🎉" : String(item.days)));
+      tile.appendChild(el("span", "countdown__unit", item.days === 0 ? "It’s today!" : item.days === 1 ? "day to go" : "days to go"));
+      tile.appendChild(el("span", "countdown__title", item.title));
+      tile.appendChild(el("span", "countdown__date", countdownDate.format(item.date)));
+      countdownsNode.appendChild(tile);
+    });
+  }
+
+  function renderExtras() {
+    dinnersNode.textContent = "";
+    dinnersSection.hidden = board.dinners.length === 0;
+    board.dinners.forEach(function (dinner) {
+      dinnersNode.appendChild(el("li", "pill t-sunflower", dinner.emoji + " " + dinner.when + " · " + dinner.title));
+    });
+
+    notesNode.textContent = "";
+    notesSection.hidden = board.notes.length === 0;
+    board.notes.forEach(function (note) {
+      notesNode.appendChild(el("li", "fridge-note t-" + note.token, (note.pinned ? "📌 " : "") + note.text));
+    });
+  }
+
+  // ---- Shared photos ----
+  // Each photo is fetched on its own as it scrolls into view, a few at a time, and kept until the tab closes.
+  var photoSources = Object.create(null);
+  var photoRequests = Object.create(null);
+  var photoQueue = [];
+  var photosLoading = 0;
+  var photoObserver = null;
+  var openPhotoKey = null;
+
+  /** Resolves to an image address, or null when the family isn't sharing that photo (or hasn't uploaded it yet). */
+  function loadPhoto(photo) {
+    if (photoSources[photo.key]) return Promise.resolve(photoSources[photo.key]);
+    if (!photoRequests[photo.key]) {
+      photoRequests[photo.key] = new Promise(function (resolve, reject) {
+        photoQueue.push({ photo: photo, resolve: resolve, reject: reject });
+      });
+      nextPhoto();
+    }
+    return photoRequests[photo.key];
+  }
+
+  function nextPhoto() {
+    if (photosLoading >= PHOTOS_AT_ONCE || photoQueue.length === 0) return;
+    var job = photoQueue.shift();
+    photosLoading += 1;
+    rpc("hubbub_fetch_circle_photo_memory", {
+      p_share_token: live.token,
+      p_event_id: job.photo.eventId,
+      p_filename: job.photo.filename
+    }).then(function (data) {
+      var content = field(Array.isArray(data) ? data[0] : data, "contentBase64");
+      if (typeof content !== "string" || !content.trim()) return null;
+      photoSources[job.photo.key] = "data:image/jpeg;base64," + content.replace(/\s+/g, "");
+      return photoSources[job.photo.key];
+    }, function (error) {
+      var status = error && error.status;
+      if (status === 401 || status === 403 || status === 404) return null;
+      throw error;
+    }).then(job.resolve, job.reject).then(function () {
+      delete photoRequests[job.photo.key];
+      photosLoading -= 1;
+      nextPhoto();
+    });
+  }
+
+  function buildPhoto(photo) {
+    var item = el("li", "t-" + photo.color);
+    var card = el("button", "polaroid");
+    card.type = "button";
+    var frame = el("span", "polaroid__window");
+    card.appendChild(frame);
+    card.appendChild(el("span", "polaroid__caption", photo.caption || photo.eventTitle));
+    var when = shortDayFormat.format(photo.takenAt);
+    card.appendChild(el("span", "polaroid__event", (photo.caption ? photo.eventTitle + " · " : "") + when));
+    item.appendChild(card);
+
+    var state = "waiting";
+
+    function showNote(emoji, text) {
+      frame.textContent = "";
+      var face = el("span", "emoji", emoji);
+      face.setAttribute("aria-hidden", "true");
+      frame.appendChild(face);
+      if (text) frame.appendChild(el("span", null, text));
+    }
+
+    function drop() {
+      if (item.parentNode !== photosNode) return;
+      photosNode.removeChild(item);
+      photosSection.hidden = photosNode.children.length === 0;
+    }
+
+    function start() {
+      if (state === "loading" || state === "ready") return;
+      state = "loading";
+      card.setAttribute("aria-disabled", "true");
+      showNote(photo.sticker, "Loading…");
+      loadPhoto(photo).then(function (source) {
+        if (!source) { drop(); return; }
+        var image = el("img");
+        image.alt = "";
+        // Data that isn't really a picture leaves no broken frame behind.
+        image.addEventListener("error", function () {
+          delete photoSources[photo.key];
+          drop();
+        });
+        image.src = source;
+        frame.textContent = "";
+        frame.appendChild(image);
+        state = "ready";
+        card.removeAttribute("aria-disabled");
+        card.setAttribute("aria-haspopup", "dialog");
+        item.classList.add("is-ready");
+      }).catch(function () {
+        state = "failed";
+        card.removeAttribute("aria-disabled");
+        showNote("📡", "Tap to try again");
+      });
+    }
+
+    card.addEventListener("click", function () {
+      if (state === "ready") openLightbox(photo); else start();
+    });
+    showNote(photo.sticker, "");
+    return { item: item, start: start };
+  }
+
+  function renderPhotos() {
+    if (photoObserver) photoObserver.disconnect();
+    photoObserver = null;
+    photosNode.textContent = "";
+    photosSection.hidden = board.photos.length === 0;
+    var isStillShared = board.photos.some(function (photo) { return photo.key === openPhotoKey; });
+    if (!isStillShared) closeLightbox();
+
+    var cards = board.photos.map(buildPhoto);
+    cards.forEach(function (card) { photosNode.appendChild(card.item); });
+    if (!window.IntersectionObserver) {
+      cards.forEach(function (card) { card.start(); });
+      return;
+    }
+    photoObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        cards.forEach(function (card) { if (card.item === entry.target) card.start(); });
+      });
+    }, { rootMargin: "300px" });
+    cards.forEach(function (card, index) {
+      if (photoSources[board.photos[index].key]) card.start(); else photoObserver.observe(card.item);
+    });
+  }
+
+  function openLightbox(photo) {
+    var title = photo.caption || photo.eventTitle;
+    openPhotoKey = photo.key;
+    lightboxImage.src = photoSources[photo.key];
+    lightboxImage.alt = "Photo: " + title;
+    document.getElementById("lightbox-title").textContent = title;
+    document.getElementById("lightbox-event").textContent =
+      (photo.caption ? photo.eventTitle + " · " : "") + dayFormat.format(photo.takenAt);
+    if (lightbox.showModal) lightbox.showModal(); else lightbox.setAttribute("open", "");
+  }
+
+  function closeLightbox() {
+    openPhotoKey = null;
+    if (!lightbox.hasAttribute("open")) return;
+    if (lightbox.close) lightbox.close(); else lightbox.removeAttribute("open");
+  }
+
+  document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("close", function () {
+    openPhotoKey = null;
+    lightboxImage.removeAttribute("src");
+  });
+  // A click that lands on the dialog itself, outside its box, is a click on the backdrop.
+  lightbox.addEventListener("click", function (event) {
+    if (event.target !== lightbox) return;
+    var box = lightbox.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) {
+      closeLightbox();
+    }
+  });
+
+  // ---- Events ----
+  // Every RSVP control on screen, by the answer it shows. A repeating event has one answer
+  // and several cards, so they all update together.
+  var rsvpControls = {};
+  var pendingSaves = 0;
+
+  function controlsFor(key) {
+    return has(rsvpControls, key) ? rsvpControls[key] : [];
+  }
+
+  function updateSummary() {
+    // A repeating event is one question, however many cards it has.
+    var asked = {};
+    var total = 0;
+    var answered = 0;
+    board.occurrences.forEach(function (occurrence) {
+      if (has(asked, occurrence.rsvpKey)) return;
+      asked[occurrence.rsvpKey] = true;
+      total += 1;
+      if (answerFor(occurrence)) answered += 1;
+    });
+    countNode.hidden = !board.canRSVP || total === 0;
+    countNode.textContent = answered + " of " + total + " answered";
+    sendButton.disabled = answered === 0;
+  }
+
+  function statusText(option) {
+    return option ? "You said: " + option.emoji + " " + option.label : "Not answered yet. Tap one!";
+  }
+
+  /** Sends one answer to the family's calendar, showing it right away and undoing it if it doesn't land. */
+  function saveLive(occurrence, next, origin) {
+    var key = occurrence.rsvpKey;
+    var hadEntry = has(saved, key);
+    var previous = saved[key];
+    saved[key] = { s: next, t: Date.now() };
+    controlsFor(key).forEach(function (control) {
+      control.refresh();
+      control.setBusy(true);
+      control.showPill(control === origin ? "saving" : "", control === origin ? "Saving…" : "");
+    });
+    updateSummary();
+    pendingSaves += 1;
+
+    function announce(kind, text) {
+      var controls = controlsFor(key);
+      // The card that was tapped may have been redrawn by a filter change in the meantime.
+      var target = controls.indexOf(origin) !== -1 ? origin : controls[0];
+      controls.forEach(function (control) {
+        control.refresh();
+        control.setBusy(false);
+        control.showPill(control === target ? kind : "", control === target ? text : "");
+      });
+      updateSummary();
+    }
+
+    rpc("hubbub_submit_circle_rsvp", {
+      p_share_token: live.token,
+      p_event_id: occurrence.eventId,
+      p_status: next
+    }).then(function (result) {
+      if (result && typeof result === "object" &&
+          (result.ok === false || result.success === false || result.error)) {
+        throw new Error("The family calendar turned the answer down.");
+      }
+      persist();
+      announce("saved", next ? "Saved to family calendar ✓" : "Answer cleared ✓");
+    }).catch(function () {
+      if (hadEntry) saved[key] = previous; else delete saved[key];
+      announce("error", "That didn’t save. Check your connection and tap again.");
+    }).then(function () {
+      pendingSaves -= 1;
+    });
+  }
+
+  function buildRSVP(occurrence) {
+    var group = el("fieldset", "rsvp");
+    group.appendChild(el("legend", null, "Can you make it?"));
+    var options = el("div", "rsvp__options");
+    var status = el("p", "rsvp__status");
+    status.setAttribute("aria-live", "polite");
+    var feedback = el("p", "rsvp__feedback");
+    feedback.setAttribute("role", "status");
+
+    var control = {
+      refresh: function () {
+        var current = answerFor(occurrence);
+        Array.prototype.forEach.call(options.children, function (button) {
+          button.setAttribute("aria-pressed", String(button.dataset.rsvp === current));
+        });
+        var option = rsvpOption(current);
+        status.textContent = statusText(option);
+        status.classList.toggle("is-set", Boolean(option));
+      },
+      setBusy: function (busy) {
+        group.setAttribute("aria-busy", String(busy));
+        Array.prototype.forEach.call(options.children, function (button) { button.disabled = busy; });
+      },
+      showPill: function (kind, text) {
+        feedback.textContent = "";
+        if (text) feedback.appendChild(el("span", "saved-pill" + (kind ? " is-" + kind : ""), text));
+      }
+    };
+    if (!has(rsvpControls, occurrence.rsvpKey)) rsvpControls[occurrence.rsvpKey] = [];
+    rsvpControls[occurrence.rsvpKey].push(control);
+
+    RSVP.forEach(function (option) {
+      var button = el("button", "rsvp__btn t-" + option.token);
+      button.type = "button";
+      button.dataset.rsvp = option.id;
+      var emoji = el("span", "emoji", option.emoji);
+      emoji.setAttribute("aria-hidden", "true");
+      button.appendChild(emoji);
+      button.appendChild(el("span", null, option.label));
+      button.addEventListener("click", function () {
+        // Tapping your current answer takes it back.
+        var next = answerFor(occurrence) === option.id ? null : option.id;
+        if (board.live) {
+          saveLive(occurrence, next, control);
+          return;
+        }
+        saved[occurrence.rsvpKey] = next;
+        persist();
+        control.refresh();
+        updateSummary();
+      });
+      options.appendChild(button);
+    });
+
+    group.appendChild(options);
+    group.appendChild(status);
+    group.appendChild(feedback);
+    control.refresh();
+    return group;
+  }
+
+  function buildEvent(occurrence) {
+    var card = el("li", "event t-" + occurrence.color);
+
+    var top = el("div", "event__top");
+    top.appendChild(sticker(occurrence.sticker, occurrence.color));
+    var body = el("div", "event__body");
+    body.appendChild(el("h4", "event__title", occurrence.title));
+    var when = occurrence.allDay
+      ? "All day"
+      : timeFormat.format(occurrence.startDate) + " – " + timeFormat.format(occurrence.endDate);
+    body.appendChild(el("p", "event__time", when));
+    if (occurrence.place) body.appendChild(el("p", "event__place", "📍 " + occurrence.place));
+    top.appendChild(body);
+    if (occurrence.big) top.appendChild(el("span", "big-flag", "Big day"));
+    card.appendChild(top);
+
+    var pills = el("ul", "pills");
+    if (occurrence.memberIds.length === 0) {
+      pills.appendChild(el("li", "pill t-coral", "🏡 Whole family"));
+    } else {
+      occurrence.members.forEach(function (id) {
+        var member = board.members[id];
+        pills.appendChild(el("li", "pill t-" + member.token, member.avatar + " " + member.name));
+      });
+    }
+    if (occurrence.driver) pills.appendChild(el("li", "pill", "🚗 " + occurrence.driver + " is driving"));
+    if (pills.children.length) card.appendChild(pills);
+
+    if (board.canRSVP) card.appendChild(buildRSVP(occurrence));
+    return card;
+  }
+
+  function emptyCard(emoji, title, message) {
+    var empty = el("div", "empty");
+    var face = el("span", "emoji", emoji);
+    face.setAttribute("aria-hidden", "true");
+    empty.appendChild(face);
+    empty.appendChild(el("strong", null, title));
+    empty.appendChild(el("span", null, message));
+    return empty;
+  }
+
+  function renderEvents() {
+    eventsNode.textContent = "";
+    rsvpControls = {};
+    var visible = board.occurrences.filter(matchesFilter).sort(function (a, b) {
+      return (a.startDate - b.startDate) || (b.allDay - a.allDay) || a.title.localeCompare(b.title);
+    });
+
+    if (visible.length === 0) {
+      eventsNode.appendChild(board.occurrences.length === 0
+        ? emptyCard("🌤️", "Nothing on the calendar yet", "When the family shares a plan with you, it shows up here.")
+        : emptyCard("🌈", "All clear!", "Nothing shared for this filter yet."));
+      return;
+    }
+
+    var currentDay = null;
+    var listNode = null;
+    visible.forEach(function (occurrence) {
+      var dayKey = isoDay(occurrence.startDate);
+      if (dayKey !== currentDay) {
+        currentDay = dayKey;
+        var section = el("div", "day");
+        var isToday = dayDiff(today, occurrence.startDate) === 0;
+        section.appendChild(el("h3", "day__label" + (isToday ? " is-today" : ""), dayLabel(occurrence.startDate)));
+        listNode = el("ul", "day__events");
+        section.appendChild(listNode);
+        eventsNode.appendChild(section);
+      }
+      listNode.appendChild(buildEvent(occurrence));
+    });
+  }
+
+  function render() {
+    renderHeader();
+    renderFilters();
+    renderCountdowns();
+    renderExtras();
+    renderPhotos();
+    renderEvents();
+    updateSummary();
+  }
+
+  // ---- Send & print ----
+  function rsvpDigest() {
+    var lines = board.occurrences.filter(function (occurrence) { return answerFor(occurrence); }).map(function (occurrence) {
+      var option = rsvpOption(answerFor(occurrence));
+      return option.emoji + " " + occurrence.title + " (" + shortDayFormat.format(occurrence.startDate) + ", " +
+        timeFormat.format(occurrence.startDate) + "): " + option.label;
+    });
+    return "Hi " + board.familyName + "! Here are my RSVPs:\n\n" + lines.join("\n") + "\n\nLove, " + board.viewer.name + " 💛";
+  }
+
+  sendButton.addEventListener("click", function () {
+    var subject = board.viewer.name + "'s RSVPs";
+    var text = rsvpDigest();
+    function openMail() {
+      window.location.href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+    }
+    // Phones get their own share sheet (Messages, WhatsApp, email); everything else gets an email draft.
+    if (navigator.share) {
+      navigator.share({ title: subject, text: text }).catch(function (error) {
+        if (!error || error.name !== "AbortError") openMail();
+      });
+    } else {
+      openMail();
+    }
+  });
+
+  document.getElementById("print-board").addEventListener("click", function () {
+    window.print();
+  });
+
+  // ---- Live loading ----
+  var isLoading = false;
+  var lastLoaded = 0;
+
+  function setState(name) {
+    root.classList.remove("is-loading", "is-error");
+    if (name !== "ready") root.classList.add("is-" + name);
+    statusNode.hidden = name === "ready";
+  }
+
+  function showStatus(emoji, title, message, canRetry) {
+    statusNode.textContent = "";
+    if (emoji) {
+      var face = el("span", "emoji", emoji);
+      face.setAttribute("aria-hidden", "true");
+      statusNode.appendChild(face);
+    } else {
+      statusNode.appendChild(el("span", "spinner"));
+    }
+    statusNode.appendChild(el("strong", null, title));
+    statusNode.appendChild(el("span", null, message));
+    if (canRetry) {
+      var retry = el("button", "btn btn--primary", "🔄 Try again");
+      retry.type = "button";
+      retry.addEventListener("click", function () { loadLive(false); });
+      statusNode.appendChild(retry);
+    }
+  }
+
+  var PROBLEMS = {
+    incomplete: ["🔗", "This link is missing a piece",
+      "Ask the family to send it again from Hubbub: Family, then Share Live Web Link.", false],
+    denied: ["🔒", "This link isn’t working anymore",
+      "The family may have changed how they share. Ask them to send you a fresh link.", false],
+    gone: ["📭", "This board isn’t available",
+      "The family may have stopped sharing it, or hasn’t sent their first update yet. Ask them for a fresh link.", true],
+    offline: ["📡", "Couldn’t reach the family board",
+      "Check your internet connection, then try again.", true]
+  };
+
+  function fail(kind) {
+    var problem = PROBLEMS[kind];
+    board = null;
+    closeLightbox();
+    photosNode.textContent = "";
+    photoSources = Object.create(null);
+    setHeader("🧲", "coral", "Hubbub · Web Companion", "Your Family Board", "", "");
+    showStatus(problem[0], problem[1], problem[2], problem[3]);
+    setState("error");
+  }
+
+  /** Fetches the board. A quiet refresh keeps the current board on screen if the network hiccups. */
+  function loadLive(quiet, announce) {
+    if (isLoading) return;
+    isLoading = true;
+    refreshButton.disabled = true;
+    var keepBoard = quiet && board;
+    if (!keepBoard) {
+      showStatus(null, "Fetching your family board…", "One moment while we ask the family’s calendar.", false);
+      setState("loading");
+    }
+
+    rpc("hubbub_fetch_scoped_board", { p_share_token: live.token }).then(function (data) {
+      var found = unwrapBoard(data);
+      if (!found) {
+        fail("gone");
+        return;
+      }
+      today = startOfDay(new Date());
+      try {
+        board = liveBoard(found.payload, found.envelope);
+        render();
+      } catch (error) {
+        fail("gone");
+        return;
+      }
+      lastLoaded = Date.now();
+      setState("ready");
+      if (announce) hintNode.textContent = "You’re up to date ✓ " + hintNode.textContent;
+    }, function (error) {
+      if (keepBoard) {
+        hintNode.textContent = "Couldn’t check for new plans just now. This is the board from your last visit.";
+        return;
+      }
+      var status = error && error.status;
+      fail(status === 401 || status === 403 || status === 404 ? "denied" : "offline");
+    }).then(finished, finished);
+
+    function finished() {
+      isLoading = false;
+      refreshButton.disabled = false;
+    }
+  }
+
+  // ---- Start ----
+  if (!isLive) {
+    board = sampleBoard();
+    render();
+    return;
+  }
+
+  sendButton.hidden = true;
+  refreshButton.hidden = false;
+  footerNote.textContent = "A live board from your family’s Hubbub calendar.";
+
+  if (!live) {
+    fail("incomplete");
+    return;
+  }
+
+  refreshButton.addEventListener("click", function () {
+    if (pendingSaves === 0) loadLive(true, true);
+  });
+
+  // Coming back to an open tab is a good moment to pick up the family's changes.
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && board && pendingSaves === 0 && Date.now() - lastLoaded > STALE_AFTER) loadLive(true);
+  });
+
+  loadLive(false);
+})();
+</script>
+</body>
+</html>
