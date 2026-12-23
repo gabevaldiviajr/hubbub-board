@@ -6,32 +6,32 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFF8EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1814" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Hubbub Web Companion: a relative's shared family board, right in the browser. No app, no account.">
+<meta name="description" content="Doorhook Web Companion: a relative's shared family board, right in the browser. No app, no account.">
 <!-- A live link carries its key and share token in the address; never pass that along. -->
 <meta name="referrer" content="no-referrer">
-<title>Grandma Rose's Family Board · Hubbub</title>
+<title>Grandma Rose's Family Board · Doorhook</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B2%3C/text%3E%3C/svg%3E">
 <style>
-  /* Hubbub's palette, straight from HubbubTheme.swift: warm paper, crayon-box member colors. */
+  /* Doorhook's palette, straight from HubbubTheme.swift: warm paper, one color per person. */
   :root {
-    --paper: #FFF8EC;
+    --paper: #FBF7F0;
     --card: #FFFFFF;
-    --sunken: #F6ECDB;
-    --ink: #2B2118;
-    --ink-soft: #6B5D4F;
-    --hairline: #EADFCB;
-    --brand: #FF5A5F;
-    --on-brand: #2B2118;
+    --sunken: #F3ECE1;
+    --ink: #2A211A;
+    --ink-soft: #6A5D51;
+    --hairline: #E8DECF;
+    --brand: #CF3F29;
+    --on-brand: #FFFFFF;
     --dot: rgba(43, 33, 24, 0.075);
     --shadow: rgba(43, 33, 24, 0.16);
 
-    --coral-solid: #FF6B5E;     --coral-tint: #FFE4DF;     --coral-on: #2B2118;
-    --sunflower-solid: #FFC13B; --sunflower-tint: #FFF2CC; --sunflower-on: #2B2118;
-    --mint-solid: #34C9A3;      --mint-tint: #D9F6EC;      --mint-on: #2B2118;
-    --blueberry-solid: #3F6BE8; --blueberry-tint: #E0E9FF; --blueberry-on: #FFFFFF;
-    --grape-solid: #8355EE;     --grape-tint: #ECE2FF;     --grape-on: #FFFFFF;
-    --bubblegum-solid: #FF7DB4; --bubblegum-tint: #FFE2EE; --bubblegum-on: #2B2118;
-    --caramel-solid: #C98A4B;   --caramel-tint: #F7E8D6;   --caramel-on: #2B2118;
+    --coral-solid: #FCE5E0;     --coral-tint: #FCE5E0;     --coral-on: #140E0B;
+    --sunflower-solid: #FBEFCF; --sunflower-tint: #FBEFCF; --sunflower-on: #140E0B;
+    --mint-solid: #DCF2E9;      --mint-tint: #DCF2E9;      --mint-on: #140E0B;
+    --blueberry-solid: #E1EAFB; --blueberry-tint: #E1EAFB; --blueberry-on: #FFFFFF;
+    --grape-solid: #EBE4FA;     --grape-tint: #EBE4FA;     --grape-on: #FFFFFF;
+    --bubblegum-solid: #D95C8E; --bubblegum-tint: #FBE4ED; --bubblegum-on: #140E0B;
+    --caramel-solid: #A9714A;   --caramel-tint: #F4E8DD;   --caramel-on: #140E0B;
 
     --radius-card: 22px;
     --radius-chip: 14px;
@@ -44,24 +44,24 @@
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper: #1C1814;
-      --card: #2A241E;
-      --sunken: #231E19;
-      --ink: #FBF3E6;
-      --ink-soft: #BDAF9E;
-      --hairline: #3A322A;
-      --brand: #FF7A7E;
-      --on-brand: #1C1814;
+      --paper: #171310;
+      --card: #241E19;
+      --sunken: #100D0B;
+      --ink: #F8F0E4;
+      --ink-soft: #BBAD9C;
+      --hairline: #3A3129;
+      --brand: #FF7A62;
+      --on-brand: #171310;
       --dot: rgba(251, 243, 230, 0.06);
       --shadow: rgba(0, 0, 0, 0.5);
 
-      --coral-solid: #FF8B7E;     --coral-tint: #4A2A26;     --coral-on: #1C1814;
-      --sunflower-solid: #FFD166; --sunflower-tint: #4A3C17; --sunflower-on: #1C1814;
-      --mint-solid: #5FDDBB;      --mint-tint: #1B3F35;      --mint-on: #1C1814;
-      --blueberry-solid: #86A6FA; --blueberry-tint: #222F52; --blueberry-on: #1C1814;
-      --grape-solid: #B79AF8;     --grape-tint: #35284F;     --grape-on: #1C1814;
-      --bubblegum-solid: #FF9DC8; --bubblegum-tint: #4B2437; --bubblegum-on: #1C1814;
-      --caramel-solid: #DDA872;   --caramel-tint: #41301F;   --caramel-on: #1C1814;
+      --coral-solid: #46271F;     --coral-tint: #46271F;     --coral-on: #171310;
+      --sunflower-solid: #43351A; --sunflower-tint: #43351A; --sunflower-on: #171310;
+      --mint-solid: #1B3A2E;      --mint-tint: #1B3A2E;      --mint-on: #171310;
+      --blueberry-solid: #212F4D; --blueberry-tint: #212F4D; --blueberry-on: #171310;
+      --grape-solid: #33284C;     --grape-tint: #33284C;     --grape-on: #171310;
+      --bubblegum-solid: #F592B7; --bubblegum-tint: #472536; --bubblegum-on: #171310;
+      --caramel-solid: #D8A67F;   --caramel-tint: #3E2E21;   --caramel-on: #171310;
     }
   }
 
@@ -713,7 +713,7 @@
     <div class="masthead">
       <span class="sticker t-bubblegum" id="board-sticker" aria-hidden="true"><span class="sticker__face">👵</span></span>
       <div>
-        <p class="eyebrow" id="board-eyebrow">Hubbub · Web Companion</p>
+        <p class="eyebrow" id="board-eyebrow">Doorhook · Web Companion</p>
         <h1 id="board-title">Grandma Rose's Family Board</h1>
         <p class="sub" id="board-sub">Shared with you by The&nbsp;Marlowes&nbsp;💛</p>
       </div>
@@ -782,8 +782,8 @@
   </main>
 
   <footer>
-    <p><strong>Hubbub</strong> · the family fridge, in your pocket 🧲</p>
-    <p id="footer-note">This showcase uses the sample Marlowe family. In the app, a parent taps <strong>Share Web Board (Android)</strong> on your card to send your real one.</p>
+    <p><strong>Doorhook</strong> · everything by the door.</p>
+    <p id="footer-note">This showcase uses the sample Marlowe family. In the app, a parent opens <strong>People &amp; Circle</strong> and taps <strong>Share</strong> on your card to send your real one.</p>
   </footer>
 </div>
 
@@ -1443,7 +1443,7 @@
     document.getElementById("board-title").textContent = title;
     document.getElementById("board-sub").textContent = sub;
     document.getElementById("board-note").textContent = note;
-    document.title = title + " · Hubbub";
+    document.title = title + " · Doorhook";
   }
 
   function renderHeader() {
@@ -1453,7 +1453,7 @@
     setHeader(
       board.viewer.avatar,
       board.viewer.token,
-      "Hubbub · Live Family Board",
+      "Doorhook · Live Family Board",
       name ? name + "’s Family Board" : "Your Family Board",
       "Shared with you by " + familyLabel() + " 💛",
       "This board is live: it shows just what the family shares with you, and it changes when their plans do. No app needed!" +
@@ -1983,7 +1983,7 @@
 
   var PROBLEMS = {
     incomplete: ["🔗", "This link is missing a piece",
-      "Ask the family to send it again from Hubbub: Family, then Share Live Web Link.", false],
+      "Ask the family to send it again from Doorhook: People & Circle, then Share, then Live Web Link.", false],
     denied: ["🔒", "This link isn’t working anymore",
       "The family may have changed how they share. Ask them to send you a fresh link.", false],
     gone: ["📭", "This board isn’t available",
@@ -1998,7 +1998,7 @@
     closeLightbox();
     photosNode.textContent = "";
     photoSources = Object.create(null);
-    setHeader("🧲", "coral", "Hubbub · Web Companion", "Your Family Board", "", "");
+    setHeader("🧲", "coral", "Doorhook · Web Companion", "Your Family Board", "", "");
     showStatus(problem[0], problem[1], problem[2], problem[3]);
     setState("error");
   }
@@ -2055,7 +2055,7 @@
 
   sendButton.hidden = true;
   refreshButton.hidden = false;
-  footerNote.textContent = "A live board from your family’s Hubbub calendar.";
+  footerNote.textContent = "A live board from your family’s Doorhook calendar.";
 
   if (!live) {
     fail("incomplete");
