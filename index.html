@@ -25,13 +25,19 @@
     --dot: rgba(43, 33, 24, 0.075);
     --shadow: rgba(43, 33, 24, 0.16);
 
-    --coral-solid: #FCE5E0;     --coral-tint: #FCE5E0;     --coral-on: #140E0B;
-    --sunflower-solid: #FBEFCF; --sunflower-tint: #FBEFCF; --sunflower-on: #140E0B;
-    --mint-solid: #DCF2E9;      --mint-tint: #DCF2E9;      --mint-on: #140E0B;
-    --blueberry-solid: #E1EAFB; --blueberry-tint: #E1EAFB; --blueberry-on: #FFFFFF;
-    --grape-solid: #EBE4FA;     --grape-tint: #EBE4FA;     --grape-on: #FFFFFF;
+    --coral-solid: #E8604C;     --coral-tint: #FCE5E0;     --coral-on: #140E0B;
+    --crimson-solid: #C93652;   --crimson-tint: #FCE3E8;   --crimson-on: #FFFFFF;
+    --tangerine-solid: #D96818; --tangerine-tint: #FDEBD9; --tangerine-on: #140E0B;
+    --sunflower-solid: #B97F00; --sunflower-tint: #FBEFCF; --sunflower-on: #140E0B;
+    --sage-solid: #527F36;      --sage-tint: #E7F2DE;      --sage-on: #FFFFFF;
+    --mint-solid: #2F9E77;      --mint-tint: #DCF2E9;      --mint-on: #140E0B;
+    --teal-solid: #167E8A;      --teal-tint: #D9F1F4;      --teal-on: #FFFFFF;
+    --blueberry-solid: #3C72D7; --blueberry-tint: #E1EAFB; --blueberry-on: #FFFFFF;
+    --indigo-solid: #4D54C8;    --indigo-tint: #E5E7FA;    --indigo-on: #FFFFFF;
+    --grape-solid: #7E5BD0;     --grape-tint: #EBE4FA;     --grape-on: #FFFFFF;
     --bubblegum-solid: #D95C8E; --bubblegum-tint: #FBE4ED; --bubblegum-on: #140E0B;
     --caramel-solid: #A9714A;   --caramel-tint: #F4E8DD;   --caramel-on: #140E0B;
+    --slate-solid: #5A6678;     --slate-tint: #E8ECF1;     --slate-on: #FFFFFF;
 
     --radius-card: 22px;
     --radius-chip: 14px;
@@ -55,23 +61,35 @@
       --dot: rgba(251, 243, 230, 0.06);
       --shadow: rgba(0, 0, 0, 0.5);
 
-      --coral-solid: #46271F;     --coral-tint: #46271F;     --coral-on: #171310;
-      --sunflower-solid: #43351A; --sunflower-tint: #43351A; --sunflower-on: #171310;
-      --mint-solid: #1B3A2E;      --mint-tint: #1B3A2E;      --mint-on: #171310;
-      --blueberry-solid: #212F4D; --blueberry-tint: #212F4D; --blueberry-on: #171310;
-      --grape-solid: #33284C;     --grape-tint: #33284C;     --grape-on: #171310;
+      --coral-solid: #FF8A76;     --coral-tint: #46271F;     --coral-on: #171310;
+      --crimson-solid: #F57E95;   --crimson-tint: #4A1F29;   --crimson-on: #171310;
+      --tangerine-solid: #FF9F5A; --tangerine-tint: #4A2B16; --tangerine-on: #171310;
+      --sunflower-solid: #F2BE4B; --sunflower-tint: #43351A; --sunflower-on: #171310;
+      --sage-solid: #94C76E;      --sage-tint: #25371A;      --sage-on: #171310;
+      --mint-solid: #5FCBA3;      --mint-tint: #1B3A2E;      --mint-on: #171310;
+      --teal-solid: #55C7D4;      --teal-tint: #14373D;      --teal-on: #171310;
+      --blueberry-solid: #86AEFA; --blueberry-tint: #212F4D; --blueberry-on: #171310;
+      --indigo-solid: #959BF5;    --indigo-tint: #23264F;    --indigo-on: #171310;
+      --grape-solid: #B59CF2;     --grape-tint: #33284C;     --grape-on: #171310;
       --bubblegum-solid: #F592B7; --bubblegum-tint: #472536; --bubblegum-on: #171310;
       --caramel-solid: #D8A67F;   --caramel-tint: #3E2E21;   --caramel-on: #171310;
+      --slate-solid: #9FAEC2;     --slate-tint: #262C36;     --slate-on: #171310;
     }
   }
 
   .t-coral     { --solid: var(--coral-solid);     --tint: var(--coral-tint);     --on: var(--coral-on); }
+  .t-crimson   { --solid: var(--crimson-solid);   --tint: var(--crimson-tint);   --on: var(--crimson-on); }
+  .t-tangerine { --solid: var(--tangerine-solid); --tint: var(--tangerine-tint); --on: var(--tangerine-on); }
   .t-sunflower { --solid: var(--sunflower-solid); --tint: var(--sunflower-tint); --on: var(--sunflower-on); }
+  .t-sage      { --solid: var(--sage-solid);      --tint: var(--sage-tint);      --on: var(--sage-on); }
   .t-mint      { --solid: var(--mint-solid);      --tint: var(--mint-tint);      --on: var(--mint-on); }
+  .t-teal      { --solid: var(--teal-solid);      --tint: var(--teal-tint);      --on: var(--teal-on); }
   .t-blueberry { --solid: var(--blueberry-solid); --tint: var(--blueberry-tint); --on: var(--blueberry-on); }
+  .t-indigo    { --solid: var(--indigo-solid);    --tint: var(--indigo-tint);    --on: var(--indigo-on); }
   .t-grape     { --solid: var(--grape-solid);     --tint: var(--grape-tint);     --on: var(--grape-on); }
   .t-bubblegum { --solid: var(--bubblegum-solid); --tint: var(--bubblegum-tint); --on: var(--bubblegum-on); }
   .t-caramel   { --solid: var(--caramel-solid);   --tint: var(--caramel-tint);   --on: var(--caramel-on); }
+  .t-slate     { --solid: var(--slate-solid);     --tint: var(--slate-tint);     --on: var(--slate-on); }
 
   *, *::before, *::after { box-sizing: border-box; }
 
@@ -421,6 +439,126 @@
   .rsvp__status { margin-top: 8px; font-size: 0.86rem; font-weight: 700; color: var(--ink-soft); min-height: 1.3em; }
   .rsvp__status.is-set { font-family: var(--handwritten); font-size: 1rem; color: var(--ink); }
 
+  /* ---------- Gatherings: invite, headcount, party size ---------- */
+  .gathering-flag {
+    display: inline-block;
+    margin: 0 0 8px 4px;
+    padding: 4px 12px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--sunflower-tint);
+    border: 1.5px solid var(--sunflower-solid);
+    border-radius: 999px;
+  }
+  .invite {
+    margin: 12px 0 0 4px;
+    padding: 12px 14px;
+    font-family: var(--handwritten);
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    background: var(--sunflower-tint);
+    border-radius: var(--radius-chip);
+  }
+  .headcount { margin: 12px 0 0 4px; }
+  .headcount strong {
+    display: block;
+    padding: 9px 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    background: var(--mint-tint);
+    border-radius: var(--radius-chip);
+  }
+  .headcount small { display: block; margin: 5px 2px 0; font-size: 0.82rem; color: var(--ink-soft); }
+
+  .party { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .party label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.92rem; font-weight: 800; }
+  .party .party__note { flex: 1 1 180px; }
+  .field {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 12px;
+    /* 16px or more, or iPhones zoom the page when the field is tapped. */
+    font: 500 1rem/1.35 var(--rounded);
+    color: var(--ink);
+    background: var(--sunken);
+    border: 1.5px solid var(--hairline);
+    border-radius: var(--radius-chip);
+  }
+  .field::placeholder { color: var(--ink-soft); opacity: 1; }
+  select.field { width: auto; font-weight: 800; }
+  textarea.field { display: block; resize: vertical; }
+  .btn--small { min-height: 44px; padding: 8px 16px; font-size: 0.92rem; }
+  .party .btn--small { width: 100%; }
+
+  .extra { margin: 14px 0 0; padding: 12px 0 0 4px; border-top: 1px dashed var(--hairline); }
+  .extra__title, .extra summary {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .extra summary { display: flex; align-items: center; min-height: 44px; margin: -8px 0; cursor: pointer; }
+  .extra__feedback { margin-top: 8px; }
+  .extra__feedback:empty { display: none; }
+
+  .potluck { padding: 0; margin: 6px 0 0; list-style: none; }
+  .potluck li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+    min-height: 52px;
+    padding: 4px 0;
+  }
+  .potluck li + li { border-top: 1px solid var(--hairline); }
+  .potluck__title { font-weight: 700; overflow-wrap: anywhere; }
+  .potluck__btn {
+    min-height: 44px;
+    padding: 6px 16px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--on-brand);
+    background: var(--brand);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.3, 1.5, 0.6, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .potluck__btn:active { transform: scale(0.95); }
+  .potluck__btn[aria-pressed="true"] { color: var(--ink); background: var(--mint-tint); border-color: var(--mint-solid); }
+  .potluck__btn[disabled] { opacity: 0.6; cursor: progress; }
+
+  .comments { display: grid; gap: 12px; padding: 0; margin: 14px 0 0; list-style: none; }
+  .comments:empty { display: none; }
+  .comments li { display: flex; align-items: flex-start; gap: 10px; }
+  .comments .emoji {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    font-size: 1.1rem;
+    line-height: 1;
+    background: var(--sunken);
+    border-radius: 50%;
+  }
+  .comments__who { font-size: 0.92rem; font-weight: 800; }
+  .comments__who time { margin-left: 6px; font-size: 0.8rem; font-weight: 500; color: var(--ink-soft); }
+  .comments__text { overflow-wrap: anywhere; white-space: pre-wrap; }
+  .comment-form { display: flex; align-items: flex-end; gap: 8px; margin-top: 14px; }
+  .comment-form .btn { flex: none; }
+  .link-btn { margin-top: 12px; padding: 8px 0; min-height: 44px; font-size: 0.9rem; font-weight: 800; color: var(--ink); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+
   .empty {
     padding: 22px 16px;
     text-align: center;
@@ -671,16 +809,23 @@
       --paper: #FFFFFF; --card: #FFFFFF; --sunken: #F6ECDB; --ink: #2B2118; --ink-soft: #6B5D4F;
       --hairline: #EADFCB; --brand: #FF5A5F; --on-brand: #2B2118; --shadow: transparent; --dot: transparent;
       --coral-solid: #FF6B5E;     --coral-tint: #FFE4DF;     --coral-on: #2B2118;
+      --crimson-solid: #C93652;   --crimson-tint: #FCE3E8;   --crimson-on: #FFFFFF;
+      --tangerine-solid: #D96818; --tangerine-tint: #FDEBD9; --tangerine-on: #2B2118;
       --sunflower-solid: #FFC13B; --sunflower-tint: #FFF2CC; --sunflower-on: #2B2118;
+      --sage-solid: #527F36;      --sage-tint: #E7F2DE;      --sage-on: #FFFFFF;
       --mint-solid: #34C9A3;      --mint-tint: #D9F6EC;      --mint-on: #2B2118;
+      --teal-solid: #167E8A;      --teal-tint: #D9F1F4;      --teal-on: #FFFFFF;
       --blueberry-solid: #3F6BE8; --blueberry-tint: #E0E9FF; --blueberry-on: #FFFFFF;
+      --indigo-solid: #4D54C8;    --indigo-tint: #E5E7FA;    --indigo-on: #FFFFFF;
       --grape-solid: #8355EE;     --grape-tint: #ECE2FF;     --grape-on: #FFFFFF;
       --bubblegum-solid: #FF7DB4; --bubblegum-tint: #FFE2EE; --bubblegum-on: #2B2118;
       --caramel-solid: #C98A4B;   --caramel-tint: #F7E8D6;   --caramel-on: #2B2118;
+      --slate-solid: #5A6678;     --slate-tint: #E8ECF1;     --slate-on: #FFFFFF;
     }
     body { background: #FFFFFF; font-size: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .wrap { max-width: none; padding: 0; }
-    .filters, .actions, .hint, .note, .rsvp__feedback, #live-status, .rsvp__btn:not([aria-pressed="true"]) { display: none !important; }
+    .filters, .actions, .hint, .note, .rsvp__feedback, #live-status, .rsvp__btn:not([aria-pressed="true"]),
+    .party, .extra__feedback, .potluck__btn:not([aria-pressed="true"]), .comment-form, .link-btn, .extra--comments { display: none !important; }
     .rsvp__options { display: block; }
     .rsvp__btn[aria-pressed="true"] { display: inline-flex; flex-direction: row; gap: 6px; min-height: 0; padding: 4px 12px; box-shadow: none; }
     .rsvp__status { display: none; }
@@ -701,7 +846,7 @@
 </style>
 <script>
   // A live link must never flash the sample family, so hide the board before the first paint.
-  if (/[?&#](url|key|token)=/.test(window.location.search + window.location.hash)) {
+  if (/[?&#](url|key|token)=/.test(window.location.search + window.location.hash) || window.location.hash === "#invite") {
     document.documentElement.className = "is-live is-loading";
   }
 </script>
@@ -805,7 +950,8 @@
   // This page runs two ways:
   //  - Opened plainly, it shows the sample Marlowe family, so it works straight from a folder.
   //  - Opened with ?url=<supabase_url>&key=<anon_key>&token=<share_token>, it fetches one relative's
-  //    real board from the family's Supabase project and sends RSVPs straight back.
+  //    real board from the family's Supabase project and sends RSVPs, potluck sign-ups and comments straight back.
+  // A gathering invite in a group chat links to #invite: nobody's own board, so it only points people to theirs.
   // Everything that comes from the network is written with textContent, never as markup.
 
   // ---- Sample board: what Grandma Rose is allowed to see of the Marlowes' week. ----
@@ -829,7 +975,24 @@
     { id: "soccer", title: "Mia’s soccer practice", sticker: "⚽️", day: 7, start: [16, 30], minutes: 75,
       place: "Maple Park • Field 2", members: ["mia"], driver: "Jo" },
     { id: "grandpa-birthday", title: "Grandpa’s birthday", sticker: "🎂", day: 9, start: [12, 0], minutes: 120,
-      place: "Grandpa’s house", members: [], token: "sunflower", big: true }
+      place: "Grandpa’s house", members: [], token: "sunflower", big: true,
+      gathering: {
+        invite: "Grandpa is turning 70! Come hungry, and don’t tell him about the piñata. 🤫",
+        potluck: [
+          { id: "cake", title: "Birthday cake", by: "Jo" },
+          { id: "tortillas", title: "Tortillas", by: "" },
+          { id: "salsa", title: "Salsa & guacamole", by: "Aunt Clara" },
+          { id: "drinks", title: "Drinks & ice", by: "" }
+        ],
+        comments: [
+          { id: "c1", name: "Aunt Clara", avatar: "🦋", text: "We’ll bring the folding chairs too!", hoursAgo: 26 },
+          { id: "c2", name: "Sam", avatar: "🌻", text: "Parking is easiest on Maple Street.", hoursAgo: 3 }
+        ],
+        others: [
+          { status: "going", guests: 4 }, { status: "going", guests: 5 },
+          { status: "maybe", guests: 2 }, { status: "cheering", guests: 1 }
+        ]
+      } }
   ];
 
   var SAMPLE_COUNTDOWNS = [
@@ -846,7 +1009,7 @@
   ];
 
   // The crayon box, and the color each kind of event falls back to when its people aren't known.
-  var TOKENS = ["coral", "sunflower", "mint", "blueberry", "grape", "bubblegum", "caramel"];
+  var TOKENS = ["coral", "crimson", "tangerine", "sunflower", "sage", "mint", "teal", "blueberry", "indigo", "grape", "bubblegum", "caramel", "slate"];
   var CATEGORY_LOOK = {
     school: ["blueberry", "🎒"], sports: ["mint", "⚽️"], work: ["caramel", "💼"], appointment: ["coral", "🩺"],
     birthday: ["sunflower", "🎂"], family: ["coral", "🏡"], travel: ["blueberry", "✈️"], chore: ["caramel", "🧹"],
@@ -860,6 +1023,10 @@
   var STALE_AFTER = 2 * 60 * 1000;
   var MAX_PHOTOS = 24;
   var PHOTOS_AT_ONCE = 3;
+  var MAX_GUESTS = 12;
+  var MAX_NOTE = 140;
+  var MAX_COMMENT = 500;
+  var COMMENTS_SHOWN = 4;
 
   // ---- Small helpers ----
   function el(tag, className, text) {
@@ -974,6 +1141,48 @@
     return RSVP.some(function (option) { return option.id === value; }) ? value : null;
   }
 
+  /** A party size from 1 up. Anything odd counts as one person. */
+  function guestCount(value) {
+    var count = Math.round(Number(value));
+    return isFinite(count) && count >= 1 ? Math.min(count, 99) : 1;
+  }
+
+  function parsePotluck(value, viewerId) {
+    return list(value).slice(0, 60).map(function (raw) {
+      var claimer = uuid(field(raw, "claimedByMemberID"));
+      var name = clip(field(raw, "claimedByName"), "", 40);
+      return {
+        id: uuid(field(raw, "id")),
+        title: clip(field(raw, "title"), "", 80),
+        // Other people arrive as a name only; the server keeps their IDs to itself.
+        by: name || (claimer ? "Someone" : ""),
+        mine: Boolean(claimer) && claimer === viewerId
+      };
+    }).filter(function (item) { return item.id && item.title; });
+  }
+
+  function parseComments(value) {
+    return list(value).map(function (raw) {
+      return {
+        name: clip(field(raw, "authorName"), "Family", 40),
+        avatar: glyph(field(raw, "authorAvatar"), "💬"),
+        text: clip(field(raw, "text"), "", MAX_COMMENT),
+        at: parseDate(field(raw, "createdAt"))
+      };
+    }).filter(function (comment) { return comment.text; }).sort(function (a, b) { return (a.at || 0) - (b.at || 0); }).slice(-100);
+  }
+
+  /** "Just now", "3 hours ago", "yesterday". */
+  function timeAgo(date) {
+    var minutes = Math.round((Date.now() - date.getTime()) / 60000);
+    if (minutes < 1) return "Just now";
+    if (minutes >= 60 * 24 * 7 || !window.Intl || !Intl.RelativeTimeFormat) return countdownDate.format(date);
+    var relative = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+    if (minutes < 60) return relative.format(-minutes, "minute");
+    if (minutes < 60 * 24) return relative.format(-Math.round(minutes / 60), "hour");
+    return relative.format(-Math.round(minutes / 1440), "day");
+  }
+
   /** Dates arrive as ISO text, or as numbers counted from 1970 or (Swift's default) from 2001. */
   function parseDate(value) {
     var time = NaN;
@@ -1024,6 +1233,9 @@
     function matches(day) {
       switch (event.rule) {
         case "weekdays": return day.getDay() >= 1 && day.getDay() <= 5;
+        // The app counts Sunday as 1. With no days picked, it repeats on the day it started.
+        case "customWeekdays":
+          return event.weekdays.length ? event.weekdays.indexOf(day.getDay() + 1) !== -1 : dayDiff(anchor, day) % 7 === 0;
         case "weekly": return dayDiff(anchor, day) % 7 === 0;
         case "biweekly": return dayDiff(anchor, day) % 14 === 0;
         case "monthly": return day.getDate() === anchor.getDate();
@@ -1070,7 +1282,19 @@
       var start = addDays(today, event.day);
       start.setHours(event.start[0], event.start[1], 0, 0);
       var key = event.id + "@" + isoDay(start);
+      var party = event.gathering;
       return {
+        social: {
+          key: key, gathering: Boolean(party), invite: party ? party.invite : "",
+          potluck: party ? party.potluck.map(function (item) {
+            return { id: item.id, title: item.title, by: item.by, mine: false };
+          }) : [],
+          comments: party ? party.comments.map(function (comment) {
+            return { name: comment.name, avatar: comment.avatar, text: comment.text, at: new Date(Date.now() - comment.hoursAgo * 3600000) };
+          }) : [],
+          others: party ? party.others : [], total: null, isPartial: false
+        },
+        guests: 1, note: "",
         key: key, rsvpKey: key, eventId: event.id, title: event.title, sticker: event.sticker,
         startDate: start, endDate: new Date(start.getTime() + event.minutes * 60000), allDay: false,
         place: event.place, memberIds: event.members, members: event.members,
@@ -1130,8 +1354,31 @@
       var stamp = parseDate(field(raw, "updatedAt"));
       var at = stamp ? stamp.getTime() : 0;
       if (!serverAnswers[eventId] || at >= serverAnswers[eventId].at) {
-        serverAnswers[eventId] = { status: validStatus(field(raw, "status")), at: at };
+        serverAnswers[eventId] = {
+          status: validStatus(field(raw, "status")), at: at,
+          guests: guestCount(field(raw, "guestCount")), note: clip(field(raw, "note"), "", MAX_NOTE)
+        };
       }
+    }
+
+    /** Everyone else's answers on this event, one each. */
+    function otherAnswers(raw) {
+      var seenPeople = Object.create(null);
+      return list(field(raw, "rsvps")).map(function (answer) {
+        var who = uuid(field(answer, "memberID"));
+        var status = validStatus(field(answer, "status"));
+        if (!who || who === viewerId || !status || seenPeople[who]) return null;
+        seenPeople[who] = true;
+        return { status: status, guests: guestCount(field(answer, "guestCount")) };
+      }).filter(Boolean);
+    }
+
+    /** The whole family's tally, when the server adds one up. It knows about answers this board leaves out. */
+    function serverTotal(raw) {
+      var total = field(raw, "headcount");
+      if (!total || typeof total !== "object") return null;
+      function number(name) { return Math.max(0, Math.round(Number(field(total, name))) || 0); }
+      return { going: number("goingPeople"), maybe: number("maybePeople"), cheering: number("cheeringCount") };
     }
     list(field(envelope, "rsvps")).concat(list(field(payload, "rsvps"))).forEach(function (raw) {
       noteAnswer(uuid(field(raw, "eventID")), raw);
@@ -1143,7 +1390,11 @@
       var visibility = field(raw, "visibility");
       if (visibility === "householdOnly") return false;
       if (visibility === "custom") {
-        return list(field(raw, "sharedWithMemberIDs")).map(uuid).indexOf(viewerId) !== -1;
+        if (list(field(raw, "sharedWithMemberIDs")).map(uuid).indexOf(viewerId) !== -1) return true;
+        var branch = String(field(rule, "familyGroup") || "").trim().toLowerCase();
+        return Boolean(branch) && list(field(raw, "invitedGroups")).some(function (name) {
+          return typeof name === "string" && name.trim().toLowerCase() === branch;
+        });
       }
       if (visibility !== "autoCircle" || !rule) return true;
       var categories = field(rule, "autoSharedCategories");
@@ -1175,6 +1426,9 @@
 
       list(field(raw, "rsvps")).forEach(function (answer) { noteAnswer(id, answer); });
       var known = memberIds.filter(function (memberId) { return Boolean(members[memberId]); });
+      var primaryId = uuid(field(raw, "primaryMemberID"));
+      var primaryMember = (primaryId && (!known.length || known.indexOf(primaryId) !== -1)) ? members[primaryId] : null;
+      var eventColor = primaryMember ? primaryMember.token : (known.length ? members[known[0]].token : look[0]);
       var driver = members[uuid(field(raw, "driverMemberID"))];
       var repeat = field(raw, "recurrenceRule");
       var event = {
@@ -1182,12 +1436,25 @@
         end: end,
         allDay: field(raw, "isAllDay") === true,
         rule: typeof repeat === "string" ? repeat : "none",
+        weekdays: list(field(raw, "recurrenceWeekdays")),
         recurrenceEnd: parseDate(field(raw, "recurrenceEnd")),
         excludedDays: list(field(raw, "excludedDays")),
         completedDays: list(field(raw, "completedDays")),
         completed: field(raw, "isCompleted") === true
       };
-      var answer = serverAnswers[id] || { status: null, at: 0 };
+      var answer = serverAnswers[id] || { status: null, at: 0, guests: 1, note: "" };
+      var total = serverTotal(raw);
+      // A repeating event is one conversation, so all of its cards share this.
+      var social = {
+        key: id,
+        gathering: field(raw, "isSpecialGathering") === true,
+        invite: clip(field(raw, "inviteMessage"), "", 400),
+        potluck: parsePotluck(field(raw, "potluckItems"), viewerId),
+        comments: parseComments(field(raw, "comments")),
+        others: otherAnswers(raw),
+        total: total,
+        isPartial: isCircle && !total
+      };
 
       // Photos usually come from plans that already happened, so they don't wait for an upcoming day.
       list(field(raw, "memories")).forEach(function (memory) {
@@ -1202,7 +1469,7 @@
           caption: clip(field(memory, "caption"), "", 200),
           eventTitle: clip(field(raw, "title"), "Family plan", 120),
           sticker: glyph(field(raw, "sticker"), look[1]),
-          color: known.length ? members[known[0]].token : look[0],
+          color: eventColor,
           takenAt: parseDate(field(memory, "takenAt")) || start
         });
       });
@@ -1223,11 +1490,14 @@
           place: clip(field(raw, "location"), "", 120),
           memberIds: memberIds,
           members: known,
-          color: known.length ? members[known[0]].token : look[0],
+          color: eventColor,
           driver: driver ? driver.name : null,
           big: field(raw, "isBigEvent") === true,
           rsvp: answer.status,
-          rsvpAt: answer.at
+          rsvpAt: answer.at,
+          guests: answer.guests,
+          note: answer.note,
+          social: social
         });
       });
     });
@@ -1394,13 +1664,20 @@
   var board = null;
 
   /** The answer to show: the newest of what this browser sent and what the family has on file. */
-  function answerFor(occurrence) {
+  function replyFor(occurrence) {
     if (has(saved, occurrence.rsvpKey)) {
       var entry = saved[occurrence.rsvpKey];
-      if (!board.live) return validStatus(entry);
-      if (entry && typeof entry === "object" && !(occurrence.rsvpAt > entry.t)) return validStatus(entry.s);
+      // Sample answers used to be saved as a bare word.
+      if (!board.live && (entry === null || typeof entry === "string")) entry = { s: entry };
+      if (entry && typeof entry === "object" && !(board.live && occurrence.rsvpAt > entry.t)) {
+        return { status: validStatus(entry.s), guests: guestCount(entry.n), note: clip(entry.m, "", MAX_NOTE) };
+      }
     }
-    return occurrence.rsvp || null;
+    return { status: occurrence.rsvp || null, guests: occurrence.guests, note: occurrence.note };
+  }
+
+  function answerFor(occurrence) {
+    return replyFor(occurrence).status;
   }
 
   function rsvpOption(id) {
@@ -1457,7 +1734,7 @@
       name ? name + "’s Family Board" : "Your Family Board",
       "Shared with you by " + familyLabel() + " 💛",
       "This board is live: it shows just what the family shares with you, and it changes when their plans do. No app needed!" +
-        (board.canRSVP ? " Tap an answer and it lands on their calendar." : "")
+        (board.canRSVP ? " Tap an answer, sign up to bring something, or leave a comment, and it lands on their calendar." : "")
     );
     hintNode.textContent = board.canRSVP
       ? "Your answers go straight to the family calendar. There’s nothing else to send."
@@ -1729,21 +2006,51 @@
     sendButton.disabled = answered === 0;
   }
 
-  function statusText(option) {
-    return option ? "You said: " + option.emoji + " " + option.label : "Not answered yet. Tap one!";
+  function statusText(option, reply) {
+    if (!option) return "Not answered yet. Tap one!";
+    var party = reply.status !== "cheering" && reply.guests > 1 ? " · " + reply.guests + " people" : "";
+    return "You said: " + option.emoji + " " + option.label + party;
+  }
+
+  // Half-finished typing, kept here so a redraw (a filter tap, fresh plans arriving) never eats it.
+  var partyDrafts = {};
+  var commentDrafts = {};
+  var openComments = {};
+  // What last happened to a sign-up or a comment, by "potluck:" or "comment:" and event.
+  var notices = {};
+  // Redraws for the shared parts of each event, by event.
+  var socialControls = {};
+
+  function partyDraft(occurrence) {
+    if (has(partyDrafts, occurrence.rsvpKey)) return partyDrafts[occurrence.rsvpKey];
+    var reply = replyFor(occurrence);
+    return { guests: Math.min(reply.guests, MAX_GUESTS), note: reply.note };
+  }
+
+  /** What an answer would send: cheering from home never brings a crowd. */
+  function replyWith(status, draft) {
+    return { status: status, guests: status === "cheering" || !status ? 1 : draft.guests, note: status ? draft.note.trim() : "" };
+  }
+
+  function refreshSocial(key) {
+    if (has(socialControls, key)) socialControls[key].forEach(function (refresh) { refresh(); });
   }
 
   /** Sends one answer to the family's calendar, showing it right away and undoing it if it doesn't land. */
-  function saveLive(occurrence, next, origin) {
+  function saveLive(occurrence, reply, origin) {
     var key = occurrence.rsvpKey;
     var hadEntry = has(saved, key);
     var previous = saved[key];
-    saved[key] = { s: next, t: Date.now() };
+    var draft = partyDrafts[key];
+    saved[key] = { s: reply.status, n: reply.guests, m: reply.note, t: Date.now() };
+    // Taking an answer back keeps the party size and note handy in case it was a slip.
+    if (reply.status) delete partyDrafts[key];
     controlsFor(key).forEach(function (control) {
       control.refresh();
       control.setBusy(true);
       control.showPill(control === origin ? "saving" : "", control === origin ? "Saving…" : "");
     });
+    refreshSocial(occurrence.social.key);
     updateSummary();
     pendingSaves += 1;
 
@@ -1756,22 +2063,26 @@
         control.setBusy(false);
         control.showPill(control === target ? kind : "", control === target ? text : "");
       });
+      refreshSocial(occurrence.social.key);
       updateSummary();
     }
 
     rpc("hubbub_submit_circle_rsvp", {
       p_share_token: live.token,
       p_event_id: occurrence.eventId,
-      p_status: next
+      p_status: reply.status,
+      p_guest_count: reply.guests,
+      p_note: reply.note
     }).then(function (result) {
       if (result && typeof result === "object" &&
           (result.ok === false || result.success === false || result.error)) {
         throw new Error("The family calendar turned the answer down.");
       }
       persist();
-      announce("saved", next ? "Saved to family calendar ✓" : "Answer cleared ✓");
+      announce("saved", reply.status ? "Saved to family calendar ✓" : "Answer cleared ✓");
     }).catch(function () {
       if (hadEntry) saved[key] = previous; else delete saved[key];
+      if (draft) partyDrafts[key] = draft;
       announce("error", "That didn’t save. Check your connection and tap again.");
     }).then(function () {
       pendingSaves -= 1;
@@ -1779,6 +2090,7 @@
   }
 
   function buildRSVP(occurrence) {
+    var key = occurrence.rsvpKey;
     var group = el("fieldset", "rsvp");
     group.appendChild(el("legend", null, "Can you make it?"));
     var options = el("div", "rsvp__options");
@@ -1787,27 +2099,78 @@
     var feedback = el("p", "rsvp__feedback");
     feedback.setAttribute("role", "status");
 
+    // How many are coming, and a word to go with it.
+    var party = el("div", "party");
+    var guestsLabel = el("label", null, "How many?");
+    var guests = el("select", "field");
+    for (var count = 1; count <= MAX_GUESTS; count++) {
+      var choice = el("option", null, String(count));
+      choice.value = String(count);
+      guests.appendChild(choice);
+    }
+    guestsLabel.appendChild(guests);
+    var note = el("input", "field party__note");
+    note.type = "text";
+    note.maxLength = MAX_NOTE;
+    note.placeholder = "Add a note (optional)";
+    note.setAttribute("aria-label", "Note with your answer to " + occurrence.title + ", optional");
+    var update = el("button", "btn btn--primary btn--small", "Update my answer");
+    update.type = "button";
+    party.appendChild(guestsLabel);
+    party.appendChild(note);
+    party.appendChild(update);
+
+    function send(answer) {
+      var reply = replyWith(answer, partyDraft(occurrence));
+      if (board.live) {
+        saveLive(occurrence, reply, control);
+        return;
+      }
+      saved[key] = { s: reply.status, n: reply.guests, m: reply.note };
+      if (reply.status) delete partyDrafts[key];
+      persist();
+      control.refresh();
+      refreshSocial(occurrence.social.key);
+      updateSummary();
+    }
+
     var control = {
       refresh: function () {
-        var current = answerFor(occurrence);
+        var reply = replyFor(occurrence);
+        var draft = partyDraft(occurrence);
         Array.prototype.forEach.call(options.children, function (button) {
-          button.setAttribute("aria-pressed", String(button.dataset.rsvp === current));
+          button.setAttribute("aria-pressed", String(button.dataset.rsvp === reply.status));
         });
-        var option = rsvpOption(current);
-        status.textContent = statusText(option);
+        guests.value = String(draft.guests);
+        if (note.value !== draft.note) note.value = draft.note;
+        // Everyday plans stay a one-tap answer until there's an answer to add to.
+        party.hidden = !occurrence.social.gathering && !(reply.status === "going" || reply.status === "maybe");
+        var next = replyWith(reply.status, draft);
+        update.hidden = !reply.status || (next.guests === Math.min(reply.guests, MAX_GUESTS) && next.note === reply.note);
+        var option = rsvpOption(reply.status);
+        status.textContent = statusText(option, reply);
         status.classList.toggle("is-set", Boolean(option));
       },
       setBusy: function (busy) {
         group.setAttribute("aria-busy", String(busy));
         Array.prototype.forEach.call(options.children, function (button) { button.disabled = busy; });
+        update.disabled = busy;
       },
       showPill: function (kind, text) {
         feedback.textContent = "";
         if (text) feedback.appendChild(el("span", "saved-pill" + (kind ? " is-" + kind : ""), text));
       }
     };
-    if (!has(rsvpControls, occurrence.rsvpKey)) rsvpControls[occurrence.rsvpKey] = [];
-    rsvpControls[occurrence.rsvpKey].push(control);
+    if (!has(rsvpControls, key)) rsvpControls[key] = [];
+    rsvpControls[key].push(control);
+
+    function keepDraft() {
+      partyDrafts[key] = { guests: guestCount(guests.value), note: note.value };
+      controlsFor(key).forEach(function (other) { other.refresh(); });
+    }
+    guests.addEventListener("change", keepDraft);
+    note.addEventListener("input", keepDraft);
+    update.addEventListener("click", function () { send(answerFor(occurrence)); });
 
     RSVP.forEach(function (option) {
       var button = el("button", "rsvp__btn t-" + option.token);
@@ -1819,41 +2182,277 @@
       button.appendChild(el("span", null, option.label));
       button.addEventListener("click", function () {
         // Tapping your current answer takes it back.
-        var next = answerFor(occurrence) === option.id ? null : option.id;
-        if (board.live) {
-          saveLive(occurrence, next, control);
-          return;
-        }
-        saved[occurrence.rsvpKey] = next;
-        persist();
-        control.refresh();
-        updateSummary();
+        send(answerFor(occurrence) === option.id ? null : option.id);
       });
       options.appendChild(button);
     });
 
     group.appendChild(options);
+    group.appendChild(party);
     group.appendChild(status);
     group.appendChild(feedback);
     control.refresh();
     return group;
   }
 
+  // ---- Headcount, potluck, comments ----
+
+  /** Everyone's answers plus this relative's own, which may be newer than the board. */
+  function headcount(occurrence) {
+    var social = occurrence.social;
+    var mine = replyFor(occurrence);
+    var count = { going: 0, maybe: 0, cheering: 0 };
+    function add(answer, sign) {
+      if (answer.status) count[answer.status] += sign * (answer.status === "cheering" ? 1 : answer.guests);
+    }
+    if (social.total) {
+      count.going = social.total.going;
+      count.maybe = social.total.maybe;
+      count.cheering = social.total.cheering;
+      // The server's tally already has the answer it knew about; swap in the current one.
+      add({ status: occurrence.rsvp, guests: occurrence.guests }, -1);
+    } else {
+      social.others.forEach(function (answer) { add(answer, 1); });
+    }
+    add(mine, 1);
+    return count;
+  }
+
+  function buildHeadcount(occurrence) {
+    var social = occurrence.social;
+    var box = el("p", "headcount");
+    var line = el("strong");
+    box.appendChild(line);
+    if (social.isPartial) box.appendChild(el("small", null, "Counts you and the household. Other relatives’ answers stay private."));
+    function refresh() {
+      var count = headcount(occurrence);
+      var parts = [];
+      if (count.going > 0) parts.push("🎉\u00a0" + count.going + "\u00a0going");
+      if (count.maybe > 0) parts.push("🤔\u00a0" + count.maybe + "\u00a0maybe");
+      if (count.cheering > 0) parts.push("📣\u00a0" + count.cheering + "\u00a0cheering");
+      line.textContent = parts.length ? parts.join(" · ") : "No replies yet. Be the first!";
+    }
+    refresh();
+    onSocialChange(social.key, refresh);
+    return box;
+  }
+
+  function onSocialChange(key, refresh) {
+    if (!has(socialControls, key)) socialControls[key] = [];
+    socialControls[key].push(refresh);
+  }
+
+  function noticeLine(id) {
+    var node = el("p", "extra__feedback");
+    node.setAttribute("role", "status");
+    return {
+      node: node,
+      refresh: function () {
+        var notice = has(notices, id) ? notices[id] : null;
+        var text = notice ? notice.text : "";
+        if (node.textContent === text) return;
+        node.textContent = "";
+        if (text) node.appendChild(el("span", "saved-pill is-" + notice.kind, text));
+      }
+    };
+  }
+
+  /** Runs a sign-up or comment on the server. `apply` gets the fresh list it sends back. */
+  function sendSocial(occurrence, notice, name, body, apply, problem) {
+    var key = occurrence.social.key;
+    notices[notice] = { kind: "saving", text: "Saving…", busy: true };
+    refreshSocial(key);
+    pendingSaves += 1;
+    body.p_share_token = live.token;
+    body.p_event_id = occurrence.eventId;
+    var refused = false;
+    rpc(name, body).then(function (result) {
+      if (!Array.isArray(result)) throw new Error("The family calendar sent back something unexpected.");
+      // A refresh may have redrawn the board meanwhile, so change what is on screen now.
+      board.occurrences.forEach(function (other) { if (other.social.key === key) apply(other.social, result); });
+      delete notices[notice];
+      return true;
+    }).catch(function (error) {
+      refused = Boolean(error && error.status >= 400 && error.status < 500);
+      notices[notice] = { kind: "error", text: refused ? problem : "That didn’t save. Check your connection and try again." };
+      return false;
+    }).then(function () {
+      pendingSaves -= 1;
+      refreshSocial(key);
+      // Turned down usually means the board has moved on, so go and look.
+      if (refused && pendingSaves === 0) loadLive(true);
+    });
+  }
+
+  function isBusy(id) {
+    return has(notices, id) && notices[id].busy === true;
+  }
+
+  function buildPotluck(occurrence) {
+    var social = occurrence.social;
+    var notice = "potluck:" + social.key;
+    var section = el("div", "extra");
+    section.appendChild(el("h5", "extra__title", "What to bring"));
+    var items = el("ul", "potluck");
+    var line = noticeLine(notice);
+    section.appendChild(items);
+    section.appendChild(line.node);
+
+    function toggle(item) {
+      if (isBusy(notice)) return;
+      if (!board.live) {
+        item.mine = !item.mine;
+        item.by = item.mine ? board.viewer.name : "";
+        refreshSocial(social.key);
+        return;
+      }
+      sendSocial(occurrence, notice, "hubbub_claim_circle_potluck", { p_item_id: item.id }, function (target, result) {
+        target.potluck = parsePotluck(result, board.viewer.id);
+      }, "Someone may have just claimed that one. Here’s the latest list.");
+    }
+
+    function refresh() {
+      var focused = document.activeElement && items.contains(document.activeElement) ? document.activeElement.dataset.item : null;
+      items.textContent = "";
+      social.potluck.forEach(function (item) {
+        var row = el("li");
+        row.appendChild(el("span", "potluck__title", item.title));
+        if (item.by && !item.mine) {
+          row.appendChild(el("span", "pill t-mint", "✓ Claimed by " + item.by));
+        } else if (item.mine || board.canRSVP) {
+          var button = el("button", "potluck__btn", item.mine ? "✓ You’re bringing this" : "I’ll bring this!");
+          button.type = "button";
+          button.dataset.item = item.id;
+          button.setAttribute("aria-pressed", String(item.mine));
+          button.setAttribute("aria-label", (item.mine ? "You’re bringing " + item.title + ". Tap to undo" : "I’ll bring " + item.title));
+          button.disabled = isBusy(notice);
+          button.addEventListener("click", function () { toggle(item); });
+          row.appendChild(button);
+          if (focused === item.id) window.setTimeout(function () { button.focus(); }, 0);
+        } else {
+          row.appendChild(el("span", "pill", "Still needed"));
+        }
+        items.appendChild(row);
+      });
+      line.refresh();
+    }
+    refresh();
+    onSocialChange(social.key, refresh);
+    return section;
+  }
+
+  function buildComments(occurrence) {
+    var social = occurrence.social;
+    var key = social.key;
+    var notice = "comment:" + key;
+    // One key per card: opening a weekly practice shouldn't open every week of it.
+    var cardKey = occurrence.key;
+    var section = el("details", "extra extra--comments");
+    section.open = has(openComments, cardKey) ? openComments[cardKey] : social.gathering || social.comments.length > 0;
+    section.addEventListener("toggle", function () { openComments[cardKey] = section.open; });
+    var summary = el("summary");
+    section.appendChild(summary);
+    var earlier = el("button", "link-btn");
+    earlier.type = "button";
+    var showsAll = false;
+    earlier.addEventListener("click", function () { showsAll = true; refresh(); });
+    section.appendChild(earlier);
+    var items = el("ul", "comments");
+    section.appendChild(items);
+
+    var form = el("form", "comment-form");
+    var input = el("textarea", "field");
+    input.rows = 1;
+    input.maxLength = MAX_COMMENT;
+    input.placeholder = "Write a comment…";
+    input.setAttribute("aria-label", "Comment on " + occurrence.title);
+    var send = el("button", "btn btn--primary btn--small", "Send");
+    send.type = "submit";
+    form.appendChild(input);
+    form.appendChild(send);
+    section.appendChild(form);
+    var line = noticeLine(notice);
+    section.appendChild(line.node);
+
+    input.addEventListener("input", function () {
+      commentDrafts[key] = input.value;
+      send.disabled = !input.value.trim();
+    });
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var text = input.value.trim();
+      if (!text || isBusy(notice)) return;
+      if (!board.live) {
+        social.comments.push({ name: board.viewer.name, avatar: board.viewer.avatar, text: text, at: new Date() });
+        delete commentDrafts[key];
+        refreshSocial(key);
+        return;
+      }
+      sendSocial(occurrence, notice, "hubbub_add_circle_comment", { p_text: text }, function (target, result) {
+        target.comments = parseComments(result);
+        // Keep anything typed while this one was on its way.
+        if ((commentDrafts[key] || "").trim() === text) delete commentDrafts[key];
+      }, "That comment didn’t go through. The plan may have changed.");
+    });
+
+    function refresh() {
+      var count = social.comments.length;
+      summary.textContent = count ? "💬 Comments · " + count : "💬 Add a comment";
+      var hidden = showsAll ? 0 : Math.max(0, count - COMMENTS_SHOWN);
+      earlier.hidden = hidden === 0;
+      earlier.textContent = "Show " + hidden + " earlier";
+      items.textContent = "";
+      social.comments.slice(hidden).forEach(function (comment) {
+        var row = el("li");
+        var face = el("span", "emoji", comment.avatar);
+        face.setAttribute("aria-hidden", "true");
+        row.appendChild(face);
+        var words = el("div");
+        var who = el("p", "comments__who", comment.name);
+        if (comment.at) {
+          var when = el("time", null, timeAgo(comment.at));
+          when.dateTime = comment.at.toISOString();
+          who.appendChild(document.createTextNode(" "));
+          who.appendChild(when);
+        }
+        words.appendChild(who);
+        words.appendChild(el("p", "comments__text", comment.text));
+        row.appendChild(words);
+        items.appendChild(row);
+      });
+      var draft = commentDrafts[key] || "";
+      if (input.value !== draft) input.value = draft;
+      send.disabled = isBusy(notice) || !draft.trim();
+      line.refresh();
+    }
+    refresh();
+    onSocialChange(key, refresh);
+    return section;
+  }
+
+  function allDayText(occurrence) {
+    var last = addDays(occurrence.endDate, -1);
+    return dayDiff(occurrence.startDate, last) > 0 ? "All day, through " + shortDayFormat.format(last) : "All day";
+  }
+
   function buildEvent(occurrence) {
     var card = el("li", "event t-" + occurrence.color);
+    var social = occurrence.social;
+    if (social.gathering) card.appendChild(el("p", "gathering-flag", "🎉 Family Gathering"));
 
     var top = el("div", "event__top");
     top.appendChild(sticker(occurrence.sticker, occurrence.color));
     var body = el("div", "event__body");
     body.appendChild(el("h4", "event__title", occurrence.title));
     var when = occurrence.allDay
-      ? "All day"
+      ? allDayText(occurrence)
       : timeFormat.format(occurrence.startDate) + " – " + timeFormat.format(occurrence.endDate);
     body.appendChild(el("p", "event__time", when));
     if (occurrence.place) body.appendChild(el("p", "event__place", "📍 " + occurrence.place));
     top.appendChild(body);
-    if (occurrence.big) top.appendChild(el("span", "big-flag", "Big day"));
+    if (occurrence.big && !social.gathering) top.appendChild(el("span", "big-flag", "Big day"));
     card.appendChild(top);
+    if (social.gathering && social.invite) card.appendChild(el("p", "invite", social.invite));
 
     var pills = el("ul", "pills");
     if (occurrence.memberIds.length === 0) {
@@ -1867,7 +2466,10 @@
     if (occurrence.driver) pills.appendChild(el("li", "pill", "🚗 " + occurrence.driver + " is driving"));
     if (pills.children.length) card.appendChild(pills);
 
+    if (social.gathering || social.others.length) card.appendChild(buildHeadcount(occurrence));
     if (board.canRSVP) card.appendChild(buildRSVP(occurrence));
+    if (social.potluck.length) card.appendChild(buildPotluck(occurrence));
+    card.appendChild(buildComments(occurrence));
     return card;
   }
 
@@ -1884,6 +2486,7 @@
   function renderEvents() {
     eventsNode.textContent = "";
     rsvpControls = {};
+    socialControls = {};
     var visible = board.occurrences.filter(matchesFilter).sort(function (a, b) {
       return (a.startDate - b.startDate) || (b.allDay - a.allDay) || a.title.localeCompare(b.title);
     });
@@ -1925,9 +2528,14 @@
   // ---- Send & print ----
   function rsvpDigest() {
     var lines = board.occurrences.filter(function (occurrence) { return answerFor(occurrence); }).map(function (occurrence) {
-      var option = rsvpOption(answerFor(occurrence));
+      var reply = replyFor(occurrence);
+      var option = rsvpOption(reply.status);
+      var bringing = occurrence.social.potluck.filter(function (item) { return item.mine; }).map(function (item) { return item.title; });
       return option.emoji + " " + occurrence.title + " (" + shortDayFormat.format(occurrence.startDate) + ", " +
-        timeFormat.format(occurrence.startDate) + "): " + option.label;
+        timeFormat.format(occurrence.startDate) + "): " + option.label +
+        (reply.status !== "cheering" && reply.guests > 1 ? " " + reply.guests + " people." : "") +
+        (reply.note ? " “" + reply.note + "”" : "") +
+        (bringing.length ? " Bringing: " + bringing.join(", ") + "." : "");
     });
     return "Hi " + board.familyName + "! Here are my RSVPs:\n\n" + lines.join("\n") + "\n\nLove, " + board.viewer.name + " 💛";
   }
@@ -1982,6 +2590,8 @@
   }
 
   var PROBLEMS = {
+    invite: ["💌", "You’re invited!",
+      "To RSVP, open your own family board: the Doorhook link the family sent just to you. Can’t find it? Ask them to send it again.", false],
     incomplete: ["🔗", "This link is missing a piece",
       "Ask the family to send it again from Doorhook: People & Circle, then Share, then Live Web Link.", false],
     denied: ["🔒", "This link isn’t working anymore",
@@ -2047,6 +2657,12 @@
   }
 
   // ---- Start ----
+  if (!isLive && window.location.hash === "#invite") {
+    footerNote.textContent = "Everyone in the circle gets their own link, so each answer lands under the right name.";
+    fail("invite");
+    return;
+  }
+
   if (!isLive) {
     board = sampleBoard();
     render();
