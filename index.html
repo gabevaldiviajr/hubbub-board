@@ -6,10 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFF8EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1814" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Doorhook Web Companion: a relative's shared family board, right in the browser. No app, no account.">
+<meta name="description" content="See the plan, say who's coming, and sign up to bring something. No app, no account.">
+<!-- Group chats build their link preview from this, and never see which invite or board the link opens. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doorhook">
+<meta property="og:title" content="💌 Family plans &amp; invites">
+<meta property="og:description" content="See the plan, say who's coming, and sign up to bring something. No app, no account.">
 <!-- A live link carries its key and share token in the address; never pass that along. -->
 <meta name="referrer" content="no-referrer">
-<title>Grandma Rose's Family Board · Doorhook</title>
+<title>Family plans &amp; invites · Doorhook</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B2%3C/text%3E%3C/svg%3E">
 <style>
   /* Doorhook's palette, straight from HubbubTheme.swift: warm paper, one color per person. */
@@ -793,14 +798,147 @@
   .lightbox p { margin-top: 4px; font-size: 0.92rem; font-weight: 700; color: var(--photo-ink-soft); overflow-wrap: anywhere; }
   .lightbox .btn { width: 100%; margin-top: 14px; color: var(--mint-on); }
 
+  /* ---------- One gathering's invite (opened with #gathering=) ---------- */
+  .is-gathering #board { display: none; }
+  .wrap--gathering { max-width: 560px; }
+  .wrap--gathering .status-card { padding: 40px 20px; margin-top: 12vh; }
+  .wrap--gathering .status-card .emoji { font-size: 3rem; margin-bottom: 8px; }
+  .wrap--gathering .status-card strong { margin-bottom: 4px; font-size: 1.3rem; }
+
+  .g-card {
+    margin-top: 16px;
+    padding: 20px 18px;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+    box-shadow: 0 3px 8px var(--shadow);
+    box-shadow: 0 3px 8px color-mix(in srgb, var(--shadow) 60%, transparent);
+  }
+  .g-card h2 { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+  .g-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+  .g-card__head span { font-size: 0.86rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+
+  .g-hero {
+    position: relative;
+    padding: 0 20px 22px;
+    overflow: hidden;
+    text-align: center;
+    background: var(--sunflower-tint);
+    border: 3px solid var(--card);
+    border-radius: 28px;
+    box-shadow: 0 4px 14px var(--shadow);
+  }
+  /* Paper flags strung over the invite, in the family's crayon colors. */
+  .g-bunting { display: flex; margin: 0 -26px; }
+  .g-bunting span {
+    flex: 1;
+    height: 34px;
+    background: var(--solid);
+    -webkit-clip-path: polygon(6% 0, 94% 0, 50% 100%);
+    clip-path: polygon(6% 0, 94% 0, 50% 100%);
+  }
+  .g-bunting span:nth-child(even) { height: 28px; }
+  .g-hero .sticker { --size: 112px; margin: 10px 0 12px; transform: rotate(-6deg); }
+  .g-hero h1 { margin-top: 2px; font-size: clamp(1.9rem, 8.4vw, 2.6rem); overflow-wrap: anywhere; text-wrap: balance; }
+  .g-host { margin-top: 6px; font-weight: 700; overflow-wrap: anywhere; }
+  .g-when { margin-top: 18px; font-size: 1.12rem; font-weight: 800; line-height: 1.35; font-variant-numeric: tabular-nums; }
+  .g-when small { display: block; font-size: 0.9rem; font-weight: 600; }
+  .g-where { margin-top: 8px; font-weight: 600; text-wrap: balance; overflow-wrap: anywhere; }
+  .g-message {
+    margin-top: 18px;
+    padding: 14px 16px;
+    font-family: var(--handwritten);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    background: var(--card);
+    border-radius: var(--radius-chip);
+  }
+  .g-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .g-actions .btn { flex: 1 1 170px; background: var(--card); text-decoration: none; }
+
+  .g-turnout { padding: 14px 18px; background: var(--mint-tint); }
+  .g-turnout > strong { display: block; font-size: 1.12rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: center; }
+  .g-turnout summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-bottom: -8px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .g-turnout summary::-webkit-details-marker { display: none; }
+  .g-guests { padding: 0; margin: 12px 0 4px; list-style: none; }
+  .g-guests li { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--hairline); border-top-color: color-mix(in srgb, var(--ink) 12%, transparent); }
+  .g-guests li > span:first-child { flex: none; }
+  .g-guests div { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+  .g-guests small { display: block; font-size: 0.9rem; font-weight: 500; }
+
+  .g-field { display: block; margin-top: 16px; }
+  .g-field > span { display: block; margin-bottom: 6px; font-weight: 800; }
+  .g-field > span small { font-size: 0.86rem; font-weight: 500; color: var(--ink-soft); }
+  .g-field .field { min-height: 50px; }
+  .field[aria-invalid="true"] { border-color: var(--brand); }
+  .g-error { margin-top: 6px; font-size: 0.92rem; font-weight: 700; color: var(--brand); }
+  .g-error:empty { display: none; }
+  .g-count { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+  .g-count > span { font-weight: 800; }
+  .g-stepper { display: inline-flex; align-items: center; gap: 4px; padding: 3px; background: var(--sunken); border: 1.5px solid var(--hairline); border-radius: 999px; }
+  .g-stepper button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    background: var(--card);
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px var(--shadow);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .g-stepper button[aria-disabled="true"] { opacity: 0.4; cursor: default; box-shadow: none; }
+  .g-stepper output { min-width: 2.2ch; font-size: 1.25rem; font-weight: 900; font-variant-numeric: tabular-nums; text-align: center; }
+  .g-card .rsvp__options { margin-top: 20px; }
+  .g-card .rsvp__btn { min-height: 72px; font-size: 0.95rem; }
+  .g-card .rsvp__btn .emoji { font-size: 1.6rem; }
+  .g-said { margin-top: 14px; font-family: var(--handwritten); font-size: 1.15rem; font-weight: 700; line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
+  .g-update { width: 100%; margin-top: 12px; }
+  .g-undo { display: block; margin: 4px auto -8px; font-weight: 700; }
+  .g-card .extra__feedback { text-align: center; }
+  .g-card .potluck { margin-top: 10px; }
+  .g-card .comments { margin-top: 16px; }
+  .g-card .potluck .g-unclaim { margin: 0; padding: 8px 4px; }
+  .g-fine { margin-top: 6px; }
+
+  .g-confetti { position: absolute; left: 50%; top: 50%; pointer-events: none; font-size: 1.4rem; animation: g-pop 1.1s ease-out forwards; }
+  .g-card--rsvp { position: relative; }
+  @keyframes g-pop {
+    from { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+    70% { opacity: 1; }
+    to { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.1) rotate(var(--r)); opacity: 0; }
+  }
+
   @media (max-width: 380px) {
     .rsvp__btn { font-size: 0.78rem; padding: 8px 3px; }
+    .g-card .rsvp__btn { font-size: 0.84rem; padding: 8px 2px; }
     .masthead .sticker { --size: 62px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
-    .countdown, .masthead .sticker, .event__top .sticker, .big-flag, .fridge-note, .photos > li { transform: none !important; }
+    .countdown, .masthead .sticker, .event__top .sticker, .big-flag, .fridge-note, .photos > li, .g-hero .sticker { transform: none !important; }
   }
 
   /* ---------- Print: one tidy page for the real fridge ---------- */
@@ -825,7 +963,8 @@
     body { background: #FFFFFF; font-size: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .wrap { max-width: none; padding: 0; }
     .filters, .actions, .hint, .note, .rsvp__feedback, #live-status, .rsvp__btn:not([aria-pressed="true"]),
-    .party, .extra__feedback, .potluck__btn:not([aria-pressed="true"]), .comment-form, .link-btn, .extra--comments { display: none !important; }
+    .party, .extra__feedback, .potluck__btn:not([aria-pressed="true"]), .comment-form, .link-btn, .extra--comments,
+    .g-actions, .g-card--rsvp { display: none !important; }
     .rsvp__options { display: block; }
     .rsvp__btn[aria-pressed="true"] { display: inline-flex; flex-direction: row; gap: 6px; min-height: 0; padding: 4px 12px; box-shadow: none; }
     .rsvp__status { display: none; }
@@ -846,13 +985,18 @@
 </style>
 <script>
   // A live link must never flash the sample family, so hide the board before the first paint.
-  if (/[?&#](url|key|token)=/.test(window.location.search + window.location.hash) || window.location.hash === "#invite") {
+  if (/[?&#]gathering=/.test(window.location.search + window.location.hash)) {
+    document.documentElement.className = "is-gathering";
+  } else if (/[?&#](url|key|token)=/.test(window.location.search + window.location.hash) || window.location.hash === "#invite") {
     document.documentElement.className = "is-live is-loading";
   }
 </script>
 </head>
 <body>
-<div class="wrap">
+<!-- A gathering invite opened from a group chat. The script below fills it in and hides the board. -->
+<div class="wrap wrap--gathering" id="gathering" hidden></div>
+
+<div class="wrap" id="board">
 
   <header>
     <div class="masthead">
@@ -947,11 +1091,13 @@
 (function () {
   "use strict";
 
-  // This page runs two ways:
+  // This page runs three ways:
   //  - Opened plainly, it shows the sample Marlowe family, so it works straight from a folder.
   //  - Opened with ?url=<supabase_url>&key=<anon_key>&token=<share_token>, it fetches one relative's
   //    real board from the family's Supabase project and sends RSVPs, potluck sign-ups and comments straight back.
-  // A gathering invite in a group chat links to #invite: nobody's own board, so it only points people to theirs.
+  //  - Opened with #gathering=<invite_token>&url=<supabase_url>&key=<anon_key>, it is one party's invite, for
+  //    anyone in the family group chat. They have no profile, so they answer by name. #gathering=demo is a sample.
+  // An invite sent without that link points to #invite: nobody's own board, so it only points people to theirs.
   // Everything that comes from the network is written with textContent, never as markup.
 
   // ---- Sample board: what Grandma Rose is allowed to see of the Marlowes' week. ----
@@ -1003,9 +1149,9 @@
 
   // The same three answers as RSVPStatus in the app.
   var RSVP = [
-    { id: "going",    emoji: "🎉", label: "We’re coming!",       token: "mint" },
-    { id: "maybe",    emoji: "🤔", label: "Maybe",                token: "sunflower" },
-    { id: "cheering", emoji: "📣", label: "Cheering from home!", token: "bubblegum" }
+    { id: "going",    emoji: "🎉", label: "We’re coming!",       short: "Going",    token: "mint" },
+    { id: "maybe",    emoji: "🤔", label: "Maybe",                short: "Maybe",    token: "sunflower" },
+    { id: "cheering", emoji: "📣", label: "Cheering from home!", short: "Cheering", token: "bubblegum" }
   ];
 
   // The crayon box, and the color each kind of event falls back to when its people aren't known.
@@ -1167,6 +1313,7 @@
         name: clip(field(raw, "authorName"), "Family", 40),
         avatar: glyph(field(raw, "authorAvatar"), "💬"),
         text: clip(field(raw, "text"), "", MAX_COMMENT),
+        mine: field(raw, "isMine") === true,
         at: parseDate(field(raw, "createdAt"))
       };
     }).filter(function (comment) { return comment.text; }).sort(function (a, b) { return (a.at || 0) - (b.at || 0); }).slice(-100);
@@ -1375,7 +1522,7 @@
 
     /** The whole family's tally, when the server adds one up. It knows about answers this board leaves out. */
     function serverTotal(raw) {
-      var total = field(raw, "headcount");
+      var total = field(raw, "headcount") || field(raw, "aggregateHeadcount");
       if (!total || typeof total !== "object") return null;
       function number(name) { return Math.max(0, Math.round(Number(field(total, name))) || 0); }
       return { going: number("goingPeople"), maybe: number("maybePeople"), cheering: number("cheeringCount") };
@@ -1574,6 +1721,7 @@
   }
 
   // ---- Live connection ----
+  var root = document.documentElement;
 
   function readLink() {
     var found = {};
@@ -1582,7 +1730,7 @@
       if (!query) return;
       var params;
       try { params = new URLSearchParams(query); } catch (error) { return; }
-      ["url", "key", "token"].forEach(function (name) {
+      ["url", "key", "token", "gathering"].forEach(function (name) {
         var value = params.get(name);
         if (value && value.trim() && !found[name]) found[name] = value.trim();
       });
@@ -1604,9 +1752,11 @@
   }
 
   var link = readLink();
-  var isLive = Boolean(link.url || link.key || link.token);
-  var live = isLive && link.url && link.key && link.token && projectBase(link.url)
-    ? { base: projectBase(link.url), key: link.key, token: link.token }
+  var isGathering = Boolean(link.gathering) || root.classList.contains("is-gathering");
+  var isLive = !isGathering && Boolean(link.url || link.key || link.token);
+  var shareToken = isGathering ? link.gathering : link.token;
+  var live = (isLive || isGathering) && link.url && link.key && shareToken && projectBase(link.url)
+    ? { base: projectBase(link.url), key: link.key, token: shareToken }
     : null;
 
   function rpc(name, body) {
@@ -1685,7 +1835,6 @@
   }
 
   // ---- Page furniture ----
-  var root = document.documentElement;
   var statusNode = document.getElementById("live-status");
   var filtersNode = document.getElementById("filters");
   var countdownsSection = document.getElementById("countdowns-section");
@@ -2215,7 +2364,16 @@
       social.others.forEach(function (answer) { add(answer, 1); });
     }
     add(mine, 1);
+    Object.keys(count).forEach(function (status) { count[status] = Math.max(0, count[status]); });
     return count;
+  }
+
+  function countText(count) {
+    var parts = [];
+    if (count.going > 0) parts.push("🎉\u00a0" + count.going + "\u00a0going");
+    if (count.maybe > 0) parts.push("🤔\u00a0" + count.maybe + "\u00a0maybe");
+    if (count.cheering > 0) parts.push("📣\u00a0" + count.cheering + "\u00a0cheering");
+    return parts.length ? parts.join(" · ") : "No replies yet. Be the first!";
   }
 
   function buildHeadcount(occurrence) {
@@ -2225,12 +2383,7 @@
     box.appendChild(line);
     if (social.isPartial) box.appendChild(el("small", null, "Counts you and the household. Other relatives’ answers stay private."));
     function refresh() {
-      var count = headcount(occurrence);
-      var parts = [];
-      if (count.going > 0) parts.push("🎉\u00a0" + count.going + "\u00a0going");
-      if (count.maybe > 0) parts.push("🤔\u00a0" + count.maybe + "\u00a0maybe");
-      if (count.cheering > 0) parts.push("📣\u00a0" + count.cheering + "\u00a0cheering");
-      line.textContent = parts.length ? parts.join(" · ") : "No replies yet. Be the first!";
+      line.textContent = countText(headcount(occurrence));
     }
     refresh();
     onSocialChange(social.key, refresh);
@@ -2341,6 +2494,25 @@
     return section;
   }
 
+  function commentRow(comment) {
+    var row = el("li");
+    var face = el("span", "emoji", comment.avatar);
+    face.setAttribute("aria-hidden", "true");
+    row.appendChild(face);
+    var words = el("div");
+    var who = el("p", "comments__who", comment.name + (comment.mine ? " (you)" : ""));
+    if (comment.at) {
+      var when = el("time", null, timeAgo(comment.at));
+      when.dateTime = comment.at.toISOString();
+      who.appendChild(document.createTextNode(" "));
+      who.appendChild(when);
+    }
+    words.appendChild(who);
+    words.appendChild(el("p", "comments__text", comment.text));
+    row.appendChild(words);
+    return row;
+  }
+
   function buildComments(occurrence) {
     var social = occurrence.social;
     var key = social.key;
@@ -2402,24 +2574,7 @@
       earlier.hidden = hidden === 0;
       earlier.textContent = "Show " + hidden + " earlier";
       items.textContent = "";
-      social.comments.slice(hidden).forEach(function (comment) {
-        var row = el("li");
-        var face = el("span", "emoji", comment.avatar);
-        face.setAttribute("aria-hidden", "true");
-        row.appendChild(face);
-        var words = el("div");
-        var who = el("p", "comments__who", comment.name);
-        if (comment.at) {
-          var when = el("time", null, timeAgo(comment.at));
-          when.dateTime = comment.at.toISOString();
-          who.appendChild(document.createTextNode(" "));
-          who.appendChild(when);
-        }
-        words.appendChild(who);
-        words.appendChild(el("p", "comments__text", comment.text));
-        row.appendChild(words);
-        items.appendChild(row);
-      });
+      social.comments.slice(hidden).forEach(function (comment) { items.appendChild(commentRow(comment)); });
       var draft = commentDrafts[key] || "";
       if (input.value !== draft) input.value = draft;
       send.disabled = isBusy(notice) || !draft.trim();
@@ -2466,7 +2621,8 @@
     if (occurrence.driver) pills.appendChild(el("li", "pill", "🚗 " + occurrence.driver + " is driving"));
     if (pills.children.length) card.appendChild(pills);
 
-    if (social.gathering || social.others.length) card.appendChild(buildHeadcount(occurrence));
+    var tally = social.total;
+    if (social.gathering || social.others.length || (tally && tally.going + tally.maybe + tally.cheering > 0)) card.appendChild(buildHeadcount(occurrence));
     if (board.canRSVP) card.appendChild(buildRSVP(occurrence));
     if (social.potluck.length) card.appendChild(buildPotluck(occurrence));
     card.appendChild(buildComments(occurrence));
@@ -2656,7 +2812,746 @@
     }
   }
 
+  // ---- One gathering, for the whole group chat ----
+  // Whoever opens the link has no profile. A random ID kept in this browser is what lets them come back
+  // and change their own answer, so it is only ever sent to the family's server and never shown.
+
+  var GUEST_ID_KEY = "doorhook_guest_id";
+  var GUEST_NAME_KEY = "doorhook_guest_name";
+  var MAX_NAME = 40;
+
+  function remembered(key) {
+    try { return window.localStorage.getItem(key) || ""; } catch (error) { return ""; }
+  }
+
+  function remember(key, value) {
+    try { window.localStorage.setItem(key, value); } catch (error) { /* Private mode: lasts until the tab closes. */ }
+  }
+
+  function randomUUID() {
+    if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
+    var bytes = window.crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 15) | 64;
+    bytes[8] = (bytes[8] & 63) | 128;
+    var hex = Array.from(bytes, function (byte) { return (byte + 256).toString(16).slice(1); }).join("");
+    return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join("-");
+  }
+
+  /** The invite as the page draws it, or null when the family has closed it. */
+  function parseGathering(data) {
+    if (Array.isArray(data)) data = data[0];
+    if (typeof data === "string") {
+      try { data = JSON.parse(data); } catch (error) { return null; }
+    }
+    var raw = field(data, "event");
+    var start = parseDate(field(raw, "startDate"));
+    if (!start) return null;
+    var end = parseDate(field(raw, "endDate"));
+    if (!end || end < start) end = new Date(start.getTime() + 3600000);
+    var zone = field(data, "timeZoneID");
+    try {
+      new Intl.DateTimeFormat(undefined, { timeZone: zone });
+    } catch (error) {
+      zone = undefined;
+    }
+
+    var replies = list(field(raw, "rsvps")).map(function (answer) {
+      return {
+        name: clip(field(answer, "displayName"), "Guest", 60),
+        status: validStatus(field(answer, "status")),
+        guests: guestCount(field(answer, "guestCount")),
+        note: clip(field(answer, "note"), "", 300),
+        mine: field(answer, "isMine") === true
+      };
+    }).filter(function (answer) { return answer.status; });
+
+    var tally = field(raw, "headcount");
+    var count = { going: 0, maybe: 0, cheering: 0 };
+    if (tally && typeof tally === "object") {
+      count.going = Math.max(0, Math.round(Number(field(tally, "goingPeople"))) || 0);
+      count.maybe = Math.max(0, Math.round(Number(field(tally, "maybePeople"))) || 0);
+      count.cheering = Math.max(0, Math.round(Number(field(tally, "cheeringCount"))) || 0);
+    } else {
+      replies.forEach(function (answer) { count[answer.status] += answer.status === "cheering" ? 1 : answer.guests; });
+    }
+
+    return {
+      id: uuid(field(raw, "id")),
+      family: clip(field(data, "familyName"), "", 60),
+      zone: zone,
+      title: clip(field(raw, "title"), "Family gathering", 120),
+      sticker: glyph(field(raw, "sticker"), "🎉"),
+      start: start,
+      end: end,
+      allDay: field(raw, "isAllDay") === true,
+      place: clip(field(raw, "location"), "", 200),
+      message: clip(field(raw, "inviteMessage"), "", 1000),
+      count: count,
+      replies: replies,
+      mine: replies.filter(function (answer) { return answer.mine; })[0] || null,
+      potluck: list(field(raw, "potluckItems")).slice(0, 100).map(function (item) {
+        var mine = field(item, "isMine") === true;
+        return {
+          id: uuid(field(item, "id")),
+          title: clip(field(item, "title"), "", 80),
+          by: clip(field(item, "claimedByName"), mine ? "you" : "", 60),
+          mine: mine
+        };
+      }).filter(function (item) { return item.id && item.title; }),
+      comments: parseComments(field(raw, "comments"))
+    };
+  }
+
+  /** Everything about when, told in the family's own time zone so nobody shows up an hour early. */
+  function gatheringTimes(party) {
+    function format(options, locale) {
+      if (party.zone) options.timeZone = party.zone;
+      return new Intl.DateTimeFormat(locale, options);
+    }
+    var keys = format({ year: "numeric", month: "2-digit", day: "2-digit" }, "en-CA");
+    function key(date) {
+      var parts = {};
+      keys.formatToParts(date).forEach(function (part) { parts[part.type] = part.value; });
+      return parts.year + "-" + parts.month + "-" + parts.day;
+    }
+    function dayNumber(text) { return Date.parse(text + "T00:00:00Z") / 86400000; }
+
+    // All-day plans are stored up to the midnight after their last day.
+    var firstDay = key(party.start);
+    var lastDay = key(new Date(Math.max(party.start.getTime(), party.end.getTime() - 1)));
+    var isLong = firstDay !== lastDay;
+    var dayOptions = { weekday: isLong && party.allDay ? "short" : "long", month: "long", day: "numeric" };
+    if (firstDay.slice(0, 4) !== key(new Date()).slice(0, 4)) dayOptions.year = "numeric";
+    var day = format(dayOptions);
+    var clock = format({ hour: "numeric", minute: "2-digit" });
+    var endClock = isLong ? format({ weekday: "short", hour: "numeric", minute: "2-digit" }) : clock;
+
+    var days = dayNumber(firstDay) - dayNumber(key(new Date()));
+    var isOver = party.end.getTime() <= Date.now();
+    var isElsewhere = !party.allDay && clock.format(party.start) !== timeFormat.format(party.start);
+    var zoneName = isElsewhere ? format({ hour: "numeric", timeZoneName: "short" }).formatToParts(party.start)
+      .filter(function (part) { return part.type === "timeZoneName"; }).map(function (part) { return part.value; })[0] : "";
+    return {
+      firstDay: firstDay,
+      dayAfter: new Date((dayNumber(lastDay) + 1) * 86400000).toISOString().slice(0, 10),
+      date: party.allDay && isLong ? day.format(party.start) + " – " + day.format(new Date(party.end.getTime() - 1)) : day.format(party.start),
+      time: party.allDay ? "All day" : clock.format(party.start) + " – " + endClock.format(party.end) + (zoneName ? " " + zoneName : ""),
+      // Someone in another time zone gets both clocks.
+      yours: isElsewhere ? "That’s " + shortDayFormat.format(party.start) + ", " + timeFormat.format(party.start) + " where you are" : "",
+      isOver: isOver,
+      soon: isOver ? "" : days <= 0 ? "Today!" : days === 1 ? "Tomorrow!" : "In " + days + " days"
+    };
+  }
+
+  function calendarFile(party, times) {
+    function text(value) {
+      return value.replace(/\\/g, "\\\\").replace(/\r\n?|\n/g, "\\n").replace(/[;,]/g, "\\$&");
+    }
+    function stamp(date) { return date.toISOString().replace(/[-:]|\.\d+/g, ""); }
+    function plain(day) { return day.replace(/-/g, ""); }
+    /** Calendar files wrap at 75 bytes, never through the middle of an emoji. */
+    function fold(line) {
+      var encoder = new TextEncoder();
+      var out = "";
+      var size = 0;
+      Array.from(line).forEach(function (character) {
+        var bytes = encoder.encode(character).length;
+        if (size + bytes > 74) { out += "\r\n "; size = 1; }
+        out += character;
+        size += bytes;
+      });
+      return out;
+    }
+    var lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Doorhook//Gathering Invite//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "BEGIN:VEVENT", "UID:" + (party.id || randomUUID()) + "@doorhook", "DTSTAMP:" + stamp(new Date()),
+      party.allDay ? "DTSTART;VALUE=DATE:" + plain(times.firstDay) : "DTSTART:" + stamp(party.start),
+      party.allDay ? "DTEND;VALUE=DATE:" + plain(times.dayAfter) : "DTEND:" + stamp(party.end),
+      "SUMMARY:" + text(party.sticker + " " + party.title)
+    ];
+    if (party.place) lines.push("LOCATION:" + text(party.place));
+    if (party.message) lines.push("DESCRIPTION:" + text(party.message));
+    return lines.concat("END:VEVENT", "END:VCALENDAR").map(fold).join("\r\n") + "\r\n";
+  }
+
+  function hostLine(family) {
+    if (!family) return "Hosted by the family";
+    if (/^the\s/i.test(family)) return "Hosted by " + family;
+    return "Hosted by the " + family + (/\bfamily$/i.test(family) ? "" : " family");
+  }
+
+  /** Stands in for the family's server on #gathering=demo, so the sample behaves like the real thing. */
+  function demoServer() {
+    var start = addDays(today, 12);
+    start.setHours(14, 0, 0, 0);
+    function id(number) { return "00000000-0000-4000-8000-" + String(number).padStart(12, "0"); }
+    function ago(hours) { return new Date(Date.now() - hours * 3600000).toISOString(); }
+    var event = {
+      id: id(1), title: "Abuela’s 80th Birthday", sticker: "🎂", isAllDay: false,
+      startDate: start.toISOString(), endDate: new Date(start.getTime() + 5 * 3600000).toISOString(),
+      location: "Elysian Park, Picnic Area 6, Los Angeles",
+      inviteMessage: "Eighty years of Abuela! Come hungry, bring your dancing shoes, and don’t tell her about the mariachi. 🤫",
+      rsvps: [
+        { displayName: "Primo Alex", status: "going", guestCount: 4, note: "Bringing chairs!" },
+        { displayName: "Tía Rosa", status: "going", guestCount: 6, note: "" },
+        { displayName: "The Marlowes", status: "going", guestCount: 5, note: "" },
+        { displayName: "Tío Beto", status: "going", guestCount: 3, note: "Driving up Friday" },
+        { displayName: "Clara & Sam", status: "maybe", guestCount: 4, note: "Depends on work" },
+        { displayName: "Prima Lucía", status: "cheering", guestCount: 1, note: "¡Felicidades desde Madrid!" },
+        { displayName: "Mr. Ortiz", status: "cheering", guestCount: 1, note: "" }
+      ],
+      potluckItems: [
+        { id: id(11), title: "Tamales", claimedByName: "Tía Rosa" }, { id: id(12), title: "Rice & beans", claimedByName: null },
+        { id: id(13), title: "Salsa & guacamole", claimedByName: null }, { id: id(14), title: "Folding chairs", claimedByName: "Primo Alex" },
+        { id: id(15), title: "Drinks & ice", claimedByName: null }
+      ],
+      comments: [
+        { id: id(21), authorName: "Tía Rosa", authorAvatar: "🌹", text: "Can’t wait! I’m making two kinds of tamales.", createdAt: ago(26) },
+        { id: id(22), authorName: "Tío Beto", authorAvatar: "🎺", text: "The mariachi is confirmed for 4.", createdAt: ago(3) }
+      ]
+    };
+
+    return function (name, body) {
+      if (name === "hubbub_submit_public_rsvp") {
+        event.rsvps = event.rsvps.filter(function (answer) { return !answer.isMine; });
+        if (body.p_status) {
+          event.rsvps.push({ displayName: body.p_guest_name, status: body.p_status, guestCount: body.p_guest_count, note: body.p_note, isMine: true });
+        }
+      } else if (name === "hubbub_claim_public_potluck") {
+        event.potluckItems.forEach(function (item) {
+          if (item.id !== body.p_item_id) return;
+          item.isMine = !item.isMine;
+          item.claimedByName = item.isMine ? body.p_guest_name : null;
+        });
+      } else if (name === "hubbub_add_public_comment") {
+        event.comments.push({ id: randomUUID(), authorName: body.p_guest_name, authorAvatar: "🎉", text: body.p_text,
+          createdAt: new Date().toISOString(), isMine: true });
+      }
+      // A copy, just as a real answer would arrive. Leaving out the headcount has the page add it up.
+      var copy = JSON.stringify({ familyName: "Valdivia", timeZoneID: Intl.DateTimeFormat().resolvedOptions().timeZone, event: event });
+      return new Promise(function (resolve) { window.setTimeout(function () { resolve(JSON.parse(copy)); }, 250); });
+    };
+  }
+
+  function startGathering() {
+    var page = document.getElementById("gathering");
+    document.getElementById("board").hidden = true;
+    page.hidden = false;
+    document.title = "You’re invited! · Doorhook";
+
+    var isDemo = link.gathering === "demo";
+    var call = isDemo ? demoServer() : rpc;
+    var guestId = uuid(remembered(GUEST_ID_KEY));
+    if (!guestId) {
+      guestId = randomUUID().toLowerCase();
+      remember(GUEST_ID_KEY, guestId);
+    }
+
+    var party = null;
+    var redraws = [];
+    var pending = 0;
+    var queue = Promise.resolve();
+    var fetchedAt = 0;
+    // What's in the RSVP form. Once touched, it is left alone when fresh replies arrive.
+    var form = { name: remembered(GUEST_NAME_KEY), guests: 1, note: "", touched: false };
+    var askForName = null;
+
+    function refresh() { redraws.forEach(function (redraw) { redraw(); }); }
+
+    function show(next) {
+      party = next;
+      fetchedAt = Date.now();
+      if (!form.touched && party.mine) {
+        form.name = party.mine.name;
+        form.guests = Math.min(party.mine.guests, MAX_GUESTS);
+        form.note = party.mine.note;
+      }
+    }
+
+    // ---- Loading, and links that stopped working ----
+    function status(emoji, title, message, canRetry) {
+      party = null;
+      redraws = [];
+      page.textContent = "";
+      var box = el("main", "empty status-card");
+      box.setAttribute("role", "status");
+      var face = emoji ? el("span", "emoji", emoji) : el("span", "spinner");
+      face.setAttribute("aria-hidden", "true");
+      box.appendChild(face);
+      box.appendChild(el("strong", null, title));
+      box.appendChild(el("span", null, message));
+      if (canRetry) {
+        box.appendChild(el("br"));
+        var retry = el("button", "btn btn--primary", "Try again");
+        retry.type = "button";
+        retry.addEventListener("click", function () { load(false); });
+        box.appendChild(retry);
+      }
+      page.appendChild(box);
+    }
+
+    function closed() {
+      document.title = "Invite closed · Doorhook";
+      status("💛", "This invite is closed", "The family has taken this link down or sent out a new one. Check your group chat, or ask them for the latest invite.", false);
+    }
+
+    function isClosedError(error) {
+      return Boolean(error) && [400, 401, 403, 404].indexOf(error.status) !== -1;
+    }
+
+    /** Fetches the invite. A quiet refresh leaves the page as it is if the network hiccups. */
+    function load(quiet) {
+      if (!quiet) status(null, "Opening your invite…", "One moment while we get the details.", false);
+      queue = queue.then(function () {
+        return call("hubbub_fetch_gathering_invite", { p_invite_token: shareToken, p_guest_id: guestId });
+      }).then(function (data) {
+        var next = parseGathering(data);
+        if (!next) { closed(); return; }
+        show(next);
+        if (redraws.length) refresh(); else build();
+      }).catch(function (error) {
+        if (isClosedError(error)) closed();
+        else if (!quiet) status("📡", "Couldn’t open the invite", "Check your internet connection, then try again.", true);
+      });
+    }
+
+    /** Sends one change. They go one at a time, so an older answer never draws over a newer one. */
+    function send(slot, name, body, after) {
+      notices[slot] = { kind: "saving", text: "Saving…", busy: true };
+      pending += 1;
+      refresh();
+      body.p_invite_token = shareToken;
+      body.p_guest_id = guestId;
+      body.p_guest_name = form.name.trim();
+      remember(GUEST_NAME_KEY, body.p_guest_name);
+      var refused = false;
+      queue = queue.then(function () {
+        if (!party) return undefined;
+        return call(name, body).then(function (data) {
+          var next = parseGathering(data);
+          if (!next) { closed(); return; }
+          show(next);
+          delete notices[slot];
+          after();
+        });
+      }).catch(function (error) {
+        refused = Boolean(error && error.status >= 400 && error.status < 500);
+        notices[slot] = { kind: "error", text: refused
+          ? "That didn’t go through. The plan may have just changed, so have another look."
+          : "That didn’t save. Check your connection and try again." };
+      }).then(function () {
+        pending -= 1;
+        refresh();
+        // Turned down usually means the page is out of date, or the link was just closed.
+        if (refused && party) load(true);
+      });
+    }
+
+    /** True once there's a name to sign with. Otherwise takes them to the name field and says why. */
+    function hasName(reason) {
+      if (form.name.trim()) return true;
+      askForName(reason);
+      return false;
+    }
+
+    // ---- The page ----
+    function card(title, className) {
+      var section = el("section", "g-card" + (className ? " " + className : ""));
+      var head = el("div", "g-card__head");
+      var heading = el("h2", null, title);
+      head.appendChild(heading);
+      section.appendChild(head);
+      return { node: section, head: head, heading: heading };
+    }
+
+    function build() {
+      page.textContent = "";
+      var main = el("main");
+      [hero, turnout, answer, potluck, comments].forEach(function (part) { main.appendChild(part()); });
+      page.appendChild(main);
+      var footer = el("footer");
+      footer.appendChild(el("p", null, isDemo
+        ? "This is a sample invite, so nothing you tap here is sent to anyone."
+        : "Your name, answer and notes can be seen by everyone who has this invite."));
+      var brand = el("p", "g-fine");
+      brand.appendChild(el("strong", null, "Doorhook"));
+      brand.appendChild(document.createTextNode(" · everything by the door."));
+      footer.appendChild(brand);
+      page.appendChild(footer);
+      refresh();
+    }
+
+    function hero() {
+      var node = el("header", "g-hero");
+      redraws.push(function () {
+        var times = gatheringTimes(party);
+        document.title = party.title + " · You’re invited!";
+        node.textContent = "";
+        var bunting = el("div", "g-bunting");
+        bunting.setAttribute("aria-hidden", "true");
+        ["coral", "sunflower", "mint", "blueberry", "bubblegum", "tangerine", "grape", "teal", "crimson"].forEach(function (token) {
+          bunting.appendChild(el("span", "t-" + token));
+        });
+        node.appendChild(bunting);
+        node.appendChild(sticker(party.sticker, "bubblegum"));
+        node.appendChild(el("p", "eyebrow", times.isOver ? "Thanks for celebrating with us" : "You’re invited · " + times.soon));
+        node.appendChild(el("h1", null, party.title));
+        node.appendChild(el("p", "g-host", hostLine(party.family)));
+
+        var when = el("p", "g-when", "📅 " + times.date);
+        when.appendChild(el("br"));
+        when.appendChild(document.createTextNode(times.time));
+        if (times.yours) when.appendChild(el("small", null, times.yours));
+        node.appendChild(when);
+        if (party.place) node.appendChild(el("p", "g-where", "📍 " + party.place));
+        if (party.message) node.appendChild(el("p", "g-message", party.message));
+
+        var actions = el("div", "g-actions");
+        if (!times.isOver) {
+          var save = el("button", "btn", "📅 Add to Calendar");
+          save.type = "button";
+          save.addEventListener("click", saveToCalendar);
+          actions.appendChild(save);
+        }
+        if (party.place) {
+          var map = el("a", "btn", "🗺️ Open in Maps");
+          map.href = "https://maps.apple.com/?q=" + encodeURIComponent(party.place);
+          map.target = "_blank";
+          map.rel = "noopener noreferrer";
+          actions.appendChild(map);
+        }
+        if (actions.children.length) node.appendChild(actions);
+      });
+      return node;
+    }
+
+    function saveToCalendar() {
+      var file = new Blob([calendarFile(party, gatheringTimes(party))], { type: "text/calendar;charset=utf-8" });
+      var address = URL.createObjectURL(file);
+      var download = el("a");
+      download.href = address;
+      download.download = (party.title.normalize("NFKD").replace(/[^A-Za-z0-9 ]+/g, "").trim().replace(/ +/g, "-") || "gathering") + ".ics";
+      document.body.appendChild(download);
+      download.click();
+      document.body.removeChild(download);
+      window.setTimeout(function () { URL.revokeObjectURL(address); }, 60000);
+    }
+
+    function turnout() {
+      var node = el("section", "g-card g-turnout");
+      node.setAttribute("aria-label", "Who’s coming");
+      var line = el("strong");
+      line.setAttribute("aria-live", "polite");
+      node.appendChild(line);
+      var details = el("details");
+      var summary = el("summary");
+      var guests = el("ul", "g-guests");
+      details.appendChild(summary);
+      details.appendChild(guests);
+      node.appendChild(details);
+      function label() { summary.textContent = details.open ? "Hide the guest list" : "See who’s coming"; }
+      details.addEventListener("toggle", label);
+      redraws.push(function () {
+        var text = countText(party.count);
+        if (line.textContent !== text) line.textContent = text;
+        details.hidden = party.replies.length === 0;
+        label();
+        guests.textContent = "";
+        RSVP.forEach(function (option) {
+          party.replies.filter(function (reply) { return reply.status === option.id; }).forEach(function (reply) {
+            var row = el("li");
+            var face = el("span", null, option.emoji);
+            face.setAttribute("role", "img");
+            face.setAttribute("aria-label", option.id);
+            row.appendChild(face);
+            var size = reply.status !== "cheering" && reply.guests > 1 ? " (" + reply.guests + ")" : "";
+            var words = el("div", null, reply.name + size + (reply.mine ? " · you" : ""));
+            if (reply.note) words.appendChild(el("small", null, reply.note));
+            row.appendChild(words);
+            guests.appendChild(row);
+          });
+        });
+      });
+      return node;
+    }
+
+    function textField(label, hint, max, placeholder) {
+      var wrap = el("label", "g-field");
+      var caption = el("span", null, label + " ");
+      if (hint) caption.appendChild(el("small", null, hint));
+      var input = el("input", "field");
+      input.type = "text";
+      input.maxLength = max;
+      input.placeholder = placeholder;
+      wrap.appendChild(caption);
+      wrap.appendChild(input);
+      return { node: wrap, input: input };
+    }
+
+    function answer() {
+      var section = card("Can you make it?", "g-card--rsvp");
+      var node = section.node;
+
+      var name = textField("Your name", "", MAX_NAME, "e.g. Tía Rosa or Primo Alex");
+      name.input.autocomplete = "name";
+      name.input.setAttribute("autocapitalize", "words");
+      name.input.setAttribute("aria-describedby", "guest-name-error");
+      var nameError = el("p", "g-error");
+      nameError.id = "guest-name-error";
+      nameError.setAttribute("role", "alert");
+
+      var countRow = el("div", "g-count");
+      countRow.setAttribute("role", "group");
+      countRow.setAttribute("aria-label", "How many people?");
+      countRow.appendChild(el("span", null, "How many people?"));
+      var stepper = el("div", "g-stepper");
+      var fewer = el("button", null, "−");
+      var number = el("output");
+      var more = el("button", null, "+");
+      fewer.type = more.type = "button";
+      fewer.setAttribute("aria-label", "One fewer person");
+      more.setAttribute("aria-label", "One more person");
+      [fewer, number, more].forEach(function (part) { stepper.appendChild(part); });
+      countRow.appendChild(stepper);
+
+      var note = textField("Add a note", "optional", MAX_NOTE, "Bringing extra chairs!");
+      note.input.autocomplete = "off";
+
+      var options = el("div", "rsvp__options");
+      options.setAttribute("role", "group");
+      options.setAttribute("aria-label", "Your answer");
+      var said = el("p", "g-said");
+      said.setAttribute("role", "status");
+      var update = el("button", "btn btn--primary g-update", "Update my RSVP");
+      update.type = "button";
+      var undo = el("button", "link-btn g-undo", "Take back my RSVP");
+      undo.type = "button";
+      var line = noticeLine("guest:rsvp");
+
+      askForName = function (reason) {
+        nameError.textContent = reason;
+        name.input.setAttribute("aria-invalid", "true");
+        name.input.focus({ preventScroll: true });
+        name.node.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      };
+
+      /** The form no longer matches the answer the family has. */
+      function hasChanges() {
+        var mine = party.mine;
+        if (!mine) return false;
+        return form.name.trim() !== mine.name || form.note.trim() !== mine.note ||
+          (mine.status !== "cheering" && form.guests !== Math.min(mine.guests, MAX_GUESTS));
+      }
+
+      function submit(status) {
+        if (isBusy("guest:rsvp") || (status && !hasName("Add your name first, so the family knows who’s answering."))) return;
+        var sent = { name: form.name, guests: form.guests, note: form.note };
+        var wasGoing = Boolean(party.mine) && party.mine.status === "going";
+        send("guest:rsvp", "hubbub_submit_public_rsvp", {
+          p_status: status,
+          // Cheering from home doesn't need a plate.
+          p_guest_count: status === "going" || status === "maybe" ? form.guests : 1,
+          p_note: status ? form.note.trim() : ""
+        }, function () {
+          // Anything typed while it was on its way is still an unsent change.
+          form.touched = form.name !== sent.name || form.guests !== sent.guests || form.note !== sent.note;
+          if (!status) notices["guest:rsvp"] = { kind: "saved", text: "RSVP taken back" };
+          if (status === "going" && !wasGoing) celebrate(node);
+        });
+      }
+
+      function changed() {
+        form.touched = true;
+        delete notices["guest:rsvp"];
+        redraw();
+      }
+      function step(by) {
+        var next = Math.min(MAX_GUESTS, Math.max(1, form.guests + by));
+        if (next === form.guests) return;
+        form.guests = next;
+        changed();
+      }
+      fewer.addEventListener("click", function () { step(-1); });
+      more.addEventListener("click", function () { step(1); });
+      name.input.addEventListener("input", function () {
+        form.name = name.input.value;
+        nameError.textContent = "";
+        name.input.removeAttribute("aria-invalid");
+        changed();
+      });
+      note.input.addEventListener("input", function () { form.note = note.input.value; changed(); });
+      update.addEventListener("click", function () { submit(party.mine.status); });
+      undo.addEventListener("click", function () { submit(null); });
+
+      RSVP.forEach(function (option) {
+        var button = el("button", "rsvp__btn t-" + option.token);
+        button.type = "button";
+        button.dataset.rsvp = option.id;
+        var emoji = el("span", "emoji", option.emoji);
+        emoji.setAttribute("aria-hidden", "true");
+        button.appendChild(emoji);
+        button.appendChild(el("span", null, option.short));
+        button.addEventListener("click", function () {
+          // A second tap on the same answer changes nothing, so a double tap can't undo it.
+          if (party.mine && party.mine.status === option.id && !hasChanges()) return;
+          submit(option.id);
+        });
+        options.appendChild(button);
+      });
+
+      function redraw() {
+        var mine = party.mine;
+        var busy = isBusy("guest:rsvp");
+        if (name.input.value !== form.name) name.input.value = form.name;
+        if (note.input.value !== form.note) note.input.value = form.note;
+        if (number.textContent !== String(form.guests)) number.textContent = String(form.guests);
+        fewer.setAttribute("aria-disabled", String(form.guests <= 1));
+        more.setAttribute("aria-disabled", String(form.guests >= MAX_GUESTS));
+        Array.prototype.forEach.call(options.children, function (button) {
+          button.setAttribute("aria-pressed", String(Boolean(mine) && mine.status === button.dataset.rsvp));
+          button.setAttribute("aria-disabled", String(busy));
+        });
+        var option = mine ? rsvpOption(mine.status) : null;
+        var people = mine && mine.status !== "cheering" && mine.guests > 1 ? " (" + mine.guests + " people)" : "";
+        var thanks = !mine ? "" : { going: "See you there, ", maybe: "Hope you can make it, ", cheering: "Thanks for cheering, " }[mine.status] + mine.name + "! " + option.emoji + people;
+        if (said.textContent !== thanks) said.textContent = thanks;
+        said.hidden = !mine;
+        update.hidden = !mine || !hasChanges();
+        update.disabled = busy;
+        undo.hidden = !mine;
+        undo.disabled = busy;
+        line.refresh();
+      }
+      redraws.push(redraw);
+
+      [name.node, nameError, countRow, note.node, options, said, update, undo, line.node].forEach(function (part) { node.appendChild(part); });
+      return node;
+    }
+
+    function celebrate(node) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      ["🎉", "🎈", "💛", "🎊", "✨", "🥳", "🎉", "🎈", "💛", "🎊"].forEach(function (emoji, index, all) {
+        var angle = Math.PI * 2 * index / all.length;
+        var bit = el("span", "g-confetti", emoji);
+        bit.setAttribute("aria-hidden", "true");
+        bit.style.setProperty("--x", Math.round(Math.cos(angle) * 130) + "px");
+        bit.style.setProperty("--y", Math.round(Math.sin(angle) * 150 - 40) + "px");
+        bit.style.setProperty("--r", (index % 2 ? 40 : -40) + "deg");
+        node.appendChild(bit);
+        window.setTimeout(function () { if (bit.parentNode) bit.parentNode.removeChild(bit); }, 1200);
+      });
+    }
+
+    function potluck() {
+      var section = card("What to bring");
+      var covered = el("span");
+      section.head.appendChild(covered);
+      var items = el("ul", "potluck");
+      section.node.appendChild(items);
+      var line = noticeLine("guest:potluck");
+      section.node.appendChild(line.node);
+
+      function toggle(item) {
+        if (isBusy("guest:potluck")) return;
+        if (!hasName("Add your name first, then tap “I’ll bring this!” again.")) return;
+        send("guest:potluck", "hubbub_claim_public_potluck", { p_item_id: item.id }, function () {});
+      }
+
+      redraws.push(function () {
+        section.node.hidden = party.potluck.length === 0;
+        var claimed = party.potluck.filter(function (item) { return item.by; }).length;
+        covered.textContent = claimed === party.potluck.length ? "All covered ✓" : claimed + " of " + party.potluck.length + " covered";
+        var focused = items.contains(document.activeElement) ? document.activeElement.dataset.item : null;
+        items.textContent = "";
+        party.potluck.forEach(function (item) {
+          var row = el("li");
+          row.appendChild(el("span", "potluck__title", item.title));
+          if (item.by) row.appendChild(el("span", "pill t-mint", "✓ Claimed by " + (item.mine ? "you" : item.by)));
+          if (!item.by || item.mine) {
+            var button = el("button", item.mine ? "link-btn g-unclaim" : "potluck__btn", item.mine ? "Unclaim" : "I’ll bring this!");
+            button.type = "button";
+            button.dataset.item = item.id;
+            button.setAttribute("aria-label", item.mine ? "Unclaim " + item.title : "I’ll bring this: " + item.title);
+            button.setAttribute("aria-disabled", String(isBusy("guest:potluck")));
+            button.addEventListener("click", function () { toggle(item); });
+            row.appendChild(button);
+          }
+          items.appendChild(row);
+          if (focused === item.id && button) button.focus({ preventScroll: true });
+        });
+        line.refresh();
+      });
+      return section.node;
+    }
+
+    function comments() {
+      var section = card("Notes for the family");
+      var earlier = el("button", "link-btn");
+      earlier.type = "button";
+      var showsAll = false;
+      earlier.addEventListener("click", function () { showsAll = true; refresh(); });
+      section.node.appendChild(earlier);
+      var items = el("ul", "comments");
+      section.node.appendChild(items);
+
+      var draft = el("form", "comment-form");
+      var input = el("textarea", "field");
+      input.rows = 2;
+      input.maxLength = MAX_COMMENT;
+      input.placeholder = "Leave a note for the family…";
+      input.setAttribute("aria-label", "Leave a note for the family");
+      var post = el("button", "btn btn--primary btn--small", "Send");
+      post.type = "submit";
+      draft.appendChild(input);
+      draft.appendChild(post);
+      section.node.appendChild(draft);
+      var line = noticeLine("guest:comment");
+      section.node.appendChild(line.node);
+
+      input.addEventListener("input", function () { post.disabled = !input.value.trim(); });
+      draft.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var text = input.value.trim();
+        if (!text || isBusy("guest:comment") || !hasName("Add your name first, then send your note.")) return;
+        send("guest:comment", "hubbub_add_public_comment", { p_text: text }, function () {
+          // Keep anything typed while this one was on its way.
+          if (input.value.trim() === text) input.value = "";
+        });
+      });
+
+      redraws.push(function () {
+        var hidden = showsAll ? 0 : Math.max(0, party.comments.length - COMMENTS_SHOWN);
+        earlier.hidden = hidden === 0;
+        earlier.textContent = "Show " + hidden + " earlier";
+        items.textContent = "";
+        party.comments.slice(hidden).forEach(function (comment) { items.appendChild(commentRow(comment)); });
+        post.disabled = isBusy("guest:comment") || !input.value.trim();
+        line.refresh();
+      });
+      return section.node;
+    }
+
+    // ---- Go ----
+    if (!isDemo && !live) {
+      status("🔗", "This link is missing a piece", "Part of the invite got cut off. Open it straight from the group chat, or ask the family to send it again.", false);
+      return;
+    }
+    // Coming back to an open tab is a good moment to see who else has answered.
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && party && pending === 0 && Date.now() - fetchedAt > 30000) load(true);
+    });
+    load(false);
+  }
+
   // ---- Start ----
+  // Opening another link in the same tab only changes the part after the #, which doesn't reload by itself.
+  window.addEventListener("hashchange", function () { window.location.reload(); });
+
+  if (isGathering) {
+    startGathering();
+    return;
+  }
+
   if (!isLive && window.location.hash === "#invite") {
     footerNote.textContent = "Everyone in the circle gets their own link, so each answer lands under the right name.";
     fail("invite");
@@ -2665,6 +3560,7 @@
 
   if (!isLive) {
     board = sampleBoard();
+    document.title = document.getElementById("board-title").textContent + " · Doorhook";
     render();
     return;
   }
