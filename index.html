@@ -1868,10 +1868,13 @@
       signal: controller ? controller.signal : undefined
     }).then(function (response) {
       if (!response.ok) {
-        settle();
         var failure = new Error("Request failed: " + response.status);
         failure.status = response.status;
-        throw failure;
+        // The database says why in its answer. It is only matched against known reasons, never shown as is.
+        return response.json().then(function (answer) {
+          failure.reason = answer && typeof answer.message === "string" ? answer.message : "";
+        }, function () {}).then(function () { settle(); throw failure; });
+
       }
       return response.text().then(function (text) {
         settle();
@@ -3017,7 +3020,9 @@
           id: uuid(field(item, "id")),
           title: clip(field(item, "title"), "", 80),
           get by() { return clip(field(item, "claimedByName"), mine ? t("you", "tú") : "", 60); },
-          mine: mine
+          mine: mine,
+          guestAdded: field(item, "isGuestAdded") === true
+
         };
       }).filter(function (item) { return item.id && item.title; }),
       comments: parseComments(field(raw, "comments"))
@@ -3140,15 +3145,37 @@
       ]
     };
 
+    /** Says no the way the real database does. */
+    function refuse(reason) {
+      var failure = new Error(reason);
+      failure.status = 400;
+      failure.reason = reason;
+      return new Promise(function (resolve, reject) { window.setTimeout(function () { reject(failure); }, 250); });
+    }
+
     function server(name, body) {
-      if (name === "hubbub_submit_public_rsvp") {
+      if (name === "hubbub_add_public_potluck_item") {
+        var title = body.p_title.trim();
+        var isListed = snapshot().event.potluckItems.some(function (item) { return item.title.toLowerCase() === title.toLowerCase(); });
+        if (event.potluckItems.length >= 40) return refuse("This potluck list is full.");
+        if (event.potluckItems.filter(function (item) { return item.isMine && item.isGuestAdded; }).length >= 8) {
+          return refuse("You have reached the limit of items you can add.");
+        }
+        if (isListed) return refuse("That item is already on the potluck list.");
+        event.potluckItems.push({ id: randomUUID(), title: title, claimedByName: body.p_guest_name, isMine: true, isGuestAdded: true });
+      } else if (name === "hubbub_submit_public_rsvp") {
+
         event.rsvps = event.rsvps.filter(function (answer) { return !answer.isMine; });
         if (body.p_status) {
           event.rsvps.push({ displayName: body.p_guest_name, status: body.p_status, guestCount: body.p_guest_count, note: body.p_note, isMine: true });
         }
       } else if (name === "hubbub_claim_public_potluck") {
+        event.potluckItems = event.potluckItems.filter(function (item) {
+          return !(item.id === body.p_item_id && item.isMine && item.isGuestAdded);
+        });
         event.potluckItems.forEach(function (item) {
           if (item.id !== body.p_item_id) return;
+
           item.isMine = !item.isMine;
           item.claimedByName = item.isMine ? body.p_guest_name : null;
         });
@@ -3197,13 +3224,18 @@
     var drafts = { comment: "", bring: "" };
     var showsAllComments = false;
     var showsGuests = false;
+    // Taking back the only dish on the list shouldn't make the whole card vanish.
+    var hadPotluck = false;
     var statusKind = null;
+
 
     function refresh() { redraws.forEach(function (redraw) { redraw(); }); }
 
     function show(next) {
       party = next;
+      hadPotluck = hadPotluck || next.potluck.length > 0;
       fetchedAt = Date.now();
+
       if (!form.touched && party.mine) {
         form.name = party.mine.name;
         form.guests = Math.min(party.mine.guests, MAX_GUESTS);
@@ -3270,14 +3302,31 @@
       });
     }
 
+    /** Why the family's list turned something down, in the reader's own words. */
+    function refusal(reason) {
+      if (/already on the potluck/i.test(reason)) {
+        return t("That’s already on the list. Look for it above, or add something else.", "Eso ya está en la lista. Búscalo arriba o agrega otra cosa.");
+      }
+      if (/reached the limit/i.test(reason)) {
+        return t("You’ve added all the items you can. Remove one to add another.", "Ya agregaste todo lo que se puede. Quita algo para agregar otra cosa.");
+      }
+      if (/list is full/i.test(reason)) {
+        return t("The list is full. Leave the family a comment instead.", "La lista ya está llena. Mejor déjale un comentario a la familia.");
+      }
+      return t("That didn’t go through. The plan may have just changed, so have another look.", "No se pudo mandar. Puede que el plan acabe de cambiar, así que échale otro vistazo.");
+    }
+
     /** Sends one change. They go one at a time, so an older answer never draws over a newer one. */
+
     function send(slot, name, body, after) {
       notices[slot] = { kind: "saving", get text() { return t("Saving…", "Guardando…"); }, busy: true };
       pending += 1;
       refresh();
       body.p_invite_token = shareToken;
-      body.p_guest_id = guestId;
+      // The same id either way. The database rejects a call with an argument it doesn't know.
+      body[name === "hubbub_add_public_potluck_item" ? "p_guest_token" : "p_guest_id"] = guestId;
       body.p_guest_name = form.name.trim();
+
       remember(GUEST_NAME_KEY, body.p_guest_name);
       var refused = false;
       queue = queue.then(function () {
@@ -3293,7 +3342,8 @@
         refused = Boolean(error && error.status >= 400 && error.status < 500);
         notices[slot] = { kind: "error", get text() {
           return refused
-            ? t("That didn’t go through. The plan may have just changed, so have another look.", "No se pudo mandar. Puede que el plan acabe de cambiar, así que échale otro vistazo.")
+            ? refusal(error.reason)
+
             : t("That didn’t save. Check your connection and try again.", "No se guardó. Revisa tu conexión e intenta de nuevo.");
         } };
       }).then(function () {
@@ -3628,22 +3678,28 @@
       var covered = el("span");
       section.head.appendChild(covered);
       var items = el("ul", "potluck");
+      items.tabIndex = -1;
       section.node.appendChild(items);
       var line = noticeLine("guest:potluck");
+
       section.node.appendChild(line.node);
 
       function toggle(item) {
         if (isBusy("guest:potluck")) return;
         if (!hasName(t("Add your name first, then tap “I’ll bring this” again.", "Primero pon tu nombre y luego toca “Yo lo llevo” otra vez."))) return;
+        delete notices["guest:bring"];
+        // The same call claims and lets go. Letting go of something you added yourself takes it off the list.
         send("guest:potluck", "hubbub_claim_public_potluck", { p_item_id: item.id }, function () {});
+
       }
 
-      // Guests can't add to the family's list itself, so anything extra is announced in the comments.
+      // A dish a guest adds joins the family's list, already claimed by them.
+
       var bring = el("form", "g-bring");
       var bringLabel = el("label", null, t("Add something you’re bringing", "Agrega lo que llevarás"));
       bringLabel.htmlFor = "guest-bring";
       bring.appendChild(bringLabel);
-      bring.appendChild(el("small", null, t("It goes in the comments, so everyone sees it.", "Se publica en los comentarios para que todos lo vean.")));
+      bring.appendChild(el("small", null, t("It joins the list with your name on it.", "Se agrega a la lista con tu nombre.")));
       var bringRow = el("div", "comment-form");
       var bringInput = el("input", "field");
       bringInput.id = "guest-bring";
@@ -3666,9 +3722,11 @@
         var text = drafts.bring.trim();
         if (!text || isBusy("guest:bring")) return;
         if (!hasName(t("Add your name first, then add what you’re bringing.", "Primero pon tu nombre y luego agrega lo que llevas."))) return;
-        send("guest:bring", "hubbub_add_public_comment", { p_text: "🥘 " + t("I’m bringing: ", "Yo llevo: ") + text }, function () {
+        delete notices["guest:potluck"];
+        send("guest:bring", "hubbub_add_public_potluck_item", { p_title: text }, function () {
+
           if (drafts.bring.trim() === text) drafts.bring = "";
-          notices["guest:bring"] = { kind: "saved", get text() { return t("Added to the comments ✓", "Agregado en los comentarios ✓"); } };
+          notices["guest:bring"] = { kind: "saved", get text() { return t("Added to the list ✓", "Agregado a la lista ✓"); } };
         });
       });
 
@@ -3676,9 +3734,10 @@
         if (bringInput.value !== drafts.bring) bringInput.value = drafts.bring;
         bringState();
         bringLine.refresh();
-        section.node.hidden = party.potluck.length === 0;
+        section.node.hidden = !hadPotluck;
+
         var claimed = party.potluck.filter(function (item) { return item.by; }).length;
-        covered.textContent = claimed === party.potluck.length ? t("All covered ✓", "Todo cubierto ✓")
+        covered.textContent = !party.potluck.length ? "" : claimed === party.potluck.length ? t("All covered ✓", "Todo cubierto ✓")
           : t(claimed + " of " + party.potluck.length + " covered", claimed + " de " + party.potluck.length + " cubiertos");
         var focused = items.contains(document.activeElement) ? document.activeElement.dataset.item : null;
         items.textContent = "";
@@ -3687,12 +3746,13 @@
           row.appendChild(el("span", "potluck__title", item.title));
           if (item.by) row.appendChild(el("span", "pill t-mint", item.mine ? t("✓ Claimed by you", "✓ Lo llevas tú") : t("✓ Claimed by ", "✓ Lo lleva ") + item.by));
           if (!item.by || item.mine) {
-            var button = el("button", item.mine ? "link-btn g-unclaim" : "potluck__btn", item.mine ? t("Unclaim", "Ya no lo llevo") : t("I’ll bring this", "Yo lo llevo"));
+            var button = el("button", item.mine ? "link-btn g-unclaim" : "potluck__btn", !item.mine ? t("I’ll bring this", "Yo lo llevo")
+              : item.guestAdded ? t("Remove", "Quitar") : t("Release", "Soltar"));
             button.type = "button";
             button.dataset.item = item.id;
-            button.setAttribute("aria-label", item.mine
-              ? t("Unclaim " + item.title, "Ya no llevo " + item.title)
-              : t("I’ll bring this: " + item.title, "Yo lo llevo: " + item.title));
+            button.setAttribute("aria-label", !item.mine ? t("I’ll bring this: " + item.title, "Yo lo llevo: " + item.title)
+              : item.guestAdded ? t("Remove " + item.title, "Quitar " + item.title) : t("Release " + item.title, "Soltar " + item.title));
+
             button.setAttribute("aria-disabled", String(isBusy("guest:potluck")));
             button.addEventListener("click", function () { toggle(item); });
             row.appendChild(button);
@@ -3700,12 +3760,15 @@
           items.appendChild(row);
           if (focused === item.id && button) button.focus({ preventScroll: true });
         });
+        // The row that had focus is gone, so keep a keyboard or screen reader's place in the list.
+        if (focused && !items.contains(document.activeElement)) items.focus({ preventScroll: true });
         line.refresh();
       });
       return section.node;
     }
 
     function comments() {
+
       var section = card(t("Comments", "Comentarios"));
       var earlier = el("button", "link-btn");
       earlier.type = "button";
