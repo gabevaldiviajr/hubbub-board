@@ -970,6 +970,44 @@
   .g-card .potluck .g-unclaim { margin: 0; padding: 8px 4px; }
   .g-fine { margin-top: 6px; }
 
+  /* The gathering's chat: only on the page while the family has opened it to guests. */
+  .g-chat .link-btn { margin: 0; }
+  .g-chat__intro { margin-top: 2px; font-size: 0.92rem; color: var(--ink-soft); }
+  .g-chat__log {
+    display: grid;
+    gap: 12px;
+    max-height: min(420px, 60vh);
+    padding: 14px 12px;
+    margin: 12px 0 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    background: var(--sunken);
+    border-radius: var(--radius-chip);
+  }
+  .g-chat__log:empty { display: none; }
+  .g-chat__log li { min-width: 0; max-width: 88%; justify-self: start; }
+  .g-chat__log li.is-mine { justify-self: end; }
+  .g-chat__who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; padding: 0 4px; font-size: 0.88rem; }
+  /* Names and messages come from anyone with the link, so odd text direction stays inside its own box. */
+  .g-chat__name { min-width: 0; font-weight: 800; overflow-wrap: anywhere; unicode-bidi: isolate; }
+  .g-chat__who time { font-size: 0.8rem; color: var(--ink-soft); }
+  .g-chat__pill { padding: 1px 8px; font-size: 0.75rem; font-weight: 700; color: var(--ink-soft); background: var(--card); border-radius: 999px; }
+  .g-chat__pill.is-family { color: var(--ink); background: var(--mint-tint); }
+  .g-chat__text {
+    margin-top: 3px;
+    padding: 8px 13px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    unicode-bidi: isolate;
+    background: var(--card);
+    border-radius: 5px 18px 18px 18px;
+  }
+  .is-mine .g-chat__who { justify-content: flex-end; }
+  .is-mine .g-chat__text { background: var(--coral-tint); border-radius: 18px 5px 18px 18px; }
+  .g-chat__quiet { margin-top: 12px; text-align: center; color: var(--ink-soft); }
+  .g-chat__left { margin-top: 6px; font-size: 0.86rem; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+
   .g-confetti { position: absolute; left: 50%; top: 50%; pointer-events: none; font-size: 1.4rem; animation: g-pop 1.1s ease-out forwards; }
   .g-card--rsvp { position: relative; }
   @keyframes g-pop {
@@ -1012,7 +1050,7 @@
     .wrap { max-width: none; padding: 0; }
     .topbar, .g-demo, .g-bring, .filters, .actions, .hint, .note, .rsvp__feedback, #live-status, .rsvp__btn:not([aria-pressed="true"]),
     .party, .extra__feedback, .potluck__btn:not([aria-pressed="true"]), .comment-form, .link-btn, .extra--comments,
-    .g-actions, .g-card--rsvp { display: none !important; }
+    .g-actions, .g-card--rsvp, .g-chat { display: none !important; }
     .rsvp__options { display: block; }
     .rsvp__btn[aria-pressed="true"] { display: inline-flex; flex-direction: row; gap: 6px; min-height: 0; padding: 4px 12px; box-shadow: none; }
     .rsvp__status { display: none; }
@@ -1249,6 +1287,10 @@
   var MAX_NOTE = 140;
   var MAX_COMMENT = 500;
   var COMMENTS_SHOWN = 4;
+  var CHAT_LIMIT = 40;
+  var CHAT_EVERY = 20 * 1000;
+  var MAX_CHAT_NAME = 60;
+  var MAX_CHAT_TEXT = 600;
 
   // ---- Small helpers ----
   function el(tag, className, text) {
@@ -3025,8 +3067,29 @@
 
         };
       }).filter(function (item) { return item.id && item.title; }),
-      comments: parseComments(field(raw, "comments"))
+      comments: parseComments(field(raw, "comments")),
+      // Answers to an RSVP or a sign-up leave this out, and then nothing about the chat has changed.
+      chatOpen: field(data, "webGuestChatEnabled")
     };
+  }
+
+  function parseChatMessage(raw) {
+    return {
+      id: uuid(field(raw, "id")),
+      fromGuest: field(raw, "isWebGuest") === true,
+      get name() { return clip(field(raw, "authorName"), this.fromGuest ? t("Guest", "Invitado") : t("Family", "Familia"), MAX_CHAT_NAME); },
+      // The family can write longer messages from the app than a guest can from here.
+      text: clip(field(raw, "body"), "", 4000),
+      at: parseDate(field(raw, "createdAt"))
+    };
+  }
+
+  /** The messages a guest may read, oldest first, or null when the family has closed the chat. */
+  function parseChat(data) {
+    if (field(data, "enabled") !== true) return null;
+    return list(field(data, "messages")).map(parseChatMessage).filter(function (message) {
+      return message.id && message.text;
+    });
   }
 
   /** Everything about when, told in the family's own time zone so nobody shows up an hour early. */
@@ -3145,6 +3208,17 @@
       ]
     };
 
+    var chat = [
+      { id: id(31), author_name: "Tía Rosa", is_web_guest: false, created_at: ago(5),
+        body: { en: "The tables go up at noon. Who can come early to help?", es: "Las mesas se ponen a mediodía. ¿Quién puede llegar temprano a ayudar?" } },
+      { id: id(32), author_name: "Primo Alex", is_web_guest: true, created_at: ago(4.6),
+        body: { en: "I can! I’m bringing the folding chairs anyway.", es: "¡Yo puedo! De todos modos llevo las sillas plegables." } },
+      { id: id(33), author_name: "Tío Beto", is_web_guest: false, created_at: ago(2),
+        body: { en: "Perfect. Park on the Stadium Way side, there’s more shade. 🌳", es: "Perfecto. Estaciónense del lado de Stadium Way, hay más sombra. 🌳" } },
+      { id: id(34), author_name: { en: "Mr. Ortiz", es: "Sr. Ortiz" }, is_web_guest: true, created_at: ago(0.4),
+        body: { en: "Is there room for one more cooler?", es: "¿Hay lugar para otra hielera?" } }
+    ];
+
     /** Says no the way the real database does. */
     function refuse(reason) {
       var failure = new Error(reason);
@@ -3153,7 +3227,17 @@
       return new Promise(function (resolve, reject) { window.setTimeout(function () { reject(failure); }, 250); });
     }
 
+    function answer(value) {
+      return new Promise(function (resolve) { window.setTimeout(function () { resolve(value); }, 250); });
+    }
+
     function server(name, body) {
+      if (name === "hubbub_public_gathering_chat") return answer(server.chat());
+      if (name === "hubbub_public_gathering_chat_send") {
+        var message = { id: randomUUID(), author_name: body.p_guest_name, is_web_guest: true, body: body.p_body, created_at: new Date().toISOString() };
+        chat.push(message);
+        return answer(message);
+      }
       if (name === "hubbub_add_public_potluck_item") {
         var title = body.p_title.trim();
         var isListed = snapshot().event.potluckItems.some(function (item) { return item.title.toLowerCase() === title.toLowerCase(); });
@@ -3183,18 +3267,18 @@
         event.comments.push({ id: randomUUID(), authorName: body.p_guest_name, authorAvatar: "🎉", text: body.p_text,
           createdAt: new Date().toISOString(), isMine: true });
       }
-      var copy = snapshot();
-      return new Promise(function (resolve) { window.setTimeout(function () { resolve(copy); }, 250); });
+      return answer(snapshot());
     }
 
     /** A copy, just as a real answer would arrive. Leaving out the headcount has the page add it up. */
+    function copy(value) {
+      return JSON.parse(JSON.stringify(value, function (key, part) { return part && part.en && part.es ? t(part.en, part.es) : part; }));
+    }
     function snapshot() {
-      return JSON.parse(JSON.stringify(
-        { familyName: "Valdivia", timeZoneID: Intl.DateTimeFormat().resolvedOptions().timeZone, event: event },
-        function (key, value) { return value && value.en && value.es ? t(value.en, value.es) : value; }
-      ));
+      return copy({ familyName: "Valdivia", timeZoneID: Intl.DateTimeFormat().resolvedOptions().timeZone, web_guest_chat_enabled: true, event: event });
     }
     server.snapshot = snapshot;
+    server.chat = function () { return copy({ enabled: true, messages: chat }); };
     return server;
   }
 
@@ -3227,12 +3311,17 @@
     // Taking back the only dish on the list shouldn't make the whole card vanish.
     var hadPotluck = false;
     var statusKind = null;
-
+    // The chat keeps its own line to the server, so a slow message never holds up an RSVP.
+    // `name` stays null until they change it here. Until then it follows the RSVP.
+    var chat = { isOpen: false, wasOpen: false, messages: null, mine: {}, name: null, draft: "", problem: null, loading: false, fetchedAt: 0 };
+    var chatQueue = Promise.resolve();
+    var drawChat = function () {};
 
     function refresh() { redraws.forEach(function (redraw) { redraw(); }); }
 
     function show(next) {
       party = next;
+      if (next.chatOpen !== undefined) setChatOpen(next.chatOpen === true);
       hadPotluck = hadPotluck || next.potluck.length > 0;
       fetchedAt = Date.now();
 
@@ -3300,6 +3389,80 @@
         if (isClosedError(error)) closed();
         else if (!quiet) status("offline");
       });
+    }
+
+    // ---- The gathering's chat ----
+    function setChatOpen(isOpen) {
+      var wasClosed = !chat.isOpen;
+      chat.isOpen = isOpen;
+      if (!isOpen) {
+        // What was said stops being theirs to read the moment the family closes it.
+        chat.messages = null;
+        return;
+      }
+      chat.wasOpen = true;
+      if (wasClosed) loadChat(false);
+    }
+
+    /** Gets the latest messages. A quiet check leaves what's there alone if the network hiccups. */
+    function loadChat(quiet) {
+      if (chat.loading) return;
+      chat.loading = true;
+      chat.fetchedAt = Date.now();
+      if (!quiet) chat.problem = null;
+      drawChat();
+      chatQueue = chatQueue.then(function () {
+        return call("hubbub_public_gathering_chat", { p_public_token: shareToken, p_limit: CHAT_LIMIT });
+      }).then(function (data) {
+        var messages = parseChat(data);
+        if (messages) {
+          // An invite refresh may have found the chat closed while this was on its way.
+          if (chat.isOpen) chat.messages = messages;
+          chat.problem = null;
+        } else {
+          setChatOpen(false);
+        }
+      }).catch(function (error) {
+        if (!quiet || !chat.messages) chat.problem = "load";
+        // Turned away: the invite itself says whether the link is gone or only the chat.
+        if (isClosedError(error)) load(true);
+      }).then(function () {
+        chat.loading = false;
+        drawChat();
+      });
+    }
+
+    function sendChat(name, text) {
+      notices["guest:chat"] = { kind: "saving", get text() { return t("Sending…", "Enviando…"); }, busy: true };
+      if (!form.name.trim()) {
+        form.name = name;
+        remember(GUEST_NAME_KEY, name);
+        refresh();
+      }
+      drawChat();
+      chatQueue = chatQueue.then(function () {
+        return call("hubbub_public_gathering_chat_send", { p_public_token: shareToken, p_guest_id: guestId, p_guest_name: name, p_body: text });
+      }).then(function (data) {
+        var message = parseChatMessage(data);
+        delete notices["guest:chat"];
+        // Keep anything typed while this one was on its way.
+        if (chat.draft.trim() === text) chat.draft = "";
+        if (!message.id || !chat.isOpen) return;
+        chat.mine[message.id] = true;
+        chat.messages = (chat.messages || []).filter(function (other) { return other.id !== message.id; }).concat(message);
+      }).catch(function (error) {
+        var code = error ? error.status : 0;
+        notices["guest:chat"] = { kind: "error", get text() {
+          if (code === 429) {
+            return t("Lots of messages just now. Wait a minute and try again, or leave a comment below.",
+              "Hay muchos mensajes en este momento. Espera un minuto e intenta de nuevo, o deja un comentario abajo.");
+          }
+          if (code === 400) return t("That message couldn’t be sent. Check your name and what you wrote.", "No se pudo enviar. Revisa tu nombre y lo que escribiste.");
+          if (code === 401 || code === 403) return t("The family isn’t taking messages here right now.", "La familia no está recibiendo mensajes aquí por ahora.");
+          return t("That didn’t send. Check your connection and try again.", "No se envió. Revisa tu conexión e intenta de nuevo.");
+        } };
+        if (code === 401 || code === 403 || code === 404) load(true);
+      }).then(function () { drawChat(true); });
     }
 
     /** Why the family's list turned something down, in the reader's own words. */
@@ -3380,7 +3543,7 @@
         main.appendChild(el("p", "g-demo", t("👀 This is a sample invite, so nothing you tap here is sent to anyone.",
           "👀 Esta invitación es de ejemplo: nada de lo que toques se le manda a nadie.")));
       }
-      [hero, turnout, answer, potluck, comments].forEach(function (part) { main.appendChild(part()); });
+      [hero, turnout, answer, potluck, gatheringChat, comments].forEach(function (part) { main.appendChild(part()); });
       page.appendChild(main);
       var footer = el("footer");
       footer.appendChild(el("p", null, t("Your name, answer and notes can be seen by everyone who has this invite.",
@@ -3590,6 +3753,8 @@
         form.touched = true;
         delete notices["guest:rsvp"];
         redraw();
+        // Until they sign the chat some other way, it goes by the name here.
+        drawChat();
       }
       function step(by) {
         var next = Math.min(MAX_GUESTS, Math.max(1, form.guests + by));
@@ -3767,6 +3932,146 @@
       return section.node;
     }
 
+    function gatheringChat() {
+      var section = card(t("Gathering Chat", "Chat de la reunión"), "g-chat");
+      var again = el("button", "link-btn");
+      again.type = "button";
+      again.addEventListener("click", function () { loadChat(false); });
+      section.head.appendChild(again);
+      var intro = el("p", "g-chat__intro", t("The family and anyone with this invite can read what you write here.",
+        "La familia y quienes tengan esta invitación pueden leer lo que escribas aquí."));
+      section.node.appendChild(intro);
+      var log = el("ul", "g-chat__log");
+      log.tabIndex = 0;
+      log.setAttribute("role", "log");
+      log.setAttribute("aria-label", t("Messages", "Mensajes"));
+      section.node.appendChild(log);
+      var quiet = el("p", "g-chat__quiet");
+      quiet.setAttribute("role", "status");
+      section.node.appendChild(quiet);
+
+      var write = el("form");
+      write.noValidate = true;
+      var name = textField(t("Your name", "Tu nombre"), "", MAX_CHAT_NAME, t("e.g. Tía Rosa or Primo Alex", "ej. Tía Rosa o Primo Alex"));
+      name.input.id = "chat-name";
+      name.input.required = true;
+      name.input.autocomplete = "name";
+      name.input.setAttribute("autocapitalize", "words");
+      name.input.setAttribute("aria-describedby", "chat-name-error");
+      var nameError = el("p", "g-error");
+      nameError.id = "chat-name-error";
+      nameError.setAttribute("role", "alert");
+      var row = el("div", "comment-form");
+      var input = el("textarea", "field");
+      input.id = "chat-text";
+      input.rows = 2;
+      input.maxLength = MAX_CHAT_TEXT;
+      input.placeholder = t("Write to everyone…", "Escríbeles a todos…");
+      input.setAttribute("aria-label", t("Message", "Mensaje"));
+      var post = el("button", "btn btn--primary btn--small", t("Send", "Enviar"));
+      post.type = "submit";
+      row.appendChild(input);
+      row.appendChild(post);
+      var left = el("p", "g-chat__left");
+      [name.node, nameError, row, left].forEach(function (part) { write.appendChild(part); });
+      section.node.appendChild(write);
+      var line = noticeLine("guest:chat");
+      section.node.appendChild(line.node);
+
+      function currentName() { return chat.name === null ? form.name : chat.name; }
+      name.input.addEventListener("input", function () {
+        chat.name = name.input.value;
+        nameError.textContent = "";
+        name.input.removeAttribute("aria-invalid");
+      });
+      input.addEventListener("input", function () {
+        chat.draft = input.value;
+        if (!isBusy("guest:chat")) delete notices["guest:chat"];
+        composer();
+      });
+      write.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var text = chat.draft.trim();
+        if (!text || isBusy("guest:chat")) return;
+        var who = currentName().trim();
+        if (!who) {
+          nameError.textContent = t("Add your name first, so everyone knows who’s writing.", "Primero pon tu nombre, para que todos sepan quién escribe.");
+          name.input.setAttribute("aria-invalid", "true");
+          name.input.focus();
+          return;
+        }
+        sendChat(who, text);
+      });
+
+      function messageRow(message) {
+        var item = el("li", chat.mine[message.id] ? "is-mine" : null);
+        item.dataset.message = message.id;
+        var who = el("div", "g-chat__who");
+        who.appendChild(el("span", "g-chat__name", message.name + (chat.mine[message.id] ? t(" (you)", " (tú)") : "")));
+        who.appendChild(el("span", "g-chat__pill" + (message.fromGuest ? "" : " is-family"), message.fromGuest ? t("Guest", "Invitado") : t("Family", "Familia")));
+        if (message.at) {
+          var when = el("time");
+          when.dateTime = message.at.toISOString();
+          who.appendChild(when);
+        }
+        item.appendChild(who);
+        item.appendChild(el("p", "g-chat__text", message.text));
+        return item;
+      }
+
+      /** Only what's new is added, so a screen reader hears the new message and not the whole chat again. */
+      function rows(messages) {
+        var known = {};
+        Array.prototype.slice.call(log.children).forEach(function (item) { known[item.dataset.message] = item; });
+        messages.forEach(function (message, index) {
+          var item = known[message.id] || messageRow(message);
+          delete known[message.id];
+          if (log.children[index] !== item) log.insertBefore(item, log.children[index] || null);
+          var when = item.querySelector("time");
+          var words = when ? timeAgo(message.at) : "";
+          if (when && when.textContent !== words) when.textContent = words;
+        });
+        Object.keys(known).forEach(function (id) { log.removeChild(known[id]); });
+      }
+
+      function composer() {
+        if (name.input.value !== currentName()) name.input.value = currentName();
+        if (input.value !== chat.draft) input.value = chat.draft;
+        post.disabled = isBusy("guest:chat") || !chat.draft.trim();
+        var room = MAX_CHAT_TEXT - chat.draft.length;
+        left.hidden = room > 100;
+        left.textContent = t(room + " characters left", "Quedan " + room + " caracteres");
+        line.refresh();
+      }
+
+      drawChat = function (sent) {
+        // Never opened, never mentioned. Closed while they were here gets a word about it.
+        section.node.hidden = !chat.isOpen && !chat.wasOpen;
+        if (section.node.hidden) return;
+        [again, intro, write, line.node].forEach(function (part) { part.hidden = !chat.isOpen; });
+        again.textContent = chat.loading ? t("Checking…", "Buscando…") : t("Refresh", "Actualizar");
+        again.setAttribute("aria-label", t("Refresh the chat", "Actualizar el chat"));
+        again.setAttribute("aria-disabled", String(chat.loading));
+
+        var messages = chat.messages || [];
+        var count = log.children.length;
+        // Someone reading back isn't pulled down by a new message.
+        var follows = sent === true || !count || log.scrollHeight - log.scrollTop - log.clientHeight < 60;
+        rows(messages);
+        if (follows && log.children.length !== count) log.scrollTop = log.scrollHeight;
+
+        var words = !chat.isOpen ? t("The family has closed this chat for now.", "La familia cerró este chat por ahora.")
+          : chat.problem ? t("Couldn’t load the chat. Check your connection, then tap Refresh.", "No se pudo cargar el chat. Revisa tu conexión y toca Actualizar.")
+          : !chat.messages ? t("Loading messages…", "Cargando mensajes…")
+          : !messages.length ? t("No messages yet. Say hello! 👋", "Todavía no hay mensajes. ¡Saluda! 👋") : "";
+        if (quiet.textContent !== words) quiet.textContent = words;
+        quiet.hidden = !words;
+        composer();
+      };
+      redraws.push(drawChat);
+      return section.node;
+    }
+
     function comments() {
 
       var section = card(t("Comments", "Comentarios"));
@@ -3821,7 +4126,10 @@
     // ---- Go ----
     relocalize = function () {
       if (!party) { status(statusKind); return; }
-      if (isDemo) show(parseGathering(call.snapshot()));
+      if (isDemo) {
+        show(parseGathering(call.snapshot()));
+        chat.messages = parseChat(call.chat());
+      }
       build();
     };
     if (!isDemo && !live) {
@@ -3830,8 +4138,15 @@
     }
     // Coming back to an open tab is a good moment to see who else has answered.
     document.addEventListener("visibilitychange", function () {
-      if (!document.hidden && party && pending === 0 && Date.now() - fetchedAt > 30000) load(true);
+      if (document.hidden || !party) return;
+      if (pending === 0 && Date.now() - fetchedAt > 30000) load(true);
+      checkChat();
     });
+    /** Looks for new messages now and then, only while someone has the page in front of them. */
+    function checkChat() {
+      if (!document.hidden && party && chat.isOpen && !isBusy("guest:chat") && Date.now() - chat.fetchedAt >= CHAT_EVERY - 500) loadChat(true);
+    }
+    if (!isDemo) window.setInterval(checkChat, CHAT_EVERY);
     load(false);
   }
 
