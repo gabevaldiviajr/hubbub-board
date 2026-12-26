@@ -228,6 +228,19 @@
     font-size: 0.95rem;
     color: var(--ink-soft);
   }
+  .tz-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 5px 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    background: var(--sunken);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+  }
 
   .note {
     margin: 18px 0 0;
@@ -451,7 +464,7 @@
     text-transform: uppercase;
     color: var(--ink-soft);
   }
-  .rsvp__options { clear: both; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .rsvp__options { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .rsvp__btn {
     display: flex;
     flex-direction: column;
@@ -554,7 +567,27 @@
   .extra__feedback { margin-top: 8px; }
   .extra__feedback:empty { display: none; }
 
+  .event__actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding-left: 4px; }
+  .event__cal {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 6px 14px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--sunken);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.3, 1.5, 0.6, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .event__cal:active { transform: scale(0.95); }
+
   .potluck { padding: 0; margin: 6px 0 0; list-style: none; }
+  .potluck:empty { display: none; }
   .potluck li {
     display: flex;
     flex-wrap: wrap;
@@ -655,6 +688,17 @@
     text-align: center;
   }
   footer strong { color: var(--ink); }
+  .footer-brand a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 8px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .footer-brand a:hover { color: var(--ink); }
 
   /* ---------- Live board (opened with ?url=&key=&token=) ---------- */
   [hidden] { display: none !important; }
@@ -843,7 +887,8 @@
   .wrap--gathering { max-width: 560px; }
   .wrap--gathering .status-card { padding: 40px 20px; margin-top: 12vh; }
   .wrap--gathering .status-card .emoji { font-size: 3rem; margin-bottom: 8px; }
-  .wrap--gathering .status-card strong { margin-bottom: 4px; font-size: 1.3rem; }
+  .wrap--gathering .status-card .status-card__title { margin-bottom: 4px; font-size: 1.3rem; font-weight: 800; line-height: 1.25; }
+  .wrap--gathering .status-card p { margin-top: 4px; }
 
   .g-card {
     margin-top: 16px;
@@ -950,11 +995,12 @@
   }
   .g-stepper button[aria-disabled="true"] { opacity: 0.4; cursor: default; box-shadow: none; }
   .g-stepper output { min-width: 2.2ch; font-size: 1.25rem; font-weight: 900; font-variant-numeric: tabular-nums; text-align: center; }
-  /* Two short answers side by side; the long, warm one gets a row to itself. */
+  /* Two answers per row for a balanced 2x2 grid. */
   .g-card .rsvp__options { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
-  .g-card .rsvp__btn[data-rsvp="cheering"] { grid-column: 1 / -1; }
+  .g-past-note { margin-top: 10px; font-family: var(--handwritten); font-size: 1.15rem; font-weight: 700; line-height: 1.4; color: var(--ink); }
   .g-demo { margin-bottom: 14px; font-size: 0.92rem; font-weight: 700; text-align: center; color: var(--ink-soft); }
   .g-bring { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hairline); }
+  .g-bring.is-first { margin-top: 10px; padding-top: 0; border-top: 0; }
   .g-bring label { font-weight: 800; }
   .g-bring small { display: block; margin-top: 2px; color: var(--ink-soft); }
   .g-bring .comment-form { margin-top: 8px; }
@@ -974,20 +1020,23 @@
   .g-chat .link-btn { margin: 0; }
   .g-chat__intro { margin-top: 2px; font-size: 0.92rem; color: var(--ink-soft); }
   .g-chat__log {
-    display: grid;
-    gap: 12px;
     max-height: min(420px, 60vh);
     padding: 14px 12px;
     margin: 12px 0 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    list-style: none;
     background: var(--sunken);
     border-radius: var(--radius-chip);
   }
-  .g-chat__log:empty { display: none; }
-  .g-chat__log li { min-width: 0; max-width: 88%; justify-self: start; }
-  .g-chat__log li.is-mine { justify-self: end; }
+  .g-chat__list {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .g-chat__list li { min-width: 0; max-width: 88%; justify-self: start; }
+  .g-chat__list li.is-mine { justify-self: end; }
   .g-chat__who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; padding: 0 4px; font-size: 0.88rem; }
   /* Names and messages come from anyone with the link, so odd text direction stays inside its own box. */
   .g-chat__name { min-width: 0; font-weight: 800; overflow-wrap: anywhere; unicode-bidi: isolate; }
@@ -1048,7 +1097,7 @@
     }
     body { background: #FFFFFF; font-size: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .wrap { max-width: none; padding: 0; }
-    .topbar, .g-demo, .g-bring, .filters, .actions, .hint, .note, .rsvp__feedback, #live-status, .rsvp__btn:not([aria-pressed="true"]),
+    .topbar, .g-demo, .g-bring, .filters, .actions, .event__actions, .hint, .note, .rsvp__feedback, #live-status, .rsvp__btn:not([aria-pressed="true"]),
     .party, .extra__feedback, .potluck__btn:not([aria-pressed="true"]), .comment-form, .link-btn, .extra--comments,
     .g-actions, .g-card--rsvp, .g-chat { display: none !important; }
     .rsvp__options { display: block; }
@@ -1087,11 +1136,11 @@
 </script>
 </head>
 <body>
-<div class="topbar">
+<div class="topbar" role="region" aria-label="Doorhook">
   <span class="topbar__brand">Doorhook</span>
   <div class="lang" role="group" aria-label="Language / Idioma">
-    <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
-    <button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+    <button type="button" data-lang="en" lang="en" aria-label="EN (English)" aria-pressed="false">EN</button>
+    <button type="button" data-lang="es" lang="es" aria-label="ES (Español)" aria-pressed="false">ES</button>
   </div>
 </div>
 
@@ -1109,6 +1158,7 @@
         <p class="sub" id="board-sub"><span data-l="en">Shared with you by The&nbsp;Marlowes&nbsp;💛</span><span data-l="es">Te lo comparte la familia&nbsp;Marlowe&nbsp;💛</span></p>
       </div>
     </div>
+    <p class="tz-note" id="board-tz" hidden></p>
     <p class="note" id="board-note"><span data-l="en">You're following Mia &amp; Theo. School, sports, music and birthdays land here, plus anything the family shares with the whole circle. No app needed!</span><span data-l="es">Sigues a Mia y a Theo. Aquí llegan la escuela, los deportes, la música y los cumpleaños, y todo lo que la familia comparte con el círculo. ¡Sin instalar nada!</span></p>
   </header>
 
@@ -1173,7 +1223,7 @@
   </main>
 
   <footer>
-    <p><strong>Doorhook</strong> · <span data-l="en">everything by the door.</span><span data-l="es">todo junto a la puerta.</span></p>
+    <p class="footer-brand"><a href="https://doorhook.app" target="_blank" rel="noopener noreferrer"><span data-l="en">Made with Doorhook · doorhook.app</span><span data-l="es">Hecho con Doorhook · doorhook.app</span></a></p>
     <p id="footer-note"><span data-l="en">This showcase uses the sample Marlowe family. In the app, a parent opens <strong>People &amp; Circle</strong> and taps <strong>Share</strong> on your card to send your real one.</span><span data-l="es">Esta muestra usa a la familia Marlowe, que es de ejemplo. En la app, un papá o mamá abre <strong>Familia y círculo</strong> y toca <strong>Compartir</strong> en tu tarjeta para mandarte el tuyo.</span></p>
   </footer>
 </div>
@@ -1260,13 +1310,16 @@
     { title: ["Mia turns 10", "Mia cumple 10"], emoji: "🎂", day: 23, token: "grape" }
   ];
 
-  // The same three answers as RSVPStatus in the app.
+  // The same answers as RSVPStatus in the app, including real cantGo alongside legacy cheering.
   var RSVP = [
     { id: "going",    emoji: "🎉", words: ["We’re coming!", "¡Ahí estaremos!"], invite: ["Going", "Voy"], token: "mint" },
     { id: "maybe",    emoji: "🤔", words: ["Maybe", "Tal vez"], invite: ["Maybe", "Tal vez"], token: "sunflower" },
+    { id: "cantGo",   emoji: "👋", words: ["Can’t make it", "No podremos ir"], invite: ["Can’t make it", "No podremos ir"], token: "slate" },
     { id: "cheering", emoji: "📣", words: ["Cheering from home!", "¡Les mando cariño desde casa!"],
-      invite: ["Can’t make it, cheering you on!", "No puedo ir, ¡les mando cariño!"], token: "bubblegum" }
+      invite: ["Cheering from home!", "¡Les mando cariño desde casa!"], token: "bubblegum" }
   ];
+
+  function isAbsentStatus(status) { return status === "cheering" || status === "cantGo"; }
 
   // The crayon box, and the color each kind of event falls back to when its people aren't known.
   var TOKENS = ["coral", "crimson", "tangerine", "sunflower", "sage", "mint", "teal", "blueberry", "indigo", "grape", "bubblegum", "caramel", "slate"];
@@ -1332,7 +1385,89 @@
 
   var today = startOfDay(new Date());
 
+  function browserZone() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined; } catch (error) { return undefined; }
+  }
+
+  function validZone(value) {
+    if (typeof value !== "string" || !value.trim()) return undefined;
+    var zone = value.trim();
+    try {
+      new Intl.DateTimeFormat("en-US", { timeZone: zone });
+      return zone;
+    } catch (error) {
+      return undefined;
+    }
+  }
+
+  function zoneParts(date, tz) {
+    var options = { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" };
+    if (tz) options.timeZone = tz;
+    var parts = {};
+    new Intl.DateTimeFormat("en-US", options).formatToParts(date).forEach(function (part) { parts[part.type] = part.value; });
+    return {
+      year: Number(parts.year),
+      month: Number(parts.month),
+      day: Number(parts.day),
+      hour: Number(parts.hour) % 24,
+      minute: Number(parts.minute),
+      second: Number(parts.second)
+    };
+  }
+
+  function dayKeyInZone(date, tz) {
+    var p = zoneParts(date, tz);
+    return String(p.year).padStart(4, "0") + "-" + String(p.month).padStart(2, "0") + "-" + String(p.day).padStart(2, "0");
+  }
+
+  function dayNum(key) {
+    return Math.round(Date.parse(key + "T00:00:00Z") / 86400000);
+  }
+
+  function keyFromDayNum(num) {
+    return new Date(num * 86400000).toISOString().slice(0, 10);
+  }
+
+  function weekdayOfKey(key) {
+    return new Date(key + "T12:00:00Z").getUTCDay();
+  }
+
+  function zonedDate(tz, key, hour, minute) {
+    var y = Number(key.slice(0, 4)), m = Number(key.slice(5, 7)), d = Number(key.slice(8, 10));
+    var h = hour || 0, min = minute || 0;
+    if (!tz) return new Date(y, m - 1, d, h, min, 0);
+    var target = Date.UTC(y, m - 1, d, h, min, 0);
+    var guess = target;
+    for (var i = 0; i < 3; i++) {
+      var p = zoneParts(new Date(guess), tz);
+      var asUTC = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+      var diff = target - asUTC;
+      if (diff === 0) break;
+      guess += diff;
+    }
+    return new Date(guess);
+  }
+
+  function zoneOffsetMinutes(date, tz) {
+    var p = zoneParts(date, tz);
+    var asUTC = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+    return Math.round((asUTC - date.getTime()) / 60000);
+  }
+
+  function zoneName(date, tz, style) {
+    try {
+      var options = { hour: "numeric", timeZoneName: style || "short" };
+      if (tz) options.timeZone = tz;
+      return new Intl.DateTimeFormat(locale(), options).formatToParts(date)
+        .filter(function (part) { return part.type === "timeZoneName"; })
+        .map(function (part) { return part.value; })[0] || "";
+    } catch (error) {
+      return "";
+    }
+  }
+
   var timeFormat, dayFormat, shortDayFormat, weekdayFormat, countdownDate, stampFormat;
+  var dayFormatUTC, shortDayFormatUTC, weekdayFormatUTC, countdownDateUTC;
 
   function locale() { return lang === "es" ? "es-MX" : "en-US"; }
 
@@ -1344,18 +1479,83 @@
     weekdayFormat = format({ weekday: "long" });
     countdownDate = format({ month: "short", day: "numeric" });
     stampFormat = format({ month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
+    dayFormatUTC = format({ weekday: "long", month: "short", day: "numeric", timeZone: "UTC" });
+    shortDayFormatUTC = format({ weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+    weekdayFormatUTC = format({ weekday: "long", timeZone: "UTC" });
+    countdownDateUTC = format({ month: "short", day: "numeric", timeZone: "UTC" });
   }
   buildFormats();
 
   /** Spanish writes days and months in lowercase, but a heading still starts with a capital. */
   function capital(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
 
-  function dayLabel(date) {
-    var offset = dayDiff(today, date);
-    var text = dayFormat.format(date);
+  function formatDayKey(key, formatter) {
+    return formatter.format(new Date(key + "T12:00:00Z"));
+  }
+
+  function dayLabelForKey(key, refTodayKey) {
+    var offset = dayNum(key) - dayNum(refTodayKey);
+    var text = formatDayKey(key, dayFormatUTC);
     if (offset === 0) return t("Today", "Hoy") + " · " + text;
     if (offset === 1) return t("Tomorrow", "Mañana") + " · " + text;
     return capital(text);
+  }
+
+  function formatBoardTime(date, tz) {
+    if (!tz) return timeFormat.format(date);
+    return new Intl.DateTimeFormat(locale(), { hour: "numeric", minute: "2-digit", hour12: true, timeZone: tz }).format(date);
+  }
+
+  function randomUUID() {
+    if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
+    var bytes = window.crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 15) | 64;
+    bytes[8] = (bytes[8] & 63) | 128;
+    var hex = Array.from(bytes, function (byte) { return (byte + 256).toString(16).slice(1); }).join("");
+    return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join("-");
+  }
+
+  function calendarFile(party, times) {
+    function text(value) {
+      return value.replace(/\\/g, "\\\\").replace(/\r\n?|\n/g, "\\n").replace(/[;,]/g, "\\$&");
+    }
+    function stamp(date) { return date.toISOString().replace(/[-:]|\.\d+/g, ""); }
+    function plain(day) { return day.replace(/-/g, ""); }
+    /** Calendar files wrap at 75 bytes, never through the middle of an emoji. */
+    function fold(line) {
+      var encoder = new TextEncoder();
+      var out = "";
+      var size = 0;
+      Array.from(line).forEach(function (character) {
+        var bytes = encoder.encode(character).length;
+        if (size + bytes > 74) { out += "\r\n "; size = 1; }
+        out += character;
+        size += bytes;
+      });
+      return out;
+    }
+    var lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Doorhook//Family Board//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "BEGIN:VEVENT", "UID:" + (party.id || randomUUID()) + "@doorhook", "DTSTAMP:" + stamp(new Date()),
+      party.allDay ? "DTSTART;VALUE=DATE:" + plain(times.firstDay) : "DTSTART:" + stamp(party.start),
+      party.allDay ? "DTEND;VALUE=DATE:" + plain(times.dayAfter) : "DTEND:" + stamp(party.end),
+      "SUMMARY:" + text((party.sticker ? party.sticker + " " : "") + party.title)
+    ];
+    if (party.place) lines.push("LOCATION:" + text(party.place));
+    if (party.message) lines.push("DESCRIPTION:" + text(party.message));
+    return lines.concat("END:VEVENT", "END:VCALENDAR").map(fold).join("\r\n") + "\r\n";
+  }
+
+  function downloadICS(item, times) {
+    var file = new Blob([calendarFile(item, times)], { type: "text/calendar;charset=utf-8" });
+    var address = URL.createObjectURL(file);
+    var download = el("a");
+    download.href = address;
+    download.download = (item.title.normalize("NFKD").replace(/[^A-Za-z0-9 ]+/g, "").trim().replace(/ +/g, "-") || "event") + ".ics";
+    document.body.appendChild(download);
+    download.click();
+    document.body.removeChild(download);
+    window.setTimeout(function () { URL.revokeObjectURL(address); }, 60000);
   }
 
   function sticker(emoji, token) {
@@ -1436,13 +1636,14 @@
     }).filter(function (item) { return item.id && item.title; });
   }
 
-  function parseComments(value) {
+  function parseComments(value, viewerId) {
     return list(value).map(function (raw) {
+      var authorId = uuid(field(raw, "authorMemberID"));
       return {
         get name() { return clip(field(raw, "authorName"), t("Family", "Familia"), 40); },
         avatar: glyph(field(raw, "authorAvatar"), "💬"),
         text: clip(field(raw, "text"), "", MAX_COMMENT),
-        mine: field(raw, "isMine") === true,
+        mine: field(raw, "isMine") === true || (Boolean(viewerId) && authorId === viewerId),
         at: parseDate(field(raw, "createdAt"))
       };
     }).filter(function (comment) { return comment.text; }).sort(function (a, b) { return (a.at || 0) - (b.at || 0); }).slice(-100);
@@ -1496,53 +1697,67 @@
     return null;
   }
 
-  /** Every day an event lands on inside the window. Mirrors RecurrenceEngine in the app. */
-  function expand(event, windowStart, windowEnd) {
+  /** Every day an event lands on inside the window, evaluated in the household's time zone. */
+  function expand(event, windowStart, windowEnd, tz) {
     var result = [];
-    var anchor = startOfDay(event.start);
+    var anchorKey = dayKeyInZone(event.start, tz);
+    var anchorNum = dayNum(anchorKey);
+    var startParts = zoneParts(event.start, tz);
     // Nothing on a family calendar runs for months; the cap keeps odd data from stalling the page.
-    var span = Math.min(60, Math.max(event.allDay ? 1 : 0, dayDiff(anchor, startOfDay(event.end))));
+    var span;
+    if (event.allDay) {
+      var lastAllDayKey = dayKeyInZone(new Date(Math.max(event.start.getTime(), event.end.getTime() - 1)), tz);
+      span = Math.min(60, Math.max(1, dayNum(lastAllDayKey) - anchorNum + 1));
+    } else {
+      var endKey = dayKeyInZone(event.end, tz);
+      span = Math.min(60, Math.max(0, dayNum(endKey) - anchorNum));
+    }
     var length = Math.max(60000, event.end.getTime() - event.start.getTime());
     var repeating = event.rule !== "none";
-    var lastDay = event.recurrenceEnd ? startOfDay(event.recurrenceEnd) : null;
+    var lastDayNum = event.recurrenceEnd ? dayNum(dayKeyInZone(event.recurrenceEnd, tz)) : null;
+    var winStartNum = dayNum(dayKeyInZone(windowStart, tz));
+    var winEndNum = dayNum(dayKeyInZone(windowEnd, tz));
+    var anchorDom = Number(anchorKey.slice(8, 10));
+    var anchorMonth = Number(anchorKey.slice(5, 7));
 
-    function matches(day) {
+    function matches(curNum, curKey) {
+      var wd = weekdayOfKey(curKey);
       switch (event.rule) {
-        case "weekdays": return day.getDay() >= 1 && day.getDay() <= 5;
+        case "weekdays": return wd >= 1 && wd <= 5;
         // The app counts Sunday as 1. With no days picked, it repeats on the day it started.
         case "customWeekdays":
-          return event.weekdays.length ? event.weekdays.indexOf(day.getDay() + 1) !== -1 : dayDiff(anchor, day) % 7 === 0;
-        case "weekly": return dayDiff(anchor, day) % 7 === 0;
-        case "biweekly": return dayDiff(anchor, day) % 14 === 0;
-        case "monthly": return day.getDate() === anchor.getDate();
-        case "yearly": return day.getDate() === anchor.getDate() && day.getMonth() === anchor.getMonth();
+          return event.weekdays.length ? event.weekdays.indexOf(wd + 1) !== -1 : (curNum - anchorNum) % 7 === 0;
+        case "weekly": return (curNum - anchorNum) % 7 === 0;
+        case "biweekly": return (curNum - anchorNum) % 14 === 0;
+        case "monthly": return Number(curKey.slice(8, 10)) === anchorDom;
+        case "yearly": return Number(curKey.slice(8, 10)) === anchorDom && Number(curKey.slice(5, 7)) === anchorMonth;
         default: return true;
       }
     }
 
     // Start early enough to catch something already underway when the window opens.
-    var day = anchor;
+    var curNum = anchorNum;
     if (repeating) {
-      var earliest = addDays(startOfDay(windowStart), -span);
-      if (earliest > anchor) day = earliest;
+      var earliest = winStartNum - span;
+      if (earliest > anchorNum) curNum = earliest;
     }
-    for (; day < windowEnd; day = addDays(day, 1)) {
-      if (repeating && lastDay && day > lastDay) break;
-      if (matches(day)) {
-        var start;
+    for (; curNum <= winEndNum; curNum++) {
+      if (repeating && lastDayNum !== null && curNum > lastDayNum) break;
+      var key = keyFromDayNum(curNum);
+      if (matches(curNum, key)) {
+        var start, end, endDayKey;
         if (event.allDay) {
-          start = day;
-        } else if (dayDiff(anchor, day) === 0) {
-          start = event.start;
+          start = zonedDate(tz, key, 0, 0);
+          end = zonedDate(tz, keyFromDayNum(curNum + span), 0, 0);
+          endDayKey = keyFromDayNum(curNum + span - 1);
         } else {
-          start = new Date(day.getTime());
-          start.setHours(event.start.getHours(), event.start.getMinutes(), 0, 0);
+          start = curNum === anchorNum ? event.start : zonedDate(tz, key, startParts.hour, startParts.minute);
+          end = new Date(start.getTime() + length);
+          endDayKey = dayKeyInZone(end, tz);
         }
-        var end = event.allDay ? addDays(day, span) : new Date(start.getTime() + length);
-        var key = isoDay(day);
         var done = event.completedDays.indexOf(key) !== -1 || (!repeating && event.completed);
         if (start < windowEnd && end > windowStart && !done && event.excludedDays.indexOf(key) === -1) {
-          result.push({ start: start, end: end, dayKey: key });
+          result.push({ start: start, end: end, dayKey: key, endDayKey: endDayKey });
         }
       }
       if (!repeating) break;
@@ -1574,7 +1789,7 @@
           others: party ? party.others : [], total: null, isPartial: false
         },
         guests: 1, note: "",
-        key: key, rsvpKey: key, eventId: event.id, get title() { return say(event.title); }, sticker: event.sticker,
+        key: key, dayKey: isoDay(start), endDayKey: isoDay(start), rsvpKey: key, eventId: event.id, get title() { return say(event.title); }, sticker: event.sticker,
         startDate: start, endDate: new Date(start.getTime() + event.minutes * 60000), allDay: false,
         get place() { return say(event.place); }, memberIds: event.members, members: event.members,
         color: event.token || (event.members.length ? SAMPLE_MEMBERS[event.members[0]].token : "coral"),
@@ -1584,12 +1799,16 @@
     return {
       live: false,
       familyName: "Marlowe",
+      zone: undefined,
+      hasDifferentZone: false,
+      todayKey: isoDay(today),
       viewer: { id: "rose", get name() { return t("Grandma Rose", "Abuela Rose"); }, avatar: "👵", token: "bubblegum" },
       members: SAMPLE_MEMBERS,
       memberOrder: Object.keys(SAMPLE_MEMBERS),
       occurrences: occurrences,
       countdowns: SAMPLE_COUNTDOWNS.map(function (item) {
-        return { get title() { return say(item.title); }, emoji: item.emoji, days: item.day, date: addDays(today, item.day), token: item.token };
+        var target = addDays(today, item.day);
+        return { get title() { return say(item.title); }, emoji: item.emoji, days: item.day, dateKey: isoDay(target), date: target, token: item.token };
       }),
       dinners: [],
       notes: [],
@@ -1614,16 +1833,35 @@
       return value === undefined ? true : value === true;
     }
 
+    var now = new Date();
+    var viewerZone = browserZone();
+    var payloadZone = validZone(field(payload, "timeZoneID")) || validZone(field(envelope, "timeZoneID"));
+    var tz = payloadZone || viewerZone;
+    var hasDifferentZone = Boolean(payloadZone && viewerZone && (
+      zoneOffsetMinutes(now, payloadZone) !== zoneOffsetMinutes(now, viewerZone) ||
+      zoneName(now, payloadZone, "short") !== zoneName(now, viewerZone, "short")
+    ));
+    var todayKey = dayKeyInZone(now, tz);
+    var todayNum = dayNum(todayKey);
+
     // Names for the people on events, when the family's server includes them.
     var members = Object.create(null);
+    var allPeople = Object.create(null);
     var memberOrder = [];
     list(field(payload, "members")).concat(list(field(envelope, "members"))).forEach(function (raw) {
       var id = uuid(field(raw, "id"));
       var name = clip(field(raw, "name"), "", 40);
-      if (!id || !name || id === viewerId || members[id] || field(raw, "role") === "extendedFamily") return;
-      members[id] = { name: name, avatar: glyph(field(raw, "avatar"), "🙂"), token: safeToken(field(raw, "colorToken"), "coral") };
+      if (!id || !name) return;
+      var person = { name: name, avatar: glyph(field(raw, "avatar"), "🙂"), token: safeToken(field(raw, "colorToken") || field(raw, "color"), "coral") };
+      if (!allPeople[id]) allPeople[id] = person;
+      if (id === viewerId || members[id] || field(raw, "role") === "extendedFamily") return;
+      members[id] = person;
       memberOrder.push(id);
     });
+    var viewerName = clip(field(memberRaw, "name"), "", 40);
+    if (viewerId && viewerName && !allPeople[viewerId]) {
+      allPeople[viewerId] = { name: viewerName, avatar: glyph(field(memberRaw, "avatar"), "💛"), token: safeToken(field(memberRaw, "colorToken"), "bubblegum") };
+    }
 
     // Answers sent from this page live in their own table until the family's phone syncs.
     var serverAnswers = Object.create(null);
@@ -1657,7 +1895,7 @@
       var total = field(raw, "headcount") || field(raw, "aggregateHeadcount");
       if (!total || typeof total !== "object") return null;
       function number(name) { return Math.max(0, Math.round(Number(field(total, name))) || 0); }
-      return { going: number("goingPeople"), maybe: number("maybePeople"), cheering: number("cheeringCount") };
+      return { going: number("goingPeople"), maybe: number("maybePeople"), cheering: number("cheeringCount"), cantGo: number("cantGoCount") };
     }
     list(field(envelope, "rsvps")).concat(list(field(payload, "rsvps"))).forEach(function (raw) {
       noteAnswer(uuid(field(raw, "eventID")), raw);
@@ -1685,8 +1923,8 @@
       return true;
     }
 
-    var windowStart = new Date();
-    var windowEnd = addDays(today, BOARD_DAYS + 1);
+    var windowStart = now;
+    var windowEnd = zonedDate(tz, keyFromDayNum(todayNum + BOARD_DAYS + 1), 0, 0);
     var seen = Object.create(null);
     var occurrences = [];
     var photos = [];
@@ -1708,7 +1946,7 @@
       var primaryId = uuid(field(raw, "primaryMemberID"));
       var primaryMember = (primaryId && (!known.length || known.indexOf(primaryId) !== -1)) ? members[primaryId] : null;
       var eventColor = primaryMember ? primaryMember.token : (known.length ? members[known[0]].token : look[0]);
-      var driver = members[uuid(field(raw, "driverMemberID"))];
+      var driver = allPeople[uuid(field(raw, "driverMemberID"))];
       var repeat = field(raw, "recurrenceRule");
       var event = {
         start: start,
@@ -1729,7 +1967,7 @@
         gathering: field(raw, "isSpecialGathering") === true,
         invite: clip(field(raw, "inviteMessage"), "", 400),
         potluck: parsePotluck(field(raw, "potluckItems"), viewerId),
-        comments: parseComments(field(raw, "comments")),
+        comments: parseComments(field(raw, "comments"), viewerId),
         others: otherAnswers(raw),
         total: total,
         isPartial: isCircle && !total
@@ -1753,12 +1991,14 @@
         });
       });
 
-      expand(event, windowStart, windowEnd).forEach(function (occurrence) {
+      expand(event, windowStart, windowEnd, tz).forEach(function (occurrence) {
         var key = id + "@" + occurrence.dayKey;
         if (seen[key] || occurrences.length >= 300) return;
         seen[key] = true;
         occurrences.push({
           key: key,
+          dayKey: occurrence.dayKey,
+          endDayKey: occurrence.endDayKey,
           rsvpKey: id,
           eventId: id,
           get title() { return clip(field(raw, "title"), t("Family plan", "Plan familiar"), 120); },
@@ -1789,11 +2029,12 @@
       list(field(payload, "countdowns")).forEach(function (raw) {
         var target = parseDate(field(raw, "targetDate"));
         if (!target) return;
-        var days = dayDiff(today, target);
+        var targetKey = dayKeyInZone(target, tz);
+        var days = dayNum(targetKey) - todayNum;
         if (days < 0) return;
         countdowns.push({
           get title() { return clip(field(raw, "title"), t("Big day", "Gran día"), 60); }, emoji: glyph(field(raw, "emoji"), "⏳"),
-          days: days, date: target, token: safeToken(field(raw, "colorToken"), "sunflower")
+          days: days, dateKey: targetKey, date: target, token: safeToken(field(raw, "colorToken"), "sunflower")
         });
       });
       countdowns.sort(function (a, b) { return a.days - b.days; });
@@ -1806,11 +2047,12 @@
         var date = parseDate(field(raw, "date"));
         var title = clip(field(raw, "mealTitle"), "", 80);
         if (!date || !title) return;
-        var offset = dayDiff(today, date);
+        var dinnerKey = dayKeyInZone(date, tz);
+        var offset = dayNum(dinnerKey) - todayNum;
         if (offset < 0 || offset > 6) return;
         dinners.push({
           offset: offset, title: title, emoji: glyph(field(raw, "emoji"), "🍽️"),
-          get when() { return offset === 0 ? t("Tonight", "Hoy") : offset === 1 ? t("Tomorrow", "Mañana") : capital(weekdayFormat.format(date)); }
+          get when() { return offset === 0 ? t("Tonight", "Hoy") : offset === 1 ? t("Tomorrow", "Mañana") : capital(formatDayKey(dinnerKey, weekdayFormatUTC)); }
         });
       });
       dinners.sort(function (a, b) { return a.offset - b.offset; });
@@ -1834,9 +2076,12 @@
     return {
       live: true,
       familyName: clip(field(payload, "familyName"), "", 60),
+      zone: tz,
+      hasDifferentZone: hasDifferentZone,
+      todayKey: todayKey,
       viewer: {
         id: viewerId,
-        name: clip(field(memberRaw, "name"), "", 40),
+        name: viewerName,
         avatar: glyph(field(memberRaw, "avatar"), "💛"),
         token: safeToken(field(memberRaw, "colorToken"), "bubblegum")
       },
@@ -1954,7 +2199,11 @@
       var entry = saved[occurrence.rsvpKey];
       // Sample answers used to be saved as a bare word.
       if (!board.live && (entry === null || typeof entry === "string")) entry = { s: entry };
-      if (entry && typeof entry === "object" && !(board.live && occurrence.rsvpAt > entry.t)) {
+      var serverNewer = board.live && (
+        occurrence.rsvpAt > entry.t ||
+        (board.generatedAt && board.generatedAt.getTime() > entry.t && occurrence.rsvp === null)
+      );
+      if (entry && typeof entry === "object" && !serverNewer) {
         return { status: validStatus(entry.s), guests: guestCount(entry.n), note: clip(entry.m, "", MAX_NOTE) };
       }
     }
@@ -1971,6 +2220,7 @@
 
   // ---- Page furniture ----
   var statusNode = document.getElementById("live-status");
+  var tzNode = document.getElementById("board-tz");
   var filtersNode = document.getElementById("filters");
   var countdownsSection = document.getElementById("countdowns-section");
   var countdownsNode = document.getElementById("countdowns");
@@ -2011,7 +2261,10 @@
 
   function renderHeader() {
     // The sample board's header is already written into the page.
-    if (!board.live) return;
+    if (!board.live) {
+      tzNode.hidden = true;
+      return;
+    }
     var name = board.viewer.name;
     setHeader(
       board.viewer.avatar,
@@ -2024,6 +2277,16 @@
         (board.canRSVP ? t(" Tap an answer, sign up to bring something, or leave a comment, and it lands on their calendar.",
           " Toca una respuesta, apúntate para llevar algo o deja un comentario, y llega a su calendario.") : "")
     );
+    if (board.hasDifferentZone && board.zone) {
+      var now = new Date();
+      var shortTz = zoneName(now, board.zone, "short");
+      var longTz = zoneName(now, board.zone, "long");
+      var label = longTz && shortTz && longTz !== shortTz ? longTz + " (" + shortTz + ")" : (shortTz || board.zone);
+      tzNode.textContent = "🕒 " + t("Times shown in ", "Horarios en ") + label;
+      tzNode.hidden = false;
+    } else {
+      tzNode.hidden = true;
+    }
     hintNode.textContent = board.canRSVP
       ? t("Your answers go straight to the family calendar. There’s nothing else to send.", "Tus respuestas llegan directo al calendario familiar. No tienes que mandar nada más.")
       : t("This board changes whenever the family’s plans do.", "Este tablero cambia cuando cambian los planes de la familia.");
@@ -2085,7 +2348,7 @@
       tile.appendChild(el("span", "countdown__days", item.days === 0 ? "🎉" : String(item.days)));
       tile.appendChild(el("span", "countdown__unit", item.days === 0 ? t("It’s today!", "¡Es hoy!") : item.days === 1 ? t("day to go", "día falta") : t("days to go", "días faltan")));
       tile.appendChild(el("span", "countdown__title", item.title));
-      tile.appendChild(el("span", "countdown__date", countdownDate.format(item.date)));
+      tile.appendChild(el("span", "countdown__date", item.dateKey ? formatDayKey(item.dateKey, countdownDateUTC) : countdownDate.format(item.date)));
       countdownsNode.appendChild(tile);
     });
   }
@@ -2304,12 +2567,13 @@
 
   function statusText(option, reply) {
     if (!option) return t("Not answered yet. Tap one!", "Todavía no contestas. ¡Toca una!");
-    var party = reply.status !== "cheering" && reply.guests > 1 ? " · " + reply.guests + t(" people", " personas") : "";
+    var party = !isAbsentStatus(reply.status) && reply.guests > 1 ? " · " + reply.guests + t(" people", " personas") : "";
     return t("You said: ", "Dijiste: ") + option.emoji + " " + say(option.words) + party;
   }
 
   // Half-finished typing, kept here so a redraw (a filter tap, fresh plans arriving) never eats it.
   var partyDrafts = {};
+  var rememberedGuests = {};
   var commentDrafts = {};
   var openComments = {};
   // What last happened to a sign-up or a comment, by "potluck:" or "comment:" and event.
@@ -2320,12 +2584,15 @@
   function partyDraft(occurrence) {
     if (has(partyDrafts, occurrence.rsvpKey)) return partyDrafts[occurrence.rsvpKey];
     var reply = replyFor(occurrence);
-    return { guests: Math.min(reply.guests, MAX_GUESTS), note: reply.note };
+    var savedCount = isAbsentStatus(reply.status) && has(rememberedGuests, occurrence.rsvpKey)
+      ? rememberedGuests[occurrence.rsvpKey]
+      : Math.min(reply.guests, MAX_GUESTS);
+    return { guests: savedCount, note: reply.note };
   }
 
-  /** What an answer would send: cheering from home never brings a crowd. */
+  /** What an answer would send: cheering/cantGo never brings a crowd. */
   function replyWith(status, draft) {
-    return { status: status, guests: status === "cheering" || !status ? 1 : draft.guests, note: status ? draft.note.trim() : "" };
+    return { status: status, guests: isAbsentStatus(status) || !status ? 1 : draft.guests, note: status ? draft.note.trim() : "" };
   }
 
   function refreshSocial(key) {
@@ -2419,7 +2686,9 @@
     party.appendChild(update);
 
     function send(answer) {
-      var reply = replyWith(answer, partyDraft(occurrence));
+      var draft = partyDraft(occurrence);
+      if (draft.guests > 1) rememberedGuests[key] = draft.guests;
+      var reply = replyWith(answer, draft);
       if (board.live) {
         saveLive(occurrence, reply, control);
         return;
@@ -2463,7 +2732,9 @@
     rsvpControls[key].push(control);
 
     function keepDraft() {
-      partyDrafts[key] = { guests: guestCount(guests.value), note: note.value };
+      var g = guestCount(guests.value);
+      rememberedGuests[key] = g;
+      partyDrafts[key] = { guests: g, note: note.value };
       controlsFor(key).forEach(function (other) { other.refresh(); });
     }
     guests.addEventListener("change", keepDraft);
@@ -2499,14 +2770,17 @@
   function headcount(occurrence) {
     var social = occurrence.social;
     var mine = replyFor(occurrence);
-    var count = { going: 0, maybe: 0, cheering: 0 };
+    var count = { going: 0, maybe: 0, cheering: 0, cantGo: 0 };
     function add(answer, sign) {
-      if (answer.status) count[answer.status] += sign * (answer.status === "cheering" ? 1 : answer.guests);
+      if (answer.status && has(count, answer.status)) {
+        count[answer.status] += sign * (isAbsentStatus(answer.status) ? 1 : answer.guests);
+      }
     }
     if (social.total) {
       count.going = social.total.going;
       count.maybe = social.total.maybe;
       count.cheering = social.total.cheering;
+      count.cantGo = social.total.cantGo || 0;
       // The server's tally already has the answer it knew about; swap in the current one.
       add({ status: occurrence.rsvp, guests: occurrence.guests }, -1);
     } else {
@@ -2521,6 +2795,7 @@
     var parts = [];
     if (count.going > 0) parts.push("🎉\u00a0" + count.going + "\u00a0" + t("going", count.going === 1 ? "va" : "van"));
     if (count.maybe > 0) parts.push("🤔\u00a0" + count.maybe + "\u00a0" + t("maybe", "tal vez"));
+    if (count.cantGo > 0) parts.push("👋\u00a0" + count.cantGo + "\u00a0" + t("can’t make it", count.cantGo === 1 ? "no puede ir" : "no pueden ir"));
     if (count.cheering > 0) parts.push("📣\u00a0" + count.cheering + "\u00a0" + t("cheering", count.cheering === 1 ? "manda cariño" : "mandan cariño"));
     return parts.length ? parts.join(" · ") : t("No replies yet. Be the first!", "Todavía nadie contesta. ¡Empieza tú!");
   }
@@ -2707,13 +2982,13 @@
       var text = input.value.trim();
       if (!text || isBusy(notice)) return;
       if (!board.live) {
-        social.comments.push({ name: board.viewer.name, avatar: board.viewer.avatar, text: text, at: new Date() });
+        social.comments.push({ name: board.viewer.name, avatar: board.viewer.avatar, text: text, mine: true, at: new Date() });
         delete commentDrafts[key];
         refreshSocial(key);
         return;
       }
       sendSocial(occurrence, notice, "hubbub_add_circle_comment", { p_text: text }, function (target, result) {
-        target.comments = parseComments(result);
+        target.comments = parseComments(result, board.viewer.id);
         // Keep anything typed while this one was on its way.
         if ((commentDrafts[key] || "").trim() === text) delete commentDrafts[key];
       }, ["That comment didn’t go through. The plan may have changed.", "Ese comentario no se mandó. Puede que el plan haya cambiado."]);
@@ -2738,8 +3013,25 @@
   }
 
   function allDayText(occurrence) {
-    var last = addDays(occurrence.endDate, -1);
-    return dayDiff(occurrence.startDate, last) > 0 ? t("All day, through ", "Todo el día, hasta el ") + shortDayFormat.format(last) : t("All day", "Todo el día");
+    if (occurrence.endDayKey && occurrence.endDayKey > occurrence.dayKey) {
+      return t("All day, through ", "Todo el día, hasta el ") + formatDayKey(occurrence.endDayKey, shortDayFormatUTC);
+    }
+    return t("All day", "Todo el día");
+  }
+
+  function saveBoardEventToCalendar(occurrence) {
+    var firstDay = occurrence.dayKey;
+    var dayAfter = keyFromDayNum(dayNum(occurrence.endDayKey || occurrence.dayKey) + 1);
+    downloadICS({
+      id: occurrence.eventId,
+      allDay: occurrence.allDay,
+      start: occurrence.startDate,
+      end: occurrence.endDate,
+      sticker: occurrence.sticker,
+      title: occurrence.title,
+      place: occurrence.place,
+      message: occurrence.social.invite || ""
+    }, { firstDay: firstDay, dayAfter: dayAfter });
   }
 
   function buildEvent(occurrence) {
@@ -2751,9 +3043,12 @@
     top.appendChild(sticker(occurrence.sticker, occurrence.color));
     var body = el("div", "event__body");
     body.appendChild(el("h4", "event__title", occurrence.title));
+    var tzSuffix = !occurrence.allDay && board.hasDifferentZone && board.zone
+      ? " " + zoneName(occurrence.startDate, board.zone, "short")
+      : "";
     var when = occurrence.allDay
       ? allDayText(occurrence)
-      : timeFormat.format(occurrence.startDate) + " – " + timeFormat.format(occurrence.endDate);
+      : formatBoardTime(occurrence.startDate, board.zone) + " – " + formatBoardTime(occurrence.endDate, board.zone) + tzSuffix;
     body.appendChild(el("p", "event__time", when));
     if (occurrence.place) body.appendChild(el("p", "event__place", "📍 " + occurrence.place));
     top.appendChild(body);
@@ -2773,8 +3068,16 @@
     if (occurrence.driver) pills.appendChild(el("li", "pill", "🚗 " + t(occurrence.driver + " is driving", "Maneja " + occurrence.driver)));
     if (pills.children.length) card.appendChild(pills);
 
+    var actions = el("div", "event__actions");
+    var calBtn = el("button", "event__cal", "📅 " + t("Add to Calendar", "Agregar al calendario"));
+    calBtn.type = "button";
+    calBtn.setAttribute("aria-label", t("Add to Calendar: " + occurrence.title, "Agregar al calendario: " + occurrence.title));
+    calBtn.addEventListener("click", function () { saveBoardEventToCalendar(occurrence); });
+    actions.appendChild(calBtn);
+    card.appendChild(actions);
+
     var tally = social.total;
-    if (social.gathering || social.others.length || (tally && tally.going + tally.maybe + tally.cheering > 0)) card.appendChild(buildHeadcount(occurrence));
+    if (social.gathering || social.others.length || (tally && tally.going + tally.maybe + tally.cheering + (tally.cantGo || 0) > 0)) card.appendChild(buildHeadcount(occurrence));
     if (board.canRSVP) card.appendChild(buildRSVP(occurrence));
     if (social.potluck.length) card.appendChild(buildPotluck(occurrence));
     card.appendChild(buildComments(occurrence));
@@ -2809,12 +3112,12 @@
     var currentDay = null;
     var listNode = null;
     visible.forEach(function (occurrence) {
-      var dayKey = isoDay(occurrence.startDate);
+      var dayKey = occurrence.dayKey || isoDay(occurrence.startDate);
       if (dayKey !== currentDay) {
         currentDay = dayKey;
         var section = el("div", "day");
-        var isToday = dayDiff(today, occurrence.startDate) === 0;
-        section.appendChild(el("h3", "day__label" + (isToday ? " is-today" : ""), dayLabel(occurrence.startDate)));
+        var isToday = dayKey === board.todayKey;
+        section.appendChild(el("h3", "day__label" + (isToday ? " is-today" : ""), dayLabelForKey(dayKey, board.todayKey)));
         listNode = el("ul", "day__events");
         section.appendChild(listNode);
         eventsNode.appendChild(section);
@@ -2841,7 +3144,7 @@
       var bringing = occurrence.social.potluck.filter(function (item) { return item.mine; }).map(function (item) { return item.title; });
       return option.emoji + " " + occurrence.title + " (" + shortDayFormat.format(occurrence.startDate) + ", " +
         timeFormat.format(occurrence.startDate) + "): " + say(option.words) +
-        (reply.status !== "cheering" && reply.guests > 1 ? " " + reply.guests + t(" people.", " personas.") : "") +
+        (!isAbsentStatus(reply.status) && reply.guests > 1 ? " " + reply.guests + t(" people.", " personas.") : "") +
         (reply.note ? " “" + reply.note + "”" : "") +
         (bringing.length ? t(" Bringing: ", " Llevo: ") + bringing.join(", ") + "." : "");
     });
@@ -2947,6 +3250,7 @@
       setState("loading");
     }
 
+    var fetchStartedAt = Date.now();
     rpc("hubbub_fetch_scoped_board", { p_share_token: live.token }).then(function (data) {
       var found = unwrapBoard(data);
       if (!found) {
@@ -2956,6 +3260,17 @@
       today = startOfDay(new Date());
       try {
         board = liveBoard(found.payload, found.envelope);
+        // Server state is authoritative once fetched with no saves in flight; prune stale browser-cached answers.
+        if (pendingSaves === 0) {
+          var pruned = false;
+          board.occurrences.forEach(function (occurrence) {
+            if (has(saved, occurrence.rsvpKey) && saved[occurrence.rsvpKey] && saved[occurrence.rsvpKey].t <= fetchStartedAt) {
+              delete saved[occurrence.rsvpKey];
+              pruned = true;
+            }
+          });
+          if (pruned) persist();
+        }
         render();
       } catch (error) {
         fail("gone");
@@ -2995,15 +3310,6 @@
     try { window.localStorage.setItem(key, value); } catch (error) { /* Private mode: lasts until the tab closes. */ }
   }
 
-  function randomUUID() {
-    if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
-    var bytes = window.crypto.getRandomValues(new Uint8Array(16));
-    bytes[6] = (bytes[6] & 15) | 64;
-    bytes[8] = (bytes[8] & 63) | 128;
-    var hex = Array.from(bytes, function (byte) { return (byte + 256).toString(16).slice(1); }).join("");
-    return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join("-");
-  }
-
   /** The invite as the page draws it, or null when the family has closed it. */
   function parseGathering(data) {
     if (Array.isArray(data)) data = data[0];
@@ -3033,13 +3339,16 @@
     }).filter(function (answer) { return answer.status; });
 
     var tally = field(raw, "headcount");
-    var count = { going: 0, maybe: 0, cheering: 0 };
+    var count = { going: 0, maybe: 0, cheering: 0, cantGo: 0 };
     if (tally && typeof tally === "object") {
       count.going = Math.max(0, Math.round(Number(field(tally, "goingPeople"))) || 0);
       count.maybe = Math.max(0, Math.round(Number(field(tally, "maybePeople"))) || 0);
       count.cheering = Math.max(0, Math.round(Number(field(tally, "cheeringCount"))) || 0);
+      count.cantGo = Math.max(0, Math.round(Number(field(tally, "cantGoCount"))) || 0);
     } else {
-      replies.forEach(function (answer) { count[answer.status] += answer.status === "cheering" ? 1 : answer.guests; });
+      replies.forEach(function (answer) {
+        if (has(count, answer.status)) count[answer.status] += isAbsentStatus(answer.status) ? 1 : answer.guests;
+      });
     }
 
     return {
@@ -3133,37 +3442,6 @@
       soon: isOver ? "" : days <= 0 ? t("Today!", "¡Es hoy!") : days === 1 ? t("Tomorrow!", "¡Es mañana!")
         : t("In " + days + " days", "Faltan " + days + " días")
     };
-  }
-
-  function calendarFile(party, times) {
-    function text(value) {
-      return value.replace(/\\/g, "\\\\").replace(/\r\n?|\n/g, "\\n").replace(/[;,]/g, "\\$&");
-    }
-    function stamp(date) { return date.toISOString().replace(/[-:]|\.\d+/g, ""); }
-    function plain(day) { return day.replace(/-/g, ""); }
-    /** Calendar files wrap at 75 bytes, never through the middle of an emoji. */
-    function fold(line) {
-      var encoder = new TextEncoder();
-      var out = "";
-      var size = 0;
-      Array.from(line).forEach(function (character) {
-        var bytes = encoder.encode(character).length;
-        if (size + bytes > 74) { out += "\r\n "; size = 1; }
-        out += character;
-        size += bytes;
-      });
-      return out;
-    }
-    var lines = [
-      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Doorhook//Gathering Invite//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-      "BEGIN:VEVENT", "UID:" + (party.id || randomUUID()) + "@doorhook", "DTSTAMP:" + stamp(new Date()),
-      party.allDay ? "DTSTART;VALUE=DATE:" + plain(times.firstDay) : "DTSTART:" + stamp(party.start),
-      party.allDay ? "DTEND;VALUE=DATE:" + plain(times.dayAfter) : "DTEND:" + stamp(party.end),
-      "SUMMARY:" + text(party.sticker + " " + party.title)
-    ];
-    if (party.place) lines.push("LOCATION:" + text(party.place));
-    if (party.message) lines.push("DESCRIPTION:" + text(party.message));
-    return lines.concat("END:VEVENT", "END:VCALENDAR").map(fold).join("\r\n") + "\r\n";
   }
 
   function hostLine(family) {
@@ -3308,9 +3586,8 @@
     var drafts = { comment: "", bring: "" };
     var showsAllComments = false;
     var showsGuests = false;
-    // Taking back the only dish on the list shouldn't make the whole card vanish.
-    var hadPotluck = false;
     var statusKind = null;
+    var pollTimer = null;
     // The chat keeps its own line to the server, so a slow message never holds up an RSVP.
     // `name` stays null until they change it here. Until then it follows the RSVP.
     var chat = { isOpen: false, wasOpen: false, messages: null, mine: {}, name: null, draft: "", problem: null, loading: false, fetchedAt: 0 };
@@ -3319,15 +3596,38 @@
 
     function refresh() { redraws.forEach(function (redraw) { redraw(); }); }
 
+    function clearPoll() {
+      if (pollTimer) window.clearTimeout(pollTimer);
+      pollTimer = null;
+    }
+
+    function schedulePoll() {
+      if (isDemo) return;
+      clearPoll();
+      if (document.hidden || !party) return;
+      pollTimer = window.setTimeout(pollNow, CHAT_EVERY);
+    }
+
+    function pollNow() {
+      pollTimer = null;
+      if (document.hidden || !party) return;
+      var tasks = [];
+      if (pending === 0) tasks.push(load(true));
+      if (chat.isOpen && !isBusy("guest:chat")) tasks.push(loadChat(true));
+      Promise.all(tasks).then(schedulePoll, schedulePoll);
+    }
+
     function show(next) {
       party = next;
       if (next.chatOpen !== undefined) setChatOpen(next.chatOpen === true);
-      hadPotluck = hadPotluck || next.potluck.length > 0;
       fetchedAt = Date.now();
 
       if (!form.touched && party.mine) {
         form.name = party.mine.name;
-        form.guests = Math.min(party.mine.guests, MAX_GUESTS);
+        // Preserve the user's previous party size in the form when switching to cantGo/cheering.
+        if (!isAbsentStatus(party.mine.status)) {
+          form.guests = Math.min(party.mine.guests, MAX_GUESTS);
+        }
         form.note = party.mine.note;
       }
     }
@@ -3348,25 +3648,27 @@
     function status(kind) {
       var words = STATUSES[kind];
       statusKind = kind;
+      clearPoll();
       party = null;
       redraws = [];
       if (kind === "closed") document.title = t("Invite closed · Doorhook", "Invitación cerrada · Doorhook");
       page.textContent = "";
-      var box = el("main", "empty status-card");
+      var main = el("main");
+      var box = el("div", "empty status-card");
       box.setAttribute("role", "status");
       var face = words[0] ? el("span", "emoji", words[0]) : el("span", "spinner");
       face.setAttribute("aria-hidden", "true");
       box.appendChild(face);
-      box.appendChild(el("strong", null, say(words[1])));
-      box.appendChild(el("span", null, say(words[2])));
+      box.appendChild(el("h1", "status-card__title", say(words[1])));
+      box.appendChild(el("p", null, say(words[2])));
       if (words[3]) {
-        box.appendChild(el("br"));
         var retry = el("button", "btn btn--primary", t("Try again", "Intentar de nuevo"));
         retry.type = "button";
         retry.addEventListener("click", function () { load(false); });
         box.appendChild(retry);
       }
-      page.appendChild(box);
+      main.appendChild(box);
+      page.appendChild(main);
     }
 
     function closed() { status("closed"); }
@@ -3385,10 +3687,12 @@
         if (!next) { closed(); return; }
         show(next);
         if (redraws.length) refresh(); else build();
+        schedulePoll();
       }).catch(function (error) {
         if (isClosedError(error)) closed();
         else if (!quiet) status("offline");
       });
+      return queue;
     }
 
     // ---- The gathering's chat ----
@@ -3406,7 +3710,7 @@
 
     /** Gets the latest messages. A quiet check leaves what's there alone if the network hiccups. */
     function loadChat(quiet) {
-      if (chat.loading) return;
+      if (chat.loading) return chatQueue;
       chat.loading = true;
       chat.fetchedAt = Date.now();
       if (!quiet) chat.problem = null;
@@ -3429,7 +3733,9 @@
       }).then(function () {
         chat.loading = false;
         drawChat();
+        if (party) schedulePoll();
       });
+      return chatQueue;
     }
 
     function sendChat(name, text) {
@@ -3452,7 +3758,16 @@
         chat.messages = (chat.messages || []).filter(function (other) { return other.id !== message.id; }).concat(message);
       }).catch(function (error) {
         var code = error ? error.status : 0;
+        var reason = (error && error.reason) || "";
+        var isBlocked = /no longer post|blocked/i.test(reason);
+        var isRoomFull = /message limit|chat is full|room.*full|reached.*limit/i.test(reason);
         notices["guest:chat"] = { kind: "error", get text() {
+          if (isBlocked) {
+            return t("You can no longer post in this gathering chat.", "Ya no puedes enviar mensajes en este chat.");
+          }
+          if (isRoomFull) {
+            return t("This gathering chat has reached its message limit.", "Este chat llegó al límite de mensajes.");
+          }
           if (code === 429) {
             return t("Lots of messages just now. Wait a minute and try again, or leave a comment below.",
               "Hay muchos mensajes en este momento. Espera un minuto e intenta de nuevo, o deja un comentario abajo.");
@@ -3461,12 +3776,15 @@
           if (code === 401 || code === 403) return t("The family isn’t taking messages here right now.", "La familia no está recibiendo mensajes aquí por ahora.");
           return t("That didn’t send. Check your connection and try again.", "No se envió. Revisa tu conexión e intenta de nuevo.");
         } };
-        if (code === 401 || code === 403 || code === 404) load(true);
+        if (!isBlocked && (code === 401 || code === 403 || code === 404)) load(true);
       }).then(function () { drawChat(true); });
     }
 
     /** Why the family's list turned something down, in the reader's own words. */
     function refusal(reason) {
+      if (/no longer|blocked/i.test(reason)) {
+        return t("You can no longer make changes to this gathering.", "Ya no puedes hacer cambios en esta reunión.");
+      }
       if (/already on the potluck/i.test(reason)) {
         return t("That’s already on the list. Look for it above, or add something else.", "Eso ya está en la lista. Búscalo arriba o agrega otra cosa.");
       }
@@ -3548,9 +3866,12 @@
       var footer = el("footer");
       footer.appendChild(el("p", null, t("Your name, answer and notes can be seen by everyone who has this invite.",
         "Todos los que tengan esta invitación pueden ver tu nombre, respuesta y notas.")));
-      var brand = el("p", "g-fine");
-      brand.appendChild(el("strong", null, "Doorhook"));
-      brand.appendChild(document.createTextNode(" · " + t("everything by the door.", "todo junto a la puerta.")));
+      var brand = el("p", "g-fine footer-brand");
+      var homeLink = el("a", null, t("Made with Doorhook · doorhook.app", "Hecho con Doorhook · doorhook.app"));
+      homeLink.href = "https://doorhook.app";
+      homeLink.target = "_blank";
+      homeLink.rel = "noopener noreferrer";
+      brand.appendChild(homeLink);
       footer.appendChild(brand);
       page.appendChild(footer);
       refresh();
@@ -3603,15 +3924,7 @@
     }
 
     function saveToCalendar() {
-      var file = new Blob([calendarFile(party, gatheringTimes(party))], { type: "text/calendar;charset=utf-8" });
-      var address = URL.createObjectURL(file);
-      var download = el("a");
-      download.href = address;
-      download.download = (party.title.normalize("NFKD").replace(/[^A-Za-z0-9 ]+/g, "").trim().replace(/ +/g, "-") || "gathering") + ".ics";
-      document.body.appendChild(download);
-      download.click();
-      document.body.removeChild(download);
-      window.setTimeout(function () { URL.revokeObjectURL(address); }, 60000);
+      downloadICS(party, gatheringTimes(party));
     }
 
     function turnout() {
@@ -3645,7 +3958,7 @@
             face.setAttribute("role", "img");
             face.setAttribute("aria-label", say(option.invite));
             row.appendChild(face);
-            var size = reply.status !== "cheering" && reply.guests > 1 ? " (" + reply.guests + ")" : "";
+            var size = !isAbsentStatus(reply.status) && reply.guests > 1 ? " (" + reply.guests + ")" : "";
             var words = el("div", null, reply.name + size + (reply.mine ? t(" · you", " · tú") : ""));
             if (reply.note) words.appendChild(el("small", null, reply.note));
             row.appendChild(words);
@@ -3707,6 +4020,8 @@
       update.type = "button";
       var undo = el("button", "link-btn g-undo", t("Withdraw", "Cancelar asistencia"));
       undo.type = "button";
+      var pastNote = el("p", "g-past-note");
+      pastNote.hidden = true;
       var line = noticeLine("guest:rsvp");
 
       askForName = function (reason) {
@@ -3721,16 +4036,20 @@
         var mine = party.mine;
         if (!mine) return false;
         return form.name.trim() !== mine.name || form.note.trim() !== mine.note ||
-          (mine.status !== "cheering" && form.guests !== Math.min(mine.guests, MAX_GUESTS));
+          (!isAbsentStatus(mine.status) && form.guests !== Math.min(mine.guests, MAX_GUESTS));
       }
 
       function submit(status) {
         if (isBusy("guest:rsvp")) return;
-        if (status && !form.name.trim()) {
-          // Hold on to the answer, so once there's a name one tap on Save sends it.
-          form.choice = status;
-          redraw();
-          askForName(t("Add your name first, so the family knows who’s answering.", "Primero pon tu nombre, para que la familia sepa quién contesta."));
+        if (!form.name.trim()) {
+          if (status) {
+            // Hold on to the answer, so once there's a name one tap on Save sends it.
+            form.choice = status;
+            redraw();
+            askForName(t("Add your name first, so the family knows who’s answering.", "Primero pon tu nombre, para que la familia sepa quién contesta."));
+          } else {
+            askForName(t("Add your name first to withdraw your RSVP.", "Primero pon tu nombre para cancelar tu asistencia."));
+          }
           return;
         }
         form.choice = null;
@@ -3738,7 +4057,7 @@
         var wasGoing = Boolean(party.mine) && party.mine.status === "going";
         send("guest:rsvp", "hubbub_submit_public_rsvp", {
           p_status: status,
-          // Cheering from home doesn't need a plate.
+          // Absent answers (cantGo / cheering) don't need a plate.
           p_guest_count: status === "going" || status === "maybe" ? form.guests : 1,
           p_note: status ? form.note.trim() : ""
         }, function () {
@@ -3792,6 +4111,24 @@
 
       function redraw() {
         var mine = party.mine;
+        var isOver = party.end.getTime() <= Date.now();
+        section.heading.textContent = isOver
+          ? t("Thanks for celebrating with us!", "¡Gracias por acompañarnos!")
+          : t("Can you make it?", "¿Puedes venir?");
+        pastNote.hidden = !isOver;
+        if (isOver) {
+          [name.node, nameError, countRow, note.node, options, said, update, undo, line.node].forEach(function (part) {
+            part.hidden = true;
+          });
+          pastNote.textContent = mine && mine.status === "going"
+            ? t("We’re so glad you could join us, " + mine.name + "! 💛", "¡Qué alegría haber celebrado contigo, " + mine.name + "! 💛")
+            : t("This gathering has wrapped up. Thanks to everyone who celebrated together! 💛",
+                "Esta reunión ya terminó. ¡Gracias a todos los que nos acompañaron! 💛");
+          return;
+        }
+        [name.node, nameError, countRow, note.node, options, line.node].forEach(function (part) {
+          part.hidden = false;
+        });
         var busy = isBusy("guest:rsvp");
         if (name.input.value !== form.name) name.input.value = form.name;
         if (note.input.value !== form.note) note.input.value = form.note;
@@ -3804,9 +4141,10 @@
           button.setAttribute("aria-disabled", String(busy));
         });
         var option = mine ? rsvpOption(mine.status) : null;
-        var people = mine && mine.status !== "cheering" && mine.guests > 1 ? " (" + mine.guests + t(" people)", " personas)") : "";
+        var people = mine && !isAbsentStatus(mine.status) && mine.guests > 1 ? " (" + mine.guests + t(" people)", " personas)") : "";
         var thanks = !mine ? "" : say({
           going: ["See you there, ", "¡Nos vemos ahí, "], maybe: ["Hope you can make it, ", "¡Ojalá puedas venir, "],
+          cantGo: ["Thanks for letting us know, ", "¡Gracias por avisar, "],
           cheering: ["Thanks for cheering, ", "¡Gracias por el cariño, "]
         }[mine.status]) + mine.name + "! " + option.emoji + people;
         if (said.textContent !== thanks) said.textContent = thanks;
@@ -3820,7 +4158,7 @@
       }
       redraws.push(redraw);
 
-      [name.node, nameError, countRow, note.node, options, said, update, undo, line.node].forEach(function (part) { node.appendChild(part); });
+      [pastNote, name.node, nameError, countRow, note.node, options, said, update, undo, line.node].forEach(function (part) { node.appendChild(part); });
       return node;
     }
 
@@ -3896,10 +4234,15 @@
       });
 
       redraws.push(function () {
+        var isOver = party.end.getTime() <= Date.now();
         if (bringInput.value !== drafts.bring) bringInput.value = drafts.bring;
         bringState();
         bringLine.refresh();
-        section.node.hidden = !hadPotluck;
+        // Active gatherings always allow guests to offer a dish, even with 0 starter dishes.
+        section.node.hidden = isOver && party.potluck.length === 0;
+        bring.hidden = isOver;
+        bring.classList.toggle("is-first", party.potluck.length === 0);
+        bringLine.node.hidden = isOver;
 
         var claimed = party.potluck.filter(function (item) { return item.by; }).length;
         covered.textContent = !party.potluck.length ? "" : claimed === party.potluck.length ? t("All covered ✓", "Todo cubierto ✓")
@@ -3910,8 +4253,9 @@
           var row = el("li");
           row.appendChild(el("span", "potluck__title", item.title));
           if (item.by) row.appendChild(el("span", "pill t-mint", item.mine ? t("✓ Claimed by you", "✓ Lo llevas tú") : t("✓ Claimed by ", "✓ Lo lleva ") + item.by));
-          if (!item.by || item.mine) {
-            var button = el("button", item.mine ? "link-btn g-unclaim" : "potluck__btn", !item.mine ? t("I’ll bring this", "Yo lo llevo")
+          var button = null;
+          if (!isOver && (!item.by || item.mine)) {
+            button = el("button", item.mine ? "link-btn g-unclaim" : "potluck__btn", !item.mine ? t("I’ll bring this", "Yo lo llevo")
               : item.guestAdded ? t("Remove", "Quitar") : t("Release", "Soltar"));
             button.type = "button";
             button.dataset.item = item.id;
@@ -3941,11 +4285,13 @@
       var intro = el("p", "g-chat__intro", t("The family and anyone with this invite can read what you write here.",
         "La familia y quienes tengan esta invitación pueden leer lo que escribas aquí."));
       section.node.appendChild(intro);
-      var log = el("ul", "g-chat__log");
-      log.tabIndex = 0;
-      log.setAttribute("role", "log");
-      log.setAttribute("aria-label", t("Messages", "Mensajes"));
-      section.node.appendChild(log);
+      var logWrap = el("div", "g-chat__log");
+      logWrap.tabIndex = 0;
+      logWrap.setAttribute("role", "log");
+      logWrap.setAttribute("aria-label", t("Messages", "Mensajes"));
+      var log = el("ul", "g-chat__list");
+      logWrap.appendChild(log);
+      section.node.appendChild(logWrap);
       var quiet = el("p", "g-chat__quiet");
       quiet.setAttribute("role", "status");
       section.node.appendChild(quiet);
@@ -4056,9 +4402,10 @@
         var messages = chat.messages || [];
         var count = log.children.length;
         // Someone reading back isn't pulled down by a new message.
-        var follows = sent === true || !count || log.scrollHeight - log.scrollTop - log.clientHeight < 60;
+        var follows = sent === true || !count || logWrap.scrollHeight - logWrap.scrollTop - logWrap.clientHeight < 60;
         rows(messages);
-        if (follows && log.children.length !== count) log.scrollTop = log.scrollHeight;
+        logWrap.hidden = !messages.length;
+        if (follows && log.children.length !== count) logWrap.scrollTop = logWrap.scrollHeight;
 
         var words = !chat.isOpen ? t("The family has closed this chat for now.", "La familia cerró este chat por ahora.")
           : chat.problem ? t("Couldn’t load the chat. Check your connection, then tap Refresh.", "No se pudo cargar el chat. Revisa tu conexión y toca Actualizar.")
@@ -4136,17 +4483,19 @@
       status("incomplete");
       return;
     }
-    // Coming back to an open tab is a good moment to see who else has answered.
+    // Coming back to an open tab refreshes both the invite and chat, and resumes polling.
     document.addEventListener("visibilitychange", function () {
-      if (document.hidden || !party) return;
-      if (pending === 0 && Date.now() - fetchedAt > 30000) load(true);
-      checkChat();
+      if (document.hidden) {
+        clearPoll();
+        return;
+      }
+      if (!party) return;
+      var tasks = [];
+      if (pending === 0 && Date.now() - fetchedAt >= CHAT_EVERY - 500) tasks.push(load(true));
+      if (chat.isOpen && !isBusy("guest:chat") && Date.now() - chat.fetchedAt >= CHAT_EVERY - 500) tasks.push(loadChat(true));
+      if (tasks.length) Promise.all(tasks).then(schedulePoll, schedulePoll);
+      else schedulePoll();
     });
-    /** Looks for new messages now and then, only while someone has the page in front of them. */
-    function checkChat() {
-      if (!document.hidden && party && chat.isOpen && !isBusy("guest:chat") && Date.now() - chat.fetchedAt >= CHAT_EVERY - 500) loadChat(true);
-    }
-    if (!isDemo) window.setInterval(checkChat, CHAT_EVERY);
     load(false);
   }
 
