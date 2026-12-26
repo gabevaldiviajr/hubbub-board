@@ -202,6 +202,153 @@
     line-height: 1;
   }
 
+  /* ---------- Saved family boards switcher ---------- */
+  .board-switcher {
+    margin: 10px 0 18px;
+    padding: 12px 14px;
+    background: var(--sunken);
+    border: 1.5px solid var(--hairline);
+    border-radius: var(--radius-card);
+  }
+  .board-switcher__label {
+    margin: 0 0 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .board-switcher__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .board-switcher__item {
+    display: inline-flex;
+    align-items: stretch;
+    max-width: 100%;
+    background: var(--card);
+    border: 2px solid var(--hairline);
+    border-radius: 999px;
+    box-shadow: 0 2px 5px var(--shadow);
+    overflow: hidden;
+  }
+  .board-switcher__item.is-active {
+    background: var(--brand);
+    border-color: var(--card);
+    box-shadow: 0 0 0 2px var(--brand), 0 3px 7px var(--shadow);
+  }
+  .board-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 6px 14px;
+    font-size: 0.94rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: transform 0.18s cubic-bezier(0.3, 1.5, 0.6, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .board-pill:active { transform: scale(0.96); }
+  .board-pill[aria-current="page"] {
+    color: var(--on-brand);
+    cursor: default;
+  }
+  .board-pill[aria-current="page"]:active { transform: none; }
+  .board-pill__remove {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 0;
+    border-left: 1px solid var(--hairline);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .board-pill__remove:hover { color: var(--ink); background: var(--sunken); }
+  .board-pill__remove:active { transform: scale(0.92); }
+
+  /* ---------- Start Your Own Home CTA ---------- */
+  .start-home {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 18px;
+    margin-top: 32px;
+    padding: 18px 20px;
+    background: var(--card);
+    border: 1.5px solid var(--hairline);
+    border-radius: var(--radius-card);
+    box-shadow: 0 3px 8px var(--shadow);
+    box-shadow: 0 3px 8px color-mix(in srgb, var(--shadow) 55%, transparent);
+  }
+  .start-home--compact {
+    margin-top: 20px;
+    padding: 16px 18px;
+  }
+  .start-home__content {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+  .start-home__content .sticker { --size: 48px; transform: rotate(-5deg); }
+  .start-home__copy { min-width: 0; flex: 1; }
+  .start-home__copy h2 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .start-home__copy p {
+    margin-top: 4px;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+  .start-home__cta {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--on-brand);
+    background: var(--brand);
+    border: 2px solid var(--card);
+    border-radius: 999px;
+    box-shadow: 0 2px 6px var(--shadow);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.18s cubic-bezier(0.3, 1.5, 0.6, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .start-home__cta:active { transform: scale(0.95); }
+  @media (max-width: 480px) {
+    .start-home__cta { width: 100%; }
+  }
+
   /* ---------- Header ---------- */
   .masthead {
     display: flex;
@@ -688,6 +835,13 @@
     text-align: center;
   }
   footer strong { color: var(--ink); }
+  .footer-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 6px;
+  }
   .footer-brand a {
     display: inline-flex;
     align-items: center;
@@ -700,13 +854,13 @@
   }
   .footer-brand a:hover { color: var(--ink); }
 
-  /* ---------- Live board (opened with ?url=&key=&token=) ---------- */
+  /* ---------- Live board (opened with ?url=&key=&token= or ?board=) ---------- */
   [hidden] { display: none !important; }
 
   /* The sample family stays out of sight until the real board arrives, or if it can't. */
-  .is-loading header, .is-loading footer,
+  .is-loading header, .is-loading footer, .is-loading .board-switcher, .is-loading .start-home,
   .is-loading main > :not(#live-status), .is-error main > :not(#live-status),
-  .is-error .masthead .sub, .is-error .note { display: none; }
+  .is-error .start-home, .is-error .masthead .sub, .is-error .note { display: none; }
 
   .live-dot {
     display: inline-block;
@@ -1073,7 +1227,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
-    .countdown, .masthead .sticker, .event__top .sticker, .big-flag, .fridge-note, .photos > li, .g-hero .sticker { transform: none !important; }
+    .countdown, .masthead .sticker, .event__top .sticker, .big-flag, .fridge-note, .photos > li, .g-hero .sticker, .start-home__content .sticker { transform: none !important; }
   }
 
   /* ---------- Print: one tidy page for the real fridge ---------- */
@@ -1097,7 +1251,7 @@
     }
     body { background: #FFFFFF; font-size: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .wrap { max-width: none; padding: 0; }
-    .topbar, .g-demo, .g-bring, .filters, .actions, .event__actions, .hint, .note, .rsvp__feedback, #live-status, .rsvp__btn:not([aria-pressed="true"]),
+    .topbar, .board-switcher, .start-home, .g-demo, .g-bring, .filters, .actions, .event__actions, .hint, .note, .rsvp__feedback, #live-status, .rsvp__btn:not([aria-pressed="true"]),
     .party, .extra__feedback, .potluck__btn:not([aria-pressed="true"]), .comment-form, .link-btn, .extra--comments,
     .g-actions, .g-card--rsvp, .g-chat { display: none !important; }
     .rsvp__options { display: block; }
@@ -1130,7 +1284,7 @@
   // A live link must never flash the sample family, so hide the board before the first paint.
   if (/[?&#]gathering=/.test(window.location.search + window.location.hash)) {
     document.documentElement.className = "is-gathering";
-  } else if (/[?&#](url|key|token)=/.test(window.location.search + window.location.hash) || /^#invite(&|$)/.test(window.location.hash)) {
+  } else if (/[?&#](url|key|token|board)=/.test(window.location.search + window.location.hash) || /^#invite(&|$)/.test(window.location.hash)) {
     document.documentElement.className = "is-live is-loading";
   }
 </script>
@@ -1148,6 +1302,12 @@
 <div class="wrap wrap--gathering" id="gathering" hidden></div>
 
 <div class="wrap" id="board">
+
+  <nav class="board-switcher" id="board-switcher" aria-labelledby="board-switcher-label" hidden>
+    <p class="board-switcher__label" id="board-switcher-label"><span data-l="en">My Family Boards</span><span data-l="es">Mis tableros familiares</span></p>
+    <ul class="board-switcher__list" id="board-switcher-list"></ul>
+    <p class="visually-hidden" id="board-switcher-live" role="status" aria-live="polite"></p>
+  </nav>
 
   <header>
     <div class="masthead">
@@ -1222,8 +1382,19 @@
     <p class="hint" id="send-hint"><span data-l="en">Your answers are saved in this browser. Send them so the family sees them too.</span><span data-l="es">Tus respuestas se guardan en este navegador. Mándalas para que la familia también las vea.</span></p>
   </main>
 
+  <aside class="start-home" id="start-home" aria-labelledby="start-home-title">
+    <div class="start-home__content">
+      <span class="sticker t-coral" aria-hidden="true"><span class="sticker__face">🏡</span></span>
+      <div class="start-home__copy">
+        <h2 id="start-home-title"><span data-l="en">Want Doorhook for your own home?</span><span data-l="es">¿Quieres Doorhook para tu propia casa?</span></h2>
+        <p><span data-l="en">Keep your own dinners, groceries, and plans — while staying connected to this family.</span><span data-l="es">Organiza tus cenas, compras y planes — sin perder tu conexión con esta familia.</span></p>
+      </div>
+    </div>
+    <a class="start-home__cta" href="https://doorhook.app" target="_blank" rel="noopener noreferrer"><span data-l="en">Get Doorhook</span><span data-l="es">Conoce Doorhook</span></a>
+  </aside>
+
   <footer>
-    <p class="footer-brand"><a href="https://doorhook.app" target="_blank" rel="noopener noreferrer"><span data-l="en">Made with Doorhook · doorhook.app</span><span data-l="es">Hecho con Doorhook · doorhook.app</span></a></p>
+    <p class="footer-brand"><a href="https://doorhook.app" target="_blank" rel="noopener noreferrer"><span data-l="en">Made with Doorhook · doorhook.app</span><span data-l="es">Hecho con Doorhook · doorhook.app</span></a><span aria-hidden="true">·</span><a href="https://doorhook.app/privacy" target="_blank" rel="noopener noreferrer"><span data-l="en">Privacy</span><span data-l="es">Privacidad</span></a></p>
     <p id="footer-note"><span data-l="en">This showcase uses the sample Marlowe family. In the app, a parent opens <strong>People &amp; Circle</strong> and taps <strong>Share</strong> on your card to send your real one.</span><span data-l="es">Esta muestra usa a la familia Marlowe, que es de ejemplo. En la app, un papá o mamá abre <strong>Familia y círculo</strong> y toca <strong>Compartir</strong> en tu tarjeta para mandarte el tuyo.</span></p>
   </footer>
 </div>
@@ -1331,6 +1502,8 @@
 
   var SAMPLE_STORAGE_KEY = "hubbub.webcompanion.rsvps.v1";
   var LIVE_STORAGE_PREFIX = "hubbub.webcompanion.live.v1.";
+  var SAVED_BOARDS_KEY = "doorhook.savedBoards.v1";
+  var MAX_SAVED_BOARDS = 12;
   var BOARD_DAYS = 30;
   var REQUEST_TIMEOUT = 15000;
   var STALE_AFTER = 2 * 60 * 1000;
@@ -2097,23 +2270,7 @@
     };
   }
 
-  // ---- Live connection ----
-
-  function readLink() {
-    var found = {};
-    // The part after the # wins: it never reaches a server, so it is where the app puts the real link.
-    [window.location.hash, window.location.search].forEach(function (part) {
-      var query = part.replace(/^[?#]/, "");
-      if (!query) return;
-      var params;
-      try { params = new URLSearchParams(query); } catch (error) { return; }
-      ["url", "key", "token", "gathering"].forEach(function (name) {
-        var value = params.get(name);
-        if (value && value.trim() && !found[name]) found[name] = value.trim();
-      });
-    });
-    return found;
-  }
+  // ---- Live connection & saved family boards ----
 
   /** The Supabase project's address. HTTPS only, apart from a project running on this computer. */
   function projectBase(raw) {
@@ -2128,9 +2285,111 @@
     }
   }
 
+  function readSavedBoards() {
+    try {
+      var raw = window.localStorage.getItem(SAVED_BOARDS_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      var seen = Object.create(null);
+      var items = [];
+      parsed.forEach(function (entry) {
+        if (!entry || typeof entry !== "object") return;
+        var token = clip(entry.token, "", 256);
+        if (!token || seen[token]) return;
+        seen[token] = true;
+        var visited = typeof entry.lastVisitedAt === "string" && !isNaN(Date.parse(entry.lastVisitedAt))
+          ? entry.lastVisitedAt : "";
+        var clean = {
+          token: token,
+          familyName: clip(entry.familyName, "", 60),
+          viewerName: clip(entry.viewerName, "", 40),
+          lastVisitedAt: visited
+        };
+        var base = typeof entry.url === "string" ? projectBase(entry.url) : null;
+        if (base) clean.url = base;
+        var key = clip(entry.key, "", 512);
+        if (key) clean.key = key;
+        if (entry.param === "board" || entry.param === "token") clean.param = entry.param;
+        if (typeof entry.inHash === "boolean") clean.inHash = entry.inHash;
+        items.push(clean);
+      });
+      items.sort(function (a, b) {
+        return (Date.parse(b.lastVisitedAt) || 0) - (Date.parse(a.lastVisitedAt) || 0);
+      });
+      return items.slice(0, MAX_SAVED_BOARDS);
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function writeSavedBoards(items) {
+    try {
+      window.localStorage.setItem(SAVED_BOARDS_KEY, JSON.stringify(items.slice(0, MAX_SAVED_BOARDS)));
+    } catch (error) { /* Private mode or blocked storage. */ }
+  }
+
+  function saveCurrentBoard(loadedBoard) {
+    if (!live || !loadedBoard || !loadedBoard.live) return;
+    var existing = readSavedBoards().filter(function (entry) { return entry.token !== live.token; });
+    var record = {
+      token: live.token,
+      familyName: clip(loadedBoard.familyName, "", 60),
+      viewerName: clip(loadedBoard.viewer && loadedBoard.viewer.name, "", 40),
+      lastVisitedAt: new Date().toISOString(),
+      url: live.base,
+      key: live.key,
+      param: link.paramName || "token",
+      inHash: Boolean(link.inHash)
+    };
+    existing.unshift(record);
+    writeSavedBoards(existing.slice(0, MAX_SAVED_BOARDS));
+  }
+
+  function removeSavedBoard(token) {
+    var existing = readSavedBoards();
+    var next = existing.filter(function (entry) { return entry.token !== token; });
+    writeSavedBoards(next);
+  }
+
+  function readLink() {
+    var found = { paramName: "token", inHash: false };
+    // The part after the # wins: it never reaches a server, so it is where the app puts the real link.
+    [
+      { part: window.location.hash, isHash: true },
+      { part: window.location.search, isHash: false }
+    ].forEach(function (source) {
+      var query = source.part.replace(/^[?#]/, "");
+      if (!query) return;
+      var params;
+      try { params = new URLSearchParams(query); } catch (error) { return; }
+      ["url", "key", "token", "board", "gathering"].forEach(function (name) {
+        var value = params.get(name);
+        if (!value || !value.trim()) return;
+        if (name === "board" || name === "token") {
+          if (!found.token) {
+            found.token = value.trim();
+            found.paramName = name;
+            found.inHash = source.isHash;
+          }
+        } else if (!found[name]) {
+          found[name] = value.trim();
+        }
+      });
+    });
+    return found;
+  }
+
   var link = readLink();
   var isGathering = Boolean(link.gathering) || root.classList.contains("is-gathering");
   var isLive = !isGathering && Boolean(link.url || link.key || link.token);
+  if (isLive && link.token && (!link.url || !link.key)) {
+    var cachedBoard = readSavedBoards().filter(function (entry) { return entry.token === link.token; })[0];
+    if (cachedBoard) {
+      if (!link.url && cachedBoard.url) link.url = cachedBoard.url;
+      if (!link.key && cachedBoard.key) link.key = cachedBoard.key;
+    }
+  }
   var shareToken = isGathering ? link.gathering : link.token;
   var live = (isLive || isGathering) && link.url && link.key && shareToken && projectBase(link.url)
     ? { base: projectBase(link.url), key: link.key, token: shareToken }
@@ -2219,6 +2478,9 @@
   }
 
   // ---- Page furniture ----
+  var switcherNode = document.getElementById("board-switcher");
+  var switcherList = document.getElementById("board-switcher-list");
+  var switcherLive = document.getElementById("board-switcher-live");
   var statusNode = document.getElementById("live-status");
   var tzNode = document.getElementById("board-tz");
   var filtersNode = document.getElementById("filters");
@@ -3126,7 +3388,72 @@
     });
   }
 
+  function boardHref(entry) {
+    var searchLang = /[?&]lang=(en|es)(?:&|$)/i.test(window.location.search);
+    var hashLang = /[#&]lang=(en|es)(?:&|$)/i.test(window.location.hash);
+    var paramName = entry.param || link.paramName || "board";
+    var useHash = entry.inHash === true;
+    var baseUrl = entry.url || (live ? live.base : "");
+    var anonKey = entry.key || (live ? live.key : "");
+    var params = new URLSearchParams();
+    params.set(paramName, entry.token);
+    if (baseUrl) params.set("url", baseUrl);
+    if (anonKey) params.set("key", anonKey);
+    if (useHash) {
+      var searchPart = searchLang ? "?lang=" + encodeURIComponent(lang) : "";
+      if (!searchLang && hashLang) params.set("lang", lang);
+      return window.location.pathname + searchPart + "#" + params.toString();
+    }
+    if (searchLang || hashLang) params.set("lang", lang);
+    return window.location.pathname + "?" + params.toString();
+  }
+
+  function renderBoardSwitcher() {
+    var boards = readSavedBoards();
+    switcherList.textContent = "";
+    if (boards.length < 2) {
+      switcherNode.hidden = true;
+      return;
+    }
+    switcherNode.hidden = false;
+    boards.forEach(function (entry) {
+      var isActive = Boolean(live && entry.token === live.token);
+      var label = entry.familyName || entry.viewerName || t("Family Board", "Tablero familiar");
+      var item = el("li", "board-switcher__item" + (isActive ? " is-active" : ""));
+      var pill = el("a", "board-pill");
+      pill.href = boardHref(entry);
+      var icon = el("span", null, "🏠");
+      icon.setAttribute("aria-hidden", "true");
+      pill.appendChild(icon);
+      pill.appendChild(el("span", null, label));
+      if (isActive) {
+        pill.setAttribute("aria-current", "page");
+        pill.addEventListener("click", function (event) { event.preventDefault(); });
+      }
+      item.appendChild(pill);
+      if (!isActive) {
+        var removeBtn = el("button", "board-pill__remove");
+        removeBtn.type = "button";
+        removeBtn.dataset.removeBoard = entry.token;
+        var removeLabel = t("Remove " + label, "Quitar " + label);
+        removeBtn.setAttribute("aria-label", removeLabel);
+        removeBtn.title = removeLabel;
+        var cross = el("span", null, "×");
+        cross.setAttribute("aria-hidden", "true");
+        removeBtn.appendChild(cross);
+        removeBtn.addEventListener("click", function () {
+          removeSavedBoard(entry.token);
+          switcherLive.textContent = t("Removed " + label + " from saved boards.", "Se quitó " + label + " de tus tableros guardados.");
+          renderBoardSwitcher();
+        });
+        item.appendChild(removeBtn);
+      }
+      switcherList.appendChild(item);
+    });
+  }
+
   function render() {
+    renderBoardSwitcher();
     renderHeader();
     renderFilters();
     renderCountdowns();
@@ -3230,6 +3557,7 @@
     photoSources = Object.create(null);
     setHeader("🧲", "coral", t("Web board", "Tablero web"), t("Your Family Board", "Tu tablero familiar"), "", "");
     showStatus(problem[0], say(problem[1]), say(problem[2]), problem[3]);
+    renderBoardSwitcher();
     setState("error");
   }
 
@@ -3271,6 +3599,7 @@
           });
           if (pruned) persist();
         }
+        saveCurrentBoard(board);
         render();
       } catch (error) {
         fail("gone");
@@ -3863,6 +4192,26 @@
       }
       [hero, turnout, answer, potluck, gatheringChat, comments].forEach(function (part) { main.appendChild(part()); });
       page.appendChild(main);
+      var startHome = el("aside", "start-home start-home--compact");
+      startHome.setAttribute("aria-labelledby", "g-start-home-title");
+      var shContent = el("div", "start-home__content");
+      shContent.appendChild(sticker("🏡", "coral"));
+      var shCopy = el("div", "start-home__copy");
+      var shTitle = el("h2", null, t("Want Doorhook for your own home?", "¿Quieres Doorhook para tu propia casa?"));
+      shTitle.id = "g-start-home-title";
+      shCopy.appendChild(shTitle);
+      shCopy.appendChild(el("p", null, t(
+        "Keep your own dinners, groceries, and plans — while staying connected to this family.",
+        "Organiza tus cenas, compras y planes — sin perder tu conexión con esta familia."
+      )));
+      shContent.appendChild(shCopy);
+      var shCta = el("a", "start-home__cta", t("Get Doorhook", "Conoce Doorhook"));
+      shCta.href = "https://doorhook.app";
+      shCta.target = "_blank";
+      shCta.rel = "noopener noreferrer";
+      startHome.appendChild(shContent);
+      startHome.appendChild(shCta);
+      page.appendChild(startHome);
       var footer = el("footer");
       footer.appendChild(el("p", null, t("Your name, answer and notes can be seen by everyone who has this invite.",
         "Todos los que tengan esta invitación pueden ver tu nombre, respuesta y notas.")));
@@ -3871,7 +4220,15 @@
       homeLink.href = "https://doorhook.app";
       homeLink.target = "_blank";
       homeLink.rel = "noopener noreferrer";
+      var dot = el("span", null, "·");
+      dot.setAttribute("aria-hidden", "true");
+      var privacyLink = el("a", null, t("Privacy", "Privacidad"));
+      privacyLink.href = "https://doorhook.app/privacy";
+      privacyLink.target = "_blank";
+      privacyLink.rel = "noopener noreferrer";
       brand.appendChild(homeLink);
+      brand.appendChild(dot);
+      brand.appendChild(privacyLink);
       footer.appendChild(brand);
       page.appendChild(footer);
       refresh();
@@ -4503,6 +4860,7 @@
   /** Draws whatever is on screen again, in the new language. An invite brings its own. */
   var relocalize = function () {
     if (board) {
+      renderBoardSwitcher();
       renderHeader();
       renderFilters();
       renderCountdowns();
