@@ -1210,6 +1210,16 @@
   .is-mine .g-chat__text { background: var(--coral-tint); border-radius: 18px 5px 18px 18px; }
   .g-chat__quiet { margin-top: 12px; text-align: center; color: var(--ink-soft); }
   .g-chat__left { margin-top: 6px; font-size: 0.86rem; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+  .g-chat__draft-notice {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--sunflower-tint);
+    border: 1px solid var(--ink-soft);
+    border-radius: var(--radius-chip);
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+  .g-chat__draft-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 
   .g-confetti { position: absolute; left: 50%; top: 50%; pointer-events: none; font-size: 1.4rem; animation: g-pop 1.1s ease-out forwards; }
   .g-card--rsvp { position: relative; }
@@ -3712,9 +3722,15 @@
   }
 
   function parseChatMessage(raw) {
+    if (Array.isArray(raw)) raw = raw[0];
+    if (typeof raw === "string") {
+      try { raw = JSON.parse(raw); } catch (error) { raw = null; }
+    }
+    var fromGuest = field(raw, "isWebGuest") === true;
     return {
       id: uuid(field(raw, "id")),
-      fromGuest: field(raw, "isWebGuest") === true,
+      epoch: uuid(field(raw, "publicEpoch")) || null,
+      fromGuest: fromGuest,
       get name() { return clip(field(raw, "authorName"), this.fromGuest ? t("Guest", "Invitado") : t("Family", "Familia"), MAX_CHAT_NAME); },
       // The family can write longer messages from the app than a guest can from here.
       text: clip(field(raw, "body"), "", 4000),
@@ -3722,12 +3738,26 @@
     };
   }
 
-  /** The messages a guest may read, oldest first, or null when the family has closed the chat. */
+  /** Verified public chat payload: { enabled: false } when closed, { enabled: true, epoch, messages } when open, or null if malformed. */
   function parseChat(data) {
-    if (field(data, "enabled") !== true) return null;
-    return list(field(data, "messages")).map(parseChatMessage).filter(function (message) {
-      return message.id && message.text;
+    if (Array.isArray(data)) data = data[0];
+    if (typeof data === "string") {
+      try { data = JSON.parse(data); } catch (error) { return null; }
+    }
+    if (!data || typeof data !== "object") return null;
+    var enabled = field(data, "enabled");
+    if (enabled === false) return { enabled: false, epoch: null, messages: [] };
+    if (enabled !== true) return null;
+    var epoch = uuid(field(data, "publicEpoch"));
+    if (!epoch) return null;
+    var rawMessages = field(data, "messages");
+    if (rawMessages != null && !Array.isArray(rawMessages)) return null;
+    var messages = list(rawMessages).map(parseChatMessage).filter(function (message) {
+      if (!message.id || !message.text) return false;
+      if (message.epoch && message.epoch !== epoch) return false;
+      return true;
     });
+    return { enabled: true, epoch: epoch, messages: messages };
   }
 
   /** Everything about when, told in the family's own time zone so nobody shows up an hour early. */
@@ -3815,21 +3845,22 @@
       ]
     };
 
+    var chatEpoch = id(90);
     var chat = [
-      { id: id(31), author_name: "Tía Rosa", is_web_guest: false, created_at: ago(5),
+      { id: id(31), public_epoch: chatEpoch, author_name: "Tía Rosa", is_web_guest: false, created_at: ago(5),
         body: { en: "The tables go up at noon. Who can come early to help?", es: "Las mesas se ponen a mediodía. ¿Quién puede llegar temprano a ayudar?" } },
-      { id: id(32), author_name: "Primo Alex", is_web_guest: true, created_at: ago(4.6),
+      { id: id(32), public_epoch: chatEpoch, author_name: "Primo Alex", is_web_guest: true, created_at: ago(4.6),
         body: { en: "I can! I’m bringing the folding chairs anyway.", es: "¡Yo puedo! De todos modos llevo las sillas plegables." } },
-      { id: id(33), author_name: "Tío Beto", is_web_guest: false, created_at: ago(2),
+      { id: id(33), public_epoch: chatEpoch, author_name: "Tío Beto", is_web_guest: false, created_at: ago(2),
         body: { en: "Perfect. Park on the Stadium Way side, there’s more shade. 🌳", es: "Perfecto. Estaciónense del lado de Stadium Way, hay más sombra. 🌳" } },
-      { id: id(34), author_name: { en: "Mr. Ortiz", es: "Sr. Ortiz" }, is_web_guest: true, created_at: ago(0.4),
+      { id: id(34), public_epoch: chatEpoch, author_name: { en: "Mr. Ortiz", es: "Sr. Ortiz" }, is_web_guest: true, created_at: ago(0.4),
         body: { en: "Is there room for one more cooler?", es: "¿Hay lugar para otra hielera?" } }
     ];
 
     /** Says no the way the real database does. */
-    function refuse(reason) {
+    function refuse(reason, status) {
       var failure = new Error(reason);
-      failure.status = 400;
+      failure.status = status || 400;
       failure.reason = reason;
       return new Promise(function (resolve, reject) { window.setTimeout(function () { reject(failure); }, 250); });
     }
@@ -3840,8 +3871,19 @@
 
     function server(name, body) {
       if (name === "hubbub_public_gathering_chat") return answer(server.chat());
-      if (name === "hubbub_public_gathering_chat_send") {
-        var message = { id: randomUUID(), author_name: body.p_guest_name, is_web_guest: true, body: body.p_body, created_at: new Date().toISOString() };
+      if (name === "hubbub_public_gathering_chat_send_v19") {
+        if (uuid(body.p_public_epoch) !== chatEpoch) return refuse("audience_changed", 409);
+        var messageId = uuid(body.p_id) || randomUUID().toLowerCase();
+        var existing = chat.filter(function (item) { return item.id === messageId; })[0];
+        if (existing) return answer(copy(existing));
+        var message = {
+          id: messageId,
+          public_epoch: chatEpoch,
+          author_name: body.p_guest_name,
+          is_web_guest: true,
+          body: body.p_body,
+          created_at: new Date().toISOString()
+        };
         chat.push(message);
         return answer(message);
       }
@@ -3885,7 +3927,7 @@
       return copy({ familyName: "Valdivia", timeZoneID: Intl.DateTimeFormat().resolvedOptions().timeZone, web_guest_chat_enabled: true, event: event });
     }
     server.snapshot = snapshot;
-    server.chat = function () { return copy({ enabled: true, messages: chat }); };
+    server.chat = function () { return copy({ enabled: true, public_epoch: chatEpoch, messages: chat }); };
     return server;
   }
 
@@ -3919,9 +3961,30 @@
     var pollTimer = null;
     // The chat keeps its own line to the server, so a slow message never holds up an RSVP.
     // `name` stays null until they change it here. Until then it follows the RSVP.
-    var chat = { isOpen: false, wasOpen: false, messages: null, mine: {}, name: null, draft: "", problem: null, loading: false, fetchedAt: 0 };
+    // Request generation is bound to `token` + verified `epoch`; a capability flag alone never authorizes sending.
+    var chat = {
+      isOpen: false,
+      wasOpen: false,
+      verified: false,
+      token: shareToken,
+      epoch: null,
+      generation: 0,
+      loadSeq: 0,
+      messages: null,
+      mine: {},
+      name: null,
+      draft: "",
+      detachedDraft: null,
+      pendingSendId: null,
+      pendingSendText: null,
+      pendingSendEpoch: null,
+      problem: null,
+      loading: false,
+      fetchedAt: 0
+    };
     var chatQueue = Promise.resolve();
     var drawChat = function () {};
+    var clearChatDom = function () {};
 
     function refresh() { redraws.forEach(function (redraw) { redraw(); }); }
 
@@ -3980,7 +4043,11 @@
       clearPoll();
       party = null;
       redraws = [];
-      if (kind === "closed") document.title = t("Invite closed · Doorhook", "Invitación cerrada · Doorhook");
+      clearChatSession({ keepOpen: false, discardDraft: kind === "closed" });
+      if (kind === "closed") {
+        chat.wasOpen = false;
+        document.title = t("Invite closed · Doorhook", "Invitación cerrada · Doorhook");
+      }
       page.textContent = "";
       var main = el("main");
       var box = el("div", "empty status-card");
@@ -4025,71 +4092,203 @@
     }
 
     // ---- The gathering's chat ----
-    function setChatOpen(isOpen) {
-      var wasClosed = !chat.isOpen;
-      chat.isOpen = isOpen;
-      if (!isOpen) {
-        // What was said stops being theirs to read the moment the family closes it.
-        chat.messages = null;
-        return;
+    function clearChatSession(options) {
+      options = options || {};
+      chat.generation += 1;
+      chat.loadSeq += 1;
+      chat.loading = false;
+      chat.verified = false;
+      chat.epoch = null;
+      chat.messages = null;
+      chat.mine = {};
+      chat.pendingSendId = null;
+      chat.pendingSendText = null;
+      chat.pendingSendEpoch = null;
+      if (options.discardDraft) {
+        chat.draft = "";
+        chat.detachedDraft = null;
+      } else {
+        if (chat.draft.trim()) chat.detachedDraft = chat.draft;
+        chat.draft = "";
       }
-      chat.wasOpen = true;
-      if (wasClosed) loadChat(false);
+      if (options.keepOpen === false) chat.isOpen = false;
+      if (options.clearNotice !== false && notices["guest:chat"] && notices["guest:chat"].busy) {
+        delete notices["guest:chat"];
+      }
+      clearChatDom();
     }
 
-    /** Gets the latest messages. A quiet check leaves what's there alone if the network hiccups. */
-    function loadChat(quiet) {
-      if (chat.loading) return chatQueue;
+    function applyChatPayload(parsed) {
+      if (!parsed) {
+        clearChatSession({ keepOpen: chat.isOpen });
+        chat.problem = "load";
+        return false;
+      }
+      if (!parsed.enabled) {
+        clearChatSession({ keepOpen: false });
+        chat.problem = null;
+        return false;
+      }
+      if (chat.epoch && chat.epoch !== parsed.epoch) {
+        var hadDraft = Boolean(chat.draft.trim());
+        clearChatSession({ keepOpen: true });
+        if (hadDraft) {
+          notices["guest:chat"] = { kind: "error", get text() {
+            return t("This chat reopened with a new window. Review your previous draft before sending.",
+              "Este chat se volvió a abrir con una nueva ventana. Revisa tu borrador anterior antes de enviarlo.");
+          } };
+        }
+      }
+      chat.isOpen = true;
+      chat.wasOpen = true;
+      chat.token = shareToken;
+      chat.epoch = parsed.epoch;
+      chat.verified = true;
+      chat.messages = parsed.messages;
+      chat.problem = null;
+      return true;
+    }
+
+    function setChatOpen(isOpen) {
+      if (!isOpen) {
+        // What was said stops being theirs to read the moment the family closes it.
+        var hadState = chat.isOpen || chat.verified || chat.epoch !== null || chat.messages !== null || Boolean(chat.draft.trim());
+        if (hadState) clearChatSession({ keepOpen: false });
+        else chat.isOpen = false;
+        drawChat(false);
+        return;
+      }
+      var needsVerify = !chat.isOpen || !chat.verified || !chat.epoch;
+      chat.isOpen = true;
+      chat.wasOpen = true;
+      if (needsVerify) loadChat(false, { revalidating: true });
+    }
+
+    /** Gets the latest verified epoch and messages. Failed revalidation clears unverified state and disables Send. */
+    function loadChat(quiet, options) {
+      options = options || {};
+      var revalidating = Boolean(options.revalidating || !quiet);
+      if (quiet && !revalidating && chat.loading) return chatQueue;
+      var reqToken = shareToken;
+      var reqGen = chat.generation;
+      var reqSeq = ++chat.loadSeq;
       chat.loading = true;
       chat.fetchedAt = Date.now();
       if (!quiet) chat.problem = null;
-      drawChat();
+      drawChat(false);
       chatQueue = chatQueue.then(function () {
-        return call("hubbub_public_gathering_chat", { p_public_token: shareToken, p_limit: CHAT_LIMIT });
-      }).then(function (data) {
-        var messages = parseChat(data);
-        if (messages) {
-          // An invite refresh may have found the chat closed while this was on its way.
-          if (chat.isOpen) chat.messages = messages;
-          chat.problem = null;
-        } else {
-          setChatOpen(false);
+        if (reqGen !== chat.generation || reqSeq !== chat.loadSeq || reqToken !== shareToken || !chat.isOpen) {
+          return { __ignored: true };
         }
+        return call("hubbub_public_gathering_chat", { p_public_token: reqToken, p_limit: CHAT_LIMIT });
+      }).then(function (data) {
+        if (data && data.__ignored) return;
+        // Ignore late loads if a newer request, closure, or epoch reset superseded this one.
+        if (reqGen !== chat.generation || reqSeq !== chat.loadSeq || reqToken !== shareToken || !chat.isOpen) return;
+        applyChatPayload(parseChat(data));
       }).catch(function (error) {
-        if (!quiet || !chat.messages) chat.problem = "load";
-        // Turned away: the invite itself says whether the link is gone or only the chat.
-        if (isClosedError(error)) load(true);
+        if (reqGen !== chat.generation || reqSeq !== chat.loadSeq || reqToken !== shareToken) return;
+        if (isClosedError(error)) {
+          clearChatSession({ keepOpen: false });
+          chat.problem = null;
+          // Turned away: the invite itself says whether the link is gone or only the chat.
+          load(true);
+        } else if (revalidating || !chat.verified || !chat.epoch) {
+          clearChatSession({ keepOpen: chat.isOpen });
+          chat.problem = "load";
+        } else if (!chat.messages) {
+          chat.problem = "load";
+        }
       }).then(function () {
-        chat.loading = false;
-        drawChat();
+        if (reqSeq === chat.loadSeq) chat.loading = false;
+        drawChat(false);
         if (party) schedulePoll();
       });
       return chatQueue;
     }
 
     function sendChat(name, text) {
+      if (!chat.isOpen || !chat.verified || !chat.epoch || chat.token !== shareToken || isBusy("guest:chat")) return;
+      // Capture token, verified epoch, generation, and stable message id before enqueueing.
+      var sendToken = shareToken;
+      var sendEpoch = chat.epoch;
+      var sendGen = chat.generation;
+      var sendId = (chat.pendingSendId && chat.pendingSendText === text && chat.pendingSendEpoch === sendEpoch)
+        ? chat.pendingSendId
+        : randomUUID().toLowerCase();
+      chat.pendingSendId = sendId;
+      chat.pendingSendText = text;
+      chat.pendingSendEpoch = sendEpoch;
+
       notices["guest:chat"] = { kind: "saving", get text() { return t("Sending…", "Enviando…"); }, busy: true };
       if (!form.name.trim()) {
         form.name = name;
         remember(GUEST_NAME_KEY, name);
         refresh();
       }
-      drawChat();
+      drawChat(false);
       chatQueue = chatQueue.then(function () {
-        return call("hubbub_public_gathering_chat_send", { p_public_token: shareToken, p_guest_id: guestId, p_guest_name: name, p_body: text });
+        if (sendGen !== chat.generation || sendToken !== shareToken || !chat.isOpen || !chat.verified || chat.epoch !== sendEpoch) {
+          return { __ignored: true };
+        }
+        return call("hubbub_public_gathering_chat_send_v19", {
+          p_public_token: sendToken,
+          p_guest_id: guestId,
+          p_guest_name: name,
+          p_body: text,
+          p_public_epoch: sendEpoch,
+          p_id: sendId
+        });
       }).then(function (data) {
+        if (data && data.__ignored) return;
+        // Ignore late sends after closure, 403, or epoch change.
+        if (sendGen !== chat.generation || sendToken !== shareToken || !chat.isOpen || !chat.verified || chat.epoch !== sendEpoch) {
+          return;
+        }
         var message = parseChatMessage(data);
+        if (!message.id || !message.text || message.epoch !== sendEpoch) {
+          clearChatSession({ keepOpen: chat.isOpen });
+          chat.problem = "load";
+          return;
+        }
         delete notices["guest:chat"];
+        chat.pendingSendId = null;
+        chat.pendingSendText = null;
+        chat.pendingSendEpoch = null;
         // Keep anything typed while this one was on its way.
         if (chat.draft.trim() === text) chat.draft = "";
-        if (!message.id || !chat.isOpen) return;
         chat.mine[message.id] = true;
         chat.messages = (chat.messages || []).filter(function (other) { return other.id !== message.id; }).concat(message);
       }).catch(function (error) {
+        if (sendGen !== chat.generation || sendToken !== shareToken) return;
         var code = error ? error.status : 0;
         var reason = (error && error.reason) || "";
         var isBlocked = /no longer post|blocked/i.test(reason);
         var isRoomFull = /message limit|chat is full|room.*full|reached.*limit/i.test(reason);
+        var isEpochChanged = code === 409 || /audience_changed|public_epoch|epoch|window.*closed|chat.*closed/i.test(reason);
+        if (isEpochChanged) {
+          clearChatSession({ keepOpen: chat.isOpen });
+          notices["guest:chat"] = { kind: "error", get text() {
+            return t("This chat window changed. Refreshing before you send again.",
+              "Esta ventana de chat cambió. Actualizando antes de que envíes de nuevo.");
+          } };
+          load(true);
+          if (chat.isOpen) loadChat(false, { revalidating: true });
+          return;
+        }
+        if (!isBlocked && (code === 401 || code === 403 || code === 404)) {
+          clearChatSession({ keepOpen: false });
+          notices["guest:chat"] = { kind: "error", get text() {
+            return t("The family isn’t taking messages here right now.", "La familia no está recibiendo mensajes aquí por ahora.");
+          } };
+          load(true);
+          return;
+        }
+        if (isBlocked || isRoomFull || code === 400) {
+          chat.pendingSendId = null;
+          chat.pendingSendText = null;
+          chat.pendingSendEpoch = null;
+        }
         notices["guest:chat"] = { kind: "error", get text() {
           if (isBlocked) {
             return t("You can no longer post in this gathering chat.", "Ya no puedes enviar mensajes en este chat.");
@@ -4105,8 +4304,7 @@
           if (code === 401 || code === 403) return t("The family isn’t taking messages here right now.", "La familia no está recibiendo mensajes aquí por ahora.");
           return t("That didn’t send. Check your connection and try again.", "No se envió. Revisa tu conexión e intenta de nuevo.");
         } };
-        if (!isBlocked && (code === 401 || code === 403 || code === 404)) load(true);
-      }).then(function () { drawChat(true); });
+      }).then(function () { drawChat(sendGen === chat.generation && sendToken === shareToken); });
     }
 
     /** Why the family's list turned something down, in the reader's own words. */
@@ -4343,7 +4541,7 @@
       var section = card(t("Can you make it?", "¿Puedes venir?"), "g-card--rsvp");
       var node = section.node;
 
-      var name = textField(t("Your name", "Tu nombre"), "", MAX_NAME, t("e.g. Tía Rosa or Primo Alex", "ej. Tía Rosa o Primo Alex"));
+      var name = textField(t("Your name", "Tu nombre"), "", MAX_NAME, t("e.g. Aunt Rose or Cousin Alex", "ej. Tía Rosa o Primo Alex"));
       name.input.autocomplete = "name";
       name.input.setAttribute("autocapitalize", "words");
       name.input.setAttribute("aria-describedby", "guest-name-error");
@@ -4637,10 +4835,10 @@
       var section = card(t("Gathering Chat", "Chat de la reunión"), "g-chat");
       var again = el("button", "link-btn");
       again.type = "button";
-      again.addEventListener("click", function () { loadChat(false); });
+      again.addEventListener("click", function () { loadChat(false, { revalidating: true }); });
       section.head.appendChild(again);
-      var intro = el("p", "g-chat__intro", t("The family and anyone with this invite can read what you write here.",
-        "La familia y quienes tengan esta invitación pueden leer lo que escribas aquí."));
+      var intro = el("p", "g-chat__intro", t("Text-only chat. The family and anyone with this invite can read what you write here.",
+        "Chat solo de texto. La familia y quienes tengan esta invitación pueden leer lo que escribas aquí."));
       section.node.appendChild(intro);
       var logWrap = el("div", "g-chat__log");
       logWrap.tabIndex = 0;
@@ -4655,7 +4853,23 @@
 
       var write = el("form");
       write.noValidate = true;
-      var name = textField(t("Your name", "Tu nombre"), "", MAX_CHAT_NAME, t("e.g. Tía Rosa or Primo Alex", "ej. Tía Rosa o Primo Alex"));
+      var draftNotice = el("div", "g-chat__draft-notice");
+      draftNotice.setAttribute("role", "status");
+      draftNotice.hidden = true;
+      draftNotice.appendChild(el("p", null, t(
+        "The chat window changed. Review your previous draft before sending.",
+        "La ventana del chat cambió. Revisa tu borrador anterior antes de enviarlo."
+      )));
+      var draftActions = el("div", "g-chat__draft-actions");
+      var reviewDraft = el("button", "btn btn--small", t("Review draft", "Revisar borrador"));
+      reviewDraft.type = "button";
+      var discardDraft = el("button", "link-btn", t("Discard", "Descartar"));
+      discardDraft.type = "button";
+      draftActions.appendChild(reviewDraft);
+      draftActions.appendChild(discardDraft);
+      draftNotice.appendChild(draftActions);
+
+      var name = textField(t("Your name", "Tu nombre"), "", MAX_CHAT_NAME, t("e.g. Aunt Rose or Cousin Alex", "ej. Tía Rosa o Primo Alex"));
       name.input.id = "chat-name";
       name.input.required = true;
       name.input.autocomplete = "name";
@@ -4676,10 +4890,32 @@
       row.appendChild(input);
       row.appendChild(post);
       var left = el("p", "g-chat__left");
-      [name.node, nameError, row, left].forEach(function (part) { write.appendChild(part); });
+      [draftNotice, name.node, nameError, row, left].forEach(function (part) { write.appendChild(part); });
       section.node.appendChild(write);
       var line = noticeLine("guest:chat");
       section.node.appendChild(line.node);
+
+      clearChatDom = function () {
+        log.textContent = "";
+        logWrap.hidden = true;
+        input.value = "";
+        input.disabled = true;
+        post.disabled = true;
+        draftNotice.hidden = true;
+      };
+
+      reviewDraft.addEventListener("click", function () {
+        if (!chat.detachedDraft) return;
+        chat.draft = chat.detachedDraft;
+        chat.detachedDraft = null;
+        if (!isBusy("guest:chat")) delete notices["guest:chat"];
+        composer();
+        input.focus();
+      });
+      discardDraft.addEventListener("click", function () {
+        chat.detachedDraft = null;
+        composer();
+      });
 
       function currentName() { return chat.name === null ? form.name : chat.name; }
       name.input.addEventListener("input", function () {
@@ -4694,6 +4930,7 @@
       });
       write.addEventListener("submit", function (event) {
         event.preventDefault();
+        if (!chat.isOpen || !chat.verified || !chat.epoch || chat.token !== shareToken) return;
         var text = chat.draft.trim();
         if (!text || isBusy("guest:chat")) return;
         var who = currentName().trim();
@@ -4738,11 +4975,14 @@
       }
 
       function composer() {
+        var canSend = Boolean(chat.isOpen && chat.verified && chat.epoch && chat.token === shareToken);
         if (name.input.value !== currentName()) name.input.value = currentName();
         if (input.value !== chat.draft) input.value = chat.draft;
-        post.disabled = isBusy("guest:chat") || !chat.draft.trim();
+        input.disabled = !canSend;
+        post.disabled = !canSend || isBusy("guest:chat") || !chat.draft.trim();
+        draftNotice.hidden = !(canSend && chat.detachedDraft);
         var room = MAX_CHAT_TEXT - chat.draft.length;
-        left.hidden = room > 100;
+        left.hidden = !canSend || room > 100;
         left.textContent = t(room + " characters left", "Quedan " + room + " caracteres");
         line.refresh();
       }
@@ -4751,22 +4991,23 @@
         // Never opened, never mentioned. Closed while they were here gets a word about it.
         section.node.hidden = !chat.isOpen && !chat.wasOpen;
         if (section.node.hidden) return;
+        var canShowVerified = Boolean(chat.isOpen && chat.verified && chat.epoch && chat.token === shareToken);
         [again, intro, write, line.node].forEach(function (part) { part.hidden = !chat.isOpen; });
         again.textContent = chat.loading ? t("Checking…", "Buscando…") : t("Refresh", "Actualizar");
         again.setAttribute("aria-label", t("Refresh the chat", "Actualizar el chat"));
         again.setAttribute("aria-disabled", String(chat.loading));
 
-        var messages = chat.messages || [];
+        var messages = canShowVerified ? (chat.messages || []) : [];
         var count = log.children.length;
         // Someone reading back isn't pulled down by a new message.
         var follows = sent === true || !count || logWrap.scrollHeight - logWrap.scrollTop - logWrap.clientHeight < 60;
         rows(messages);
-        logWrap.hidden = !messages.length;
+        logWrap.hidden = !canShowVerified || !messages.length;
         if (follows && log.children.length !== count) logWrap.scrollTop = logWrap.scrollHeight;
 
         var words = !chat.isOpen ? t("The family has closed this chat for now.", "La familia cerró este chat por ahora.")
           : chat.problem ? t("Couldn’t load the chat. Check your connection, then tap Refresh.", "No se pudo cargar el chat. Revisa tu conexión y toca Actualizar.")
-          : !chat.messages ? t("Loading messages…", "Cargando mensajes…")
+          : !canShowVerified || !chat.messages ? t("Loading messages…", "Cargando mensajes…")
           : !messages.length ? t("No messages yet. Say hello! 👋", "Todavía no hay mensajes. ¡Saluda! 👋") : "";
         if (quiet.textContent !== words) quiet.textContent = words;
         quiet.hidden = !words;
@@ -4832,7 +5073,7 @@
       if (!party) { status(statusKind); return; }
       if (isDemo) {
         show(parseGathering(call.snapshot()));
-        chat.messages = parseChat(call.chat());
+        applyChatPayload(parseChat(call.chat()));
       }
       build();
     };
@@ -4840,18 +5081,27 @@
       status("incomplete");
       return;
     }
-    // Coming back to an open tab refreshes both the invite and chat, and resumes polling.
+    function revalidateOnResume() {
+      if (!party) return;
+      var tasks = [];
+      if (pending === 0) tasks.push(load(true));
+      if (chat.isOpen && !isBusy("guest:chat")) tasks.push(loadChat(true, { revalidating: true }));
+      if (tasks.length) Promise.all(tasks).then(schedulePoll, schedulePoll);
+      else schedulePoll();
+    }
+    // Coming back to an open tab or restoring from bfcache revalidates both the invite and chat, and resumes polling.
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) {
         clearPoll();
         return;
       }
-      if (!party) return;
-      var tasks = [];
-      if (pending === 0 && Date.now() - fetchedAt >= CHAT_EVERY - 500) tasks.push(load(true));
-      if (chat.isOpen && !isBusy("guest:chat") && Date.now() - chat.fetchedAt >= CHAT_EVERY - 500) tasks.push(loadChat(true));
-      if (tasks.length) Promise.all(tasks).then(schedulePoll, schedulePoll);
-      else schedulePoll();
+      revalidateOnResume();
+    });
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted) revalidateOnResume();
+    });
+    window.addEventListener("online", function () {
+      if (!document.hidden) revalidateOnResume();
     });
     load(false);
   }
