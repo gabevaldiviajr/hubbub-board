@@ -4,164 +4,493 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FFF8EC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1814" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Get your family set up on Doorhook: invite codes, calendars, web boards, and notifications.">
-<title>Support &amp; Quick Start · Doorhook</title>
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Get everyone on the board, and fix the things that sometimes get stuck. Support and quick start for Doorhook.">
+<title>Support &amp; quick start · Doorhook</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B2%3C/text%3E%3C/svg%3E">
 <style>
-  /* Doorhook's palette, straight from HubbubTheme.swift, same as the Web Companion. */
+  /* Doorhook's archival palette, matched 1:1 with Shared/HubbubTheme.swift. */
   :root {
-    --paper: #FBF7F0; --card: #FFFFFF; --sunken: #F3ECE1;
-    --ink: #2A211A; --ink-soft: #6A5D51; --hairline: #E8DECF;
-    --link: #B93622; --focus: #3C72D7;
-    --dot: rgba(43, 33, 24, 0.075); --shadow: rgba(43, 33, 24, 0.10);
-    --coral: #FCE5E0; --sunflower: #FBEFCF; --mint: #DCF2E9;
-    --blueberry: #E1EAFB; --grape: #EBE4FA; --bubblegum: #FBE4ED; --caramel: #F4E8DD;
+    --paper: #FBF7F0;
+    --card: #FFFFFF;
+    --sunken: #F3ECE1;
+    --ink: #2A211A;
+    --ink-soft: #6A5D51;
+    --hairline: #E8DECF;
+    --control-stroke: #8C7D6E;
+    --brand: #CF3F29;
+    --on-brand: #FFFFFF;
+    --brand-text: #B93622;
+    --shadow: rgba(42, 33, 26, 0.12);
+
+    --coral: #FCE5E0;
+    --sunflower: #FBEFCF;
+    --mint: #DCF2E9;
+    --blueberry: #E1EAFB;
+    --grape: #EBE4FA;
+    --bubblegum: #FBE4ED;
+    --caramel: #F4E8DD;
+    --teal: #D9F1F4;
+    --sage: #E7F2DE;
+    --indigo: #E5E7FA;
+
     --rounded: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper: #171310; --card: #241E19; --sunken: #100D0B;
-      --ink: #F8F0E4; --ink-soft: #BBAD9C; --hairline: #3A3129;
-      --link: #FF9480; --focus: #86AEFA;
-      --dot: rgba(251, 243, 230, 0.06); --shadow: rgba(0, 0, 0, 0.35);
-      --coral: #46271F; --sunflower: #43351A; --mint: #1B3A2E;
-      --blueberry: #212F4D; --grape: #33284C; --bubblegum: #472536; --caramel: #3E2E21;
+      --paper: #171310;
+      --card: #241E19;
+      --sunken: #100D0B;
+      --ink: #F8F0E4;
+      --ink-soft: #BBAD9C;
+      --hairline: #3A3129;
+      --control-stroke: #8E7F71;
+      --brand: #FF7A62;
+      --on-brand: #171310;
+      --brand-text: #FF9480;
+      --shadow: rgba(0, 0, 0, 0.50);
+
+      --coral: #46271F;
+      --sunflower: #43351A;
+      --mint: #1B3A2E;
+      --blueberry: #212F4D;
+      --grape: #33284C;
+      --bubblegum: #472536;
+      --caramel: #3E2E21;
+      --teal: #14373D;
+      --sage: #25371A;
+      --indigo: #23264F;
     }
   }
+
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  [data-l="es"] { display: none; }
+  :root[lang="es"] [data-l="es"] { display: inline; }
+  :root[lang="es"] [data-l="en"] { display: none; }
+
   body {
-    margin: 0; min-height: 100vh; color: var(--ink);
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: var(--ink);
     font: 500 1.0625rem/1.55 var(--rounded);
     background-color: var(--paper);
-    background-image:
-      radial-gradient(circle, var(--dot) 0.9px, transparent 1.3px),
-      radial-gradient(circle, var(--dot) 0.9px, transparent 1.3px);
-    background-size: 28px 28px; background-position: 7px 7px, 21px 21px;
     overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
   }
+
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: -120px;
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--card);
+    border: 1.5px solid var(--control-stroke);
+    border-radius: 999px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .skip-link:focus { top: 12px; }
+
   .wrap {
-    max-width: 760px; margin: 0 auto;
-    padding: 28px max(18px, env(safe-area-inset-right)) 56px max(18px, env(safe-area-inset-left));
+    max-width: 760px;
+    margin: 0 auto;
+    padding: max(12px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 56px max(18px, env(safe-area-inset-left));
   }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .topbar__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .lang {
+    display: inline-flex;
+    padding: 3px;
+    background: var(--sunken);
+    border: 1.5px solid var(--control-stroke);
+    border-radius: 999px;
+  }
+  .lang button {
+    min-width: 48px;
+    min-height: 44px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lang button[aria-pressed="true"] {
+    color: var(--ink);
+    background: var(--card);
+    box-shadow: 0 1px 3px var(--shadow);
+  }
+
   h1, h2, h3, p, ul, ol { margin: 0; }
-  h1 { font-size: clamp(1.8rem, 7vw, 2.5rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
+  h1 {
+    font-size: clamp(1.75rem, 6.5vw, 2.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
   h2 { font-size: 1.3rem; font-weight: 800; line-height: 1.25; }
-  h3 { font-size: 1.0625rem; font-weight: 800; }
-  a { color: var(--link); font-weight: 700; text-underline-offset: 3px; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
-  .brand { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
-  .lede { margin-top: 12px; font-size: 1.125rem; color: var(--ink-soft); }
-  .dated { margin-top: 10px; font-size: 0.9rem; color: var(--ink-soft); }
+  h3 { font-size: 1.0625rem; font-weight: 800; line-height: 1.3; }
+  a { color: var(--brand-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+  .lede { margin-top: 10px; font-size: 1.125rem; color: var(--ink-soft); }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+    margin-top: 18px;
+  }
+  nav li + li { margin-top: 0; }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--card);
+    border: 1.5px solid var(--control-stroke);
+    border-radius: 999px;
+    overflow-wrap: anywhere;
+  }
+  nav a:hover { background: var(--sunken); }
+
   section {
-    margin-top: 18px; padding: 20px; background: var(--card);
-    border: 1px solid var(--hairline); border-radius: 22px; box-shadow: 0 3px 10px var(--shadow);
+    margin-top: 18px;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+    box-shadow: 0 3px 10px var(--shadow);
+  }
+  @media (prefers-color-scheme: dark) {
+    section {
+      box-shadow: inset 0 1px 0 rgba(248, 240, 228, 0.08), 0 3px 10px var(--shadow);
+    }
   }
   section > * + * { margin-top: 12px; }
   section h2 { display: flex; align-items: center; gap: 12px; }
   .badge {
-    flex: none; display: grid; place-items: center; width: 42px; height: 42px;
-    border-radius: 50%; font-size: 1.3rem; background: var(--tint);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    background: var(--tint);
   }
-  .short { background: var(--sunflower); }
   ul, ol { padding-left: 1.3em; }
   li + li { margin-top: 8px; }
   li::marker { color: var(--ink-soft); font-weight: 800; }
-  .aside { padding: 12px 14px; background: var(--sunken); border-radius: 14px; }
-  nav ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; margin-top: 18px; }
-  nav li + li { margin-top: 0; }
-  nav a {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; color: var(--ink);
-    text-decoration: none; background: var(--card); border: 1px solid var(--hairline); border-radius: 22px;
+  .aside {
+    padding: 12px 14px;
+    background: var(--sunken);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
   }
-  footer { margin-top: 28px; text-align: center; color: var(--ink-soft); font-size: 0.95rem; }
-  footer a { display: inline-block; padding: 10px 8px; }
+
+  footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  footer p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 10px;
+  }
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 8px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--paper);
+  }
+  button:disabled, [aria-disabled="true"] {
+    opacity: 1;
+    background: var(--sunken);
+    color: var(--ink-soft);
+    border: 1.5px solid var(--control-stroke);
+  }
+
+  @media (prefers-contrast: more) {
+    section, nav a, .lang, .skip-link, button { border: 2px solid var(--ink); box-shadow: none; }
+    :focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px var(--paper);
+    }
+  }
+  @media (forced-colors: active) {
+    :focus-visible { outline: 3px solid Highlight; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    :root {
+      --paper: #FFFFFF;
+      --card: #FFFFFF;
+      --sunken: #F3ECE1;
+      --ink: #2A211A;
+      --ink-soft: #6A5D51;
+      --hairline: #E8DECF;
+      --control-stroke: #8C7D6E;
+      --brand: #CF3F29;
+      --on-brand: #FFFFFF;
+      --brand-text: #B93622;
+      --shadow: transparent;
+    }
+    body { background: #FFFFFF; font-size: 11pt; }
+    .skip-link, .topbar .lang, nav { display: none !important; }
+    section { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+    @page { margin: 14mm; }
+  }
 </style>
+<script>
+  (function (root) {
+    var asked = /[?&#]lang=(en|es)(?:&|$)/i.exec(window.location.hash) || /[?&#]lang=(en|es)(?:&|$)/i.exec(window.location.search);
+    var picked = asked ? asked[1].toLowerCase() : "";
+    try { picked = picked || window.localStorage.getItem("doorhook.lang") || ""; } catch (error) { /* Storage unavailable. */ }
+    if (picked !== "en" && picked !== "es") picked = /^es\b/i.test(navigator.language || "") ? "es" : "en";
+    root.lang = picked;
+  })(document.documentElement);
+</script>
 </head>
 <body>
+<a class="skip-link" href="#main-content"><span data-l="en">Skip to main content</span><span data-l="es">Ir al contenido principal</span></a>
+
 <div class="wrap">
   <header>
-    <span class="brand">🏡&nbsp; Doorhook</span>
-    <h1>Support &amp; Quick Start</h1>
-    <p class="lede">Get everyone on the board, and fix the things that sometimes get stuck.</p>
-    <nav aria-label="On this page">
+    <div class="topbar">
+      <span class="topbar__brand">Doorhook</span>
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button type="button" data-lang="en" lang="en" aria-label="EN (English)" aria-pressed="false">EN</button>
+        <button type="button" data-lang="es" lang="es" aria-label="ES (Español)" aria-pressed="false">ES</button>
+      </div>
+    </div>
+    <h1><span data-l="en">Support &amp; quick start</span><span data-l="es">Ayuda y primeros pasos</span></h1>
+    <p class="lede"><span data-l="en">Get everyone on the board, and fix the things that sometimes get stuck.</span><span data-l="es">Suma a toda la familia y arregla lo que a veces se atora.</span></p>
+    <nav id="page-nav" aria-label="On this page">
       <ul>
-        <li><a href="#join">Invite codes</a></li>
-        <li><a href="#calendars">Calendars</a></li>
-        <li><a href="#web">Web boards</a></li>
-        <li><a href="#push">Notifications</a></li>
-        <li><a href="#contact">Email us</a></li>
+        <li><a href="#join"><span data-l="en">Invite codes</span><span data-l="es">Códigos de invitación</span></a></li>
+        <li><a href="#homes"><span data-l="en">Homes</span><span data-l="es">Hogares</span></a></li>
+        <li><a href="#calendars"><span data-l="en">Calendars</span><span data-l="es">Calendarios</span></a></li>
+        <li><a href="#web"><span data-l="en">Web boards</span><span data-l="es">Tableros web</span></a></li>
+        <li><a href="#companions"><span data-l="en">Widgets &amp; Watch</span><span data-l="es">Widgets y Watch</span></a></li>
+        <li><a href="#stars"><span data-l="en">Stars</span><span data-l="es">Estrellas</span></a></li>
+        <li><a href="#gatherings"><span data-l="en">Gatherings &amp; chat</span><span data-l="es">Reuniones y chat</span></a></li>
+        <li><a href="#flyers"><span data-l="en">Reading a flyer</span><span data-l="es">Leer un volante</span></a></li>
+        <li><a href="#push"><span data-l="en">Notifications</span><span data-l="es">Notificaciones</span></a></li>
+        <li><a href="#sync"><span data-l="en">Syncing</span><span data-l="es">Sincronización</span></a></li>
+        <li><a href="#contact"><span data-l="en">Email us</span><span data-l="es">Escríbenos</span></a></li>
       </ul>
     </nav>
   </header>
-  <main>
-  <section id="join">
-    <h2><span class="badge" style="--tint: var(--sunflower)" aria-hidden="true">🎟️</span>Join with an invite code</h2>
-    <h3>Send a code</h3>
-    <ol>
-      <li>On a parent's phone, tap your picture in the top corner, then <strong>Family</strong>.</li>
-      <li>Tap <strong>Set Up Phone</strong> on a kid, or <strong>Invite</strong> on a relative or another parent, then <strong>Create Invite Code</strong>.</li>
-      <li>Share the code, or let them scan it. Codes look like <strong>HUB-XXXX</strong>.</li>
-    </ol>
-    <h3>Use a code</h3>
-    <ol>
-      <li>Install Doorhook on the new phone and tap <strong>I Have an Invite</strong>. Already set up? Tap your picture, then <strong>Family</strong>, then <strong>Join with a Code</strong>.</li>
-      <li>Enter the code, then sign in with Apple.</li>
-    </ol>
-    <p class="aside"><strong>Code not working?</strong> Codes work once and expire after 7 days. Check that the parent's phone is online, then make a new one. A kid's stars, chores, and history stay with their profile.</p>
-  </section>
-  <section id="calendars">
-    <h2><span class="badge" style="--tint: var(--blueberry)" aria-hidden="true">🗓️</span>Sync your calendars</h2>
-    <p>A parent can set these up in <strong>Settings</strong>, under <strong>Calendars &amp; Feeds</strong>. Settings is behind your picture in the top corner.</p>
-    <h3>See work and personal events</h3>
-    <p>Tap <strong>Connect Apple Calendar</strong> and pick which calendars to show. They appear as busy blocks that only parents see.</p>
-    <h3>Put family events in Apple Calendar</h3>
-    <p>Turn on <strong>Export Events</strong> and choose a calendar. It goes one way, so make changes in Doorhook: edits to a copy in Apple Calendar are replaced at the next export. If you delete an event in Doorhook, delete its copy in Apple Calendar too.</p>
-    <h3>Follow a school or team calendar</h3>
-    <ol>
-      <li>On the school or team website, look for <strong>Subscribe</strong> or <strong>iCal</strong> and copy the link. It starts with <strong>https://</strong> or <strong>webcal://</strong>.</li>
-      <li>In Doorhook, tap <strong>Add a Calendar Feed</strong> and paste it.</li>
-      <li>To get the latest changes, tap <strong>Refresh Feeds</strong> or pull down on the Calendar tab.</li>
-    </ol>
-    <p class="aside"><strong>Feed won't load?</strong> Open the link in a browser first. If it asks for a password or shows a normal web page, Doorhook can't use it. Look for a public calendar link instead.</p>
-  </section>
-  <section id="web">
-    <h2><span class="badge" style="--tint: var(--grape)" aria-hidden="true">🌐</span>Share a board with relatives</h2>
-    <p>Relatives don't need an iPhone or an account. Their board opens in any browser.</p>
-    <ol>
-      <li>Tap your picture, then <strong>Family</strong>. Under <strong>Extended Family</strong>, tap <strong>Add Relative</strong> and choose what to share.</li>
-      <li>Tap <strong>Share</strong> on their card, then <strong>Live Link</strong>, and send it.</li>
-      <li>They open the link to see upcoming plans and RSVP.</li>
-    </ol>
-    <p>Suggest they add it to their home screen from the browser menu, so it's easy to find again.</p>
-    <p class="aside"><strong>Keep the link private.</strong> Anyone who has it can see that board. If you only see <strong>Web Page (HTML)</strong>, the family cloud isn't connected. That option sends a saved copy that doesn't update.</p>
-  </section>
-  <section id="push">
-    <h2><span class="badge" style="--tint: var(--coral)" aria-hidden="true">🔔</span>Fix missing notifications</h2>
-    <ol>
-      <li>In Settings, open <strong>Notifications &amp; Quiet Hours</strong> and tap <strong>Send a Test Notification</strong>. If it arrives, your phone's permission is fine.</li>
-      <li>If it doesn't, open the Settings app, then <strong>Notifications</strong>, then <strong>Doorhook</strong>, and turn on <strong>Allow Notifications</strong>.</li>
-      <li>If you only miss family alerts, check that push notifications say they're on. If not, tap <strong>Turn On Push Alerts</strong>.</li>
-      <li>Look at the alert choices and <strong>Quiet Hours</strong> on the same page. Alerts stay silent during quiet hours, though the board still updates.</li>
-      <li>Check whether a Focus, such as Sleep or Do Not Disturb, is on.</li>
-    </ol>
-    <p>You won't get an alert for changes you make yourself.</p>
-  </section>
-  <section id="sync">
-    <h2><span class="badge" style="--tint: var(--mint)" aria-hidden="true">🔄</span>When phones don't match</h2>
-    <p>With the family cloud on, changes arrive live: a green dot on your picture means you're connected. If something looks old, check that both phones are online, then pull down on any tab. Phones set to <strong>On This Device</strong> don't sync. If one is still behind, make sure it has the latest version of Doorhook.</p>
-  </section>
-  <section id="contact">
-    <h2><span class="badge" style="--tint: var(--bubblegum)" aria-hidden="true">✉️</span>Still stuck?</h2>
-    <p>Email <a href="mailto:gabevaldiviajr@gmail.com">gabevaldiviajr@gmail.com</a>. Tell us what happened, your device, and the version shown in Settings, under Help &amp; Privacy. Please don't send invite codes or live web links.</p>
-    <p>You can delete your account or the whole household in Settings, under <strong>Account</strong>. The <a href="https://doorhook.app/privacy#delete">Privacy Policy</a> explains what gets removed.</p>
-  </section>
+
+  <main id="main-content">
+    <section id="join">
+      <h2><span class="badge" style="--tint: var(--sunflower)" aria-hidden="true">🎟️</span><span data-l="en">Join with an invite code</span><span data-l="es">Únete con un código de invitación</span></h2>
+      <h3><span data-l="en">Send a code</span><span data-l="es">Manda un código</span></h3>
+      <ol>
+        <li><span data-l="en">On a parent’s phone, tap your picture in the top corner, then <strong>Family</strong>.</span><span data-l="es">En el teléfono de mamá o papá, toca tu foto en la esquina superior y luego <strong>Familia</strong>.</span></li>
+        <li><span data-l="en">Tap <strong>Set Up Phone</strong> on a child, or <strong>Invite</strong> on another parent or relative, then create an invite code.</span><span data-l="es">Toca <strong>Preparar teléfono</strong> en un hijo o <strong>Invitar</strong> en otro papá, mamá o pariente, y crea un código de invitación.</span></li>
+        <li><span data-l="en">Share the code, or let them scan it. Codes look like <strong>HUB-XXXX</strong>.</span><span data-l="es">Comparte el código o deja que lo escaneen. Los códigos se ven como <strong>HUB-XXXX</strong>.</span></li>
+      </ol>
+      <h3><span data-l="en">Use a code</span><span data-l="es">Usa un código</span></h3>
+      <ol>
+        <li><span data-l="en">Install Doorhook on the new phone and choose to join with an invite. Already set up? Open <strong>Family</strong> and tap <strong>Join with a Code</strong>.</span><span data-l="es">Instala Doorhook en el nuevo teléfono y elige entrar con una invitación. ¿Ya tienes Doorhook? Abre <strong>Familia</strong> y toca <strong>Unirme con un código</strong>.</span></li>
+        <li><span data-l="en">Enter the code and sign in with Apple.</span><span data-l="es">Escribe el código e inicia sesión con Apple.</span></li>
+      </ol>
+      <p class="aside"><span data-l="en"><strong>Code not working?</strong> Check whether the code was used or expired. Ask for a new one. A child’s stars, chores, and history stay with their profile.</span><span data-l="es"><strong>¿No funciona el código?</strong> Revisa si el código ya se usó o venció. Pide uno nuevo. Las estrellas, los quehaceres y el historial de un niño se quedan en su perfil.</span></p>
+    </section>
+
+    <section id="homes">
+      <h2><span class="badge" style="--tint: var(--caramel)" aria-hidden="true">🏡</span><span data-l="en">Homes</span><span data-l="es">Hogares</span></h2>
+      <p><span data-l="en">You can belong to more than one home—for example, your own home and a grandparent’s or sibling’s home. Switch homes anytime from <strong>Family</strong>.</span><span data-l="es">Puedes pertenecer a más de un hogar, por ejemplo el tuyo y el de un abuelo o hermano. Cambia de hogar cuando quieras desde <strong>Familia</strong>.</span></p>
+      <p><span data-l="en">A home set to <strong>Only on this device</strong> stays local to one iPhone until you turn on family sharing.</span><span data-l="es">Un hogar configurado como <strong>Solo en este dispositivo</strong> se queda en ese iPhone hasta que actives la nube familiar.</span></p>
+    </section>
+
+    <section id="calendars">
+      <h2><span class="badge" style="--tint: var(--blueberry)" aria-hidden="true">🗓️</span><span data-l="en">Sync your calendars</span><span data-l="es">Conecta tus calendarios</span></h2>
+      <p><span data-l="en">A parent can set these up in <strong>Settings</strong>, under <strong>Calendars</strong>.</span><span data-l="es">Mamá o papá puede configurarlo en <strong>Ajustes</strong>, en <strong>Calendarios</strong>.</span></p>
+      <h3><span data-l="en">See work and personal events</span><span data-l="es">Ver juntas del trabajo y eventos personales</span></h3>
+      <p><span data-l="en">Tap <strong>Connect Apple Calendar</strong> and choose which calendars to show. They appear as busy blocks that only parents see, and stay on your device.</span><span data-l="es">Toca <strong>Conectar Calendario de Apple</strong> y elige qué calendarios mostrar. Aparecen como bloques de ocupado que solo ven mamá y papá, y se quedan en tu dispositivo.</span></p>
+      <h3><span data-l="en">Export family plans to Apple Calendar</span><span data-l="es">Exportar planes familiares al Calendario de Apple</span></h3>
+      <p><span data-l="en">Open <strong>Export to Apple Calendar</strong> and pick a destination calendar, then tap <strong>Export to {calendar}</strong>. Export goes one way, so edit plans in Doorhook.</span><span data-l="es">Abre <strong>Exportar a Calendario de Apple</strong>, elige un calendario de destino y toca <strong>Exportar a {calendar}</strong>. La exportación va en un solo sentido, así que haz los cambios en Doorhook.</span></p>
+      <h3><span data-l="en">Follow a school or team calendar</span><span data-l="es">Seguir un calendario de escuela o equipo</span></h3>
+      <ol>
+        <li><span data-l="en">Copy a public calendar link (.ics) starting with <strong>https://</strong> or <strong>webcal://</strong>.</span><span data-l="es">Copia un enlace público de calendario (.ics) que empiece con <strong>https://</strong> o <strong>webcal://</strong>.</span></li>
+        <li><span data-l="en">Under <strong>School &amp; Team Calendars</strong>, tap <strong>Add a Calendar Link</strong> and paste it.</span><span data-l="es">En <strong>Calendarios de escuela y equipos</strong>, toca <strong>Agregar un enlace</strong> y pégalo.</span></li>
+        <li><span data-l="en">Tap <strong>Refresh Now</strong> whenever you want to pull the latest changes.</span><span data-l="es">Toca <strong>Actualizar ahora</strong> cuando quieras traer los cambios más recientes.</span></li>
+      </ol>
+      <p class="aside"><span data-l="en"><strong>Link won’t load?</strong> Open it in a browser first. If it asks for a password or shows a regular web page, ask the school or team for a public calendar link.</span><span data-l="es"><strong>¿No carga el enlace?</strong> Ábrelo primero en un navegador. Si pide contraseña o muestra una página normal, pide un enlace público de calendario.</span></p>
+    </section>
+
+    <section id="web">
+      <h2><span class="badge" style="--tint: var(--grape)" aria-hidden="true">🌐</span><span data-l="en">Share a board with relatives</span><span data-l="es">Comparte un tablero con parientes</span></h2>
+      <p><span data-l="en">Relatives don't need an iPhone or an account. Their board opens in any browser.</span><span data-l="es">Tus parientes no necesitan iPhone ni cuenta. Su tablero se abre en cualquier navegador.</span></p>
+      <ol>
+        <li><span data-l="en">Open <strong>Family</strong>, add a relative under <strong>Extended Family</strong>, and choose what they can see.</span><span data-l="es">Abre <strong>Familia</strong>, agrega a un pariente en <strong>Familia extendida</strong> y elige qué puede ver.</span></li>
+        <li><span data-l="en">Tap <strong>Share</strong> on their card and choose <strong>Live Link</strong> to send a private board that stays up to date, or <strong>Page to Save or Print</strong> for an offline copy.</span><span data-l="es">Toca <strong>Compartir</strong> en su tarjeta y elige <strong>Enlace en vivo</strong> para mandar un tablero privado que se actualiza solo, o <strong>Página para guardar o imprimir</strong> para una copia sin conexión.</span></li>
+      </ol>
+      <p><span data-l="en">On a live web board, tap <strong>Check for new plans</strong> or <strong>Try again</strong> if your connection drops. On a shared computer, leave <strong>Remember on this device</strong> off or tap <strong>Forget this board</strong> when you finish.</span><span data-l="es">En un tablero web en vivo, toca <strong>Buscar planes nuevos</strong> o <strong>Intentar de nuevo</strong> si falla tu conexión. En una computadora compartida, deja apagado <strong>Recordar en este dispositivo</strong> o toca <strong>Olvidar este tablero</strong> al terminar.</span></p>
+      <p class="aside"><span data-l="en"><strong>Keep the link private.</strong> Anyone who has it can see that board. A downloaded <strong>Page to Save or Print</strong> is a saved copy that does not update—anyone with this copy can keep it.</span><span data-l="es"><strong>Cuida el enlace.</strong> Quien lo tenga puede ver ese tablero. Una <strong>Página para guardar o imprimir</strong> es una copia guardada que no se actualiza: quien tenga esta copia puede conservarla.</span></p>
+    </section>
+
+    <section id="companions">
+      <h2><span class="badge" style="--tint: var(--teal)" aria-hidden="true">⌚</span><span data-l="en">Widgets, Apple Watch and Lock Screen</span><span data-l="es">Widgets, Apple Watch y pantalla bloqueada</span></h2>
+      <h3><span data-l="en">If a widget says “Open Doorhook”</span><span data-l="es">Si un widget dice “Abre Doorhook”</span></h3>
+      <p><span data-l="en">On a parent’s phone, open Doorhook and confirm your home. Home Screen widgets refresh after you switch homes, change language, or check off groceries.</span><span data-l="es">En el teléfono de mamá o papá, abre Doorhook y confirma tu hogar. Los widgets se actualizan cuando cambias de hogar, cambias de idioma o marcas algo del súper.</span></p>
+      <h3><span data-l="en">If Apple Watch is empty</span><span data-l="es">Si el Apple Watch aparece vacío</span></h3>
+      <p><span data-l="en">Open Doorhook on your iPhone with your Watch nearby. On your Watch, tap <strong>Refresh</strong> or <strong>Try again</strong> to pull the latest plans, tonight’s dinner, groceries, and eligible Stars jars.</span><span data-l="es">Abre Doorhook en tu iPhone con tu Apple Watch cerca. En tu Watch, toca <strong>Actualizar</strong> o <strong>Intentar de nuevo</strong> para traer los planes, la cena de hoy, el súper y los frascos de estrellas disponibles.</span></p>
+      <h3><span data-l="en">Lock Screen &amp; Dynamic Island</span><span data-l="es">Pantalla bloqueada y Dynamic Island</span></h3>
+      <p><span data-l="en">Within an hour of a timed plan, open the plan and tap <strong>Show on Lock Screen</strong> to follow who’s driving and how much time is left. Tap <strong>Remove from Lock Screen</strong> anytime.</span><span data-l="es">Cuando falte una hora o menos para un plan con horario, ábrelo y toca <strong>Mostrar en pantalla bloqueada</strong> para ver quién lleva y cuánto falta. Toca <strong>Quitar de pantalla bloqueada</strong> cuando quieras.</span></p>
+    </section>
+
+    <section id="stars">
+      <h2><span class="badge" style="--tint: var(--sunflower)" aria-hidden="true">⭐</span><span data-l="en">Stars</span><span data-l="es">Estrellas</span></h2>
+      <p><span data-l="en">Kids earn stars from chores and routines toward a goal in their jar. On Apple Watch, Stars is read-only: parents can see every eligible child’s jar, and a child’s locked device shows only their own jar.</span><span data-l="es">Los niños ganan estrellas con sus quehaceres y rutinas para llegar a una meta en su frasco. En el Apple Watch, Estrellas es solo de lectura: mamá y papá ven los frascos disponibles y el dispositivo de un niño solo muestra el suyo.</span></p>
+    </section>
+
+    <section id="gatherings">
+      <h2><span class="badge" style="--tint: var(--indigo)" aria-hidden="true">🎉</span><span data-l="en">Gatherings &amp; Family Table chat</span><span data-l="es">Reuniones y chat de Mesa familiar</span></h2>
+      <p><span data-l="en">Turn any plan into a gathering to share a single invite link in a group chat. Guests can RSVP, sign up for the potluck, and—when the family turns it on—use the text-only gathering chat without an account.</span><span data-l="es">Convierte cualquier plan en una reunión para compartir un enlace de invitación en un chat grupal. Las visitas pueden confirmar, apuntarse para llevar comida y, si la familia lo activa, escribir en el chat solo de texto sin crear cuenta.</span></p>
+      <p><span data-l="en">Inside the app, <strong>Family Table</strong> chat keeps everyday household conversations in one private place for your family.</span><span data-l="es">Dentro de la app, el chat de <strong>Mesa familiar</strong> reúne las conversaciones del día a día en un espacio privado para tu familia.</span></p>
+    </section>
+
+    <section id="flyers">
+      <h2><span class="badge" style="--tint: var(--sage)" aria-hidden="true">📄</span><span data-l="en">Reading a flyer</span><span data-l="es">Lectura de volantes</span></h2>
+      <p><span data-l="en">Tap <strong>Read a flyer</strong> from the calendar or share a photo or screenshot to Doorhook to pull dates, times, and places right on your device. Review the draft before saving it to the family calendar.</span><span data-l="es">Toca <strong>Leer un volante</strong> desde el calendario o comparte una foto o captura con Doorhook para sacar fechas, horarios y lugares directo en tu dispositivo. Revisa el borrador antes de guardarlo en el calendario familiar.</span></p>
+    </section>
+
+    <section id="push">
+      <h2><span class="badge" style="--tint: var(--coral)" aria-hidden="true">🔔</span><span data-l="en">Fix missing notifications</span><span data-l="es">Si no llegan las notificaciones</span></h2>
+      <ol>
+        <li><span data-l="en">In <strong>Settings</strong>, open <strong>Notifications</strong> and tap <strong>Send a Test</strong>. If it arrives, your iPhone’s permission is working.</span><span data-l="es">En <strong>Ajustes</strong>, abre <strong>Notificaciones</strong> y toca <strong>Mandar una prueba</strong>. Si llega, el permiso de tu iPhone está bien.</span></li>
+        <li><span data-l="en">If it doesn’t, open iPhone Settings, tap <strong>Notifications</strong>, then <strong>Doorhook</strong>, and turn on <strong>Allow Notifications</strong>.</span><span data-l="es">Si no llega, abre Ajustes del iPhone, toca <strong>Notificaciones</strong>, luego <strong>Doorhook</strong> y activa <strong>Permitir notificaciones</strong>.</span></li>
+        <li><span data-l="en">If you only miss updates from other family phones, tap <strong>Turn On Family Updates</strong> under <strong>Notifications</strong>.</span><span data-l="es">Si solo te faltan avisos de otros teléfonos de la familia, toca <strong>Activar novedades</strong> dentro de <strong>Notificaciones</strong>.</span></li>
+        <li><span data-l="en">Check your alert toggles, <strong>Quiet Hours</strong>, and any iPhone Focus such as Sleep or Do Not Disturb.</span><span data-l="es">Revisa tus avisos, las <strong>Horas de silencio</strong> y cualquier modo de Enfoque como Sueño o No molestar.</span></li>
+      </ol>
+      <p><span data-l="en">You won't get an alert for changes you make yourself.</span><span data-l="es">No recibes avisos por los cambios que haces tú.</span></p>
+    </section>
+
+    <section id="sync">
+      <h2><span class="badge" style="--tint: var(--mint)" aria-hidden="true">🔄</span><span data-l="en">When phones don't match</span><span data-l="es">Si los teléfonos no muestran lo mismo</span></h2>
+      <p><span data-l="en">When family sharing is on, changes arrive live. If something looks behind, check that both phones are online, pull down on any tab to refresh, or tap <strong>Try again</strong> on any paused screen. Homes set to <strong>Only on this device</strong> do not sync. Make sure every phone has the latest version of Doorhook.</span><span data-l="es">Con la nube familiar activada, los cambios llegan al momento. Si algo se ve atrasado, revisa que ambos teléfonos tengan internet, desliza hacia abajo en cualquier pestaña para actualizar o toca <strong>Intentar de nuevo</strong>. Los hogares en <strong>Solo en este dispositivo</strong> no sincronizan. Revisa que todos tengan la versión más reciente de Doorhook.</span></p>
+    </section>
+
+    <section id="contact">
+      <h2><span class="badge" style="--tint: var(--bubblegum)" aria-hidden="true">✉️</span><span data-l="en">Still stuck?</span><span data-l="es">¿Sigues con dudas?</span></h2>
+      <p><span data-l="en">Email <a href="mailto:support@doorhook.app">support@doorhook.app</a>. Tell us what happened, your device, and the version shown in Settings, under Help &amp; Privacy. Please don't send invite codes or live web links.</span><span data-l="es">Escribe a <a href="mailto:support@doorhook.app">support@doorhook.app</a>. Cuéntanos qué pasó, tu dispositivo y la versión que aparece en Ajustes, en Ayuda y privacidad. Por favor no mandes códigos de invitación ni enlaces en vivo.</span></p>
+      <p><span data-l="en">You can delete your account or the whole household in Settings, under <strong>Account</strong>. The <a href="https://doorhook.app/privacy#delete">Privacy Policy</a> explains what gets removed.</span><span data-l="es">Puedes borrar tu cuenta o todo el hogar en Ajustes, en <strong>Cuenta</strong>. La <a href="https://doorhook.app/privacy?lang=es#delete">Política de privacidad</a> explica qué se elimina.</span></p>
+    </section>
   </main>
+
   <footer>
-    <p><a href="https://doorhook.app/privacy">Privacy Policy</a> · <a href="mailto:gabevaldiviajr@gmail.com">gabevaldiviajr@gmail.com</a></p>
+    <p>
+      <a id="footer-privacy" href="https://doorhook.app/privacy"><span data-l="en">Privacy Policy</span><span data-l="es">Política de privacidad</span></a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:support@doorhook.app">support@doorhook.app</a>
+    </p>
   </footer>
 </div>
+
+<script>
+(function (global) {
+  "use strict";
+
+  var root = document.documentElement;
+  var nav = document.getElementById("page-nav");
+  var privacyLink = document.getElementById("footer-privacy");
+  var langButtons = Array.prototype.slice.call(document.querySelectorAll(".lang button"));
+  var lang = root.lang === "es" ? "es" : "en";
+
+  function applyLanguage(next, persistChoice) {
+    lang = next === "es" ? "es" : "en";
+    root.lang = lang;
+    document.title = lang === "es"
+      ? "Ayuda y primeros pasos · Doorhook"
+      : "Support & quick start · Doorhook";
+    if (nav) nav.setAttribute("aria-label", lang === "es" ? "En esta página" : "On this page");
+    if (privacyLink) privacyLink.href = lang === "es" ? "https://doorhook.app/privacy?lang=es" : "https://doorhook.app/privacy";
+    langButtons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.getAttribute("data-lang") === lang));
+    });
+    if (persistChoice) {
+      try { window.localStorage.setItem("doorhook.lang", lang); } catch (error) { /* Storage unavailable. */ }
+      try {
+        var place = window.location;
+        var combined = (place.search || "") + (place.hash || "");
+        var updated = combined.replace(/([?&#]lang=)[^&#]*/gi, "$1" + lang);
+        if (updated !== combined && window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", place.pathname + updated);
+        }
+      } catch (error) { /* Ignore file:// replaceState restrictions. */ }
+    }
+  }
+
+  langButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      applyLanguage(button.getAttribute("data-lang"), true);
+    });
+  });
+
+  applyLanguage(lang, false);
+
+  if (global.__DOORHOOK_SUPPORT_HARNESS__) {
+    global.__DOORHOOK_SUPPORT_TEST__ = {
+      getLanguage: function () { return lang; },
+      setLanguage: function (next) { applyLanguage(next, true); }
+    };
+  }
+})(typeof globalThis !== "undefined" ? globalThis : window);
+</script>
 </body>
 </html>

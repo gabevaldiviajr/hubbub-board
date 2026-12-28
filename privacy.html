@@ -6,43 +6,280 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
-<title>Privacy Policy · Doorhook</title>
+<meta name="referrer" content="no-referrer">
+<title>Privacy Policy · Política de privacidad · Doorhook</title>
 <link rel="canonical" href="https://doorhook.app/privacy">
-<meta http-equiv="refresh" content="0; url=https://doorhook.app/privacy">
-<script>
-  window.location.replace("https://doorhook.app/privacy" + window.location.search + window.location.hash);
-</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B2%3C/text%3E%3C/svg%3E">
 <style>
   :root {
-    --paper: #FBF7F0; --card: #FFFFFF; --ink: #2A211A; --ink-soft: #6A5D51;
-    --hairline: #E8DECF; --link: #B93622; --focus: #3C72D7;
-    --rounded: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+    --paper: #FBF7F0;
+    --card: #FFFFFF;
+    --sunken: #F3ECE1;
+    --ink: #2A211A;
+    --ink-soft: #6A5D51;
+    --hairline: #E8DECF;
+    --control-stroke: #8C7D6E;
+    --brand: #CF3F29;
+    --on-brand: #FFFFFF;
+    --brand-text: #B93622;
+    --shadow: rgba(42, 33, 26, 0.12);
+    --rounded: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper: #171310; --card: #241E19; --ink: #F8F0E4; --ink-soft: #BBAD9C;
-      --hairline: #3A3129; --link: #FF9480; --focus: #86AEFA;
+      --paper: #171310;
+      --card: #241E19;
+      --sunken: #100D0B;
+      --ink: #F8F0E4;
+      --ink-soft: #BBAD9C;
+      --hairline: #3A3129;
+      --control-stroke: #8E7F71;
+      --brand: #FF7A62;
+      --on-brand: #171310;
+      --brand-text: #FF9480;
+      --shadow: rgba(0, 0, 0, 0.50);
     }
   }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
-    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
-    background: var(--paper); color: var(--ink); font: 500 1.0625rem/1.55 var(--rounded);
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    font: 500 1.0625rem/1.55 var(--rounded);
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: -120px;
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--card);
+    border: 1.5px solid var(--control-stroke);
+    border-radius: 999px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .skip-link:focus { top: 12px; }
+  header {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: max(16px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 800;
+    color: var(--ink);
   }
   main {
-    max-width: 460px; padding: 28px 24px; text-align: center;
-    background: var(--card); border: 1px solid var(--hairline); border-radius: 22px;
+    flex: 1;
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 20px max(18px, env(safe-area-inset-right)) 36px max(18px, env(safe-area-inset-left));
+    display: flex;
+    align-items: center;
   }
-  h1 { margin: 0 0 10px; font-size: 1.5rem; font-weight: 900; }
-  p { margin: 8px 0 0; color: var(--ink-soft); }
-  a { color: var(--link); font-weight: 700; text-underline-offset: 3px; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  .card {
+    width: 100%;
+    padding: 28px 24px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+    box-shadow: 0 3px 10px var(--shadow);
+  }
+  @media (prefers-color-scheme: dark) {
+    .card {
+      box-shadow: inset 0 1px 0 rgba(248, 240, 228, 0.08), 0 3px 10px var(--shadow);
+    }
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.35rem, 5vw, 1.65rem);
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  p {
+    margin: 10px 0 0;
+    color: var(--ink-soft);
+  }
+  .fallback-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .fallback-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    font-weight: 800;
+    color: var(--brand-text);
+    background: var(--sunken);
+    border: 1.5px solid var(--control-stroke);
+    border-radius: 999px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--paper);
+  }
+  button:disabled, [aria-disabled="true"] {
+    opacity: 1;
+    background: var(--sunken);
+    color: var(--ink-soft);
+    border: 1.5px solid var(--control-stroke);
+  }
+  @media (prefers-contrast: more) {
+    .card, .fallback-link, .skip-link { border: 2px solid var(--ink); box-shadow: none; }
+    :focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px var(--paper);
+    }
+  }
+  @media (forced-colors: active) {
+    :focus-visible { outline: 3px solid Highlight; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    :root {
+      --paper: #FFFFFF;
+      --card: #FFFFFF;
+      --sunken: #F3ECE1;
+      --ink: #2A211A;
+      --ink-soft: #6A5D51;
+      --hairline: #E8DECF;
+      --control-stroke: #8C7D6E;
+      --brand: #CF3F29;
+      --on-brand: #FFFFFF;
+      --brand-text: #B93622;
+      --shadow: transparent;
+    }
+    body { background: #FFFFFF; }
+    .skip-link { display: none !important; }
+    .card { box-shadow: none; border: 1px solid var(--hairline); }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Doorhook Privacy Policy</h1>
-  <p>This page has moved to <a href="https://doorhook.app/privacy">doorhook.app/privacy</a>.</p>
-  <p lang="es">Esta página se mudó a <a href="https://doorhook.app/privacy?lang=es">doorhook.app/privacy</a>.</p>
+<a class="skip-link" href="#main-content">Skip to main content · <span lang="es">Ir al contenido principal</span></a>
+<header>
+  <span class="brand">Doorhook</span>
+</header>
+<main id="main-content">
+  <div class="card">
+    <h1>Privacy Policy · <span lang="es">Política de privacidad</span></h1>
+    <p>This page has moved to <strong>doorhook.app/privacy</strong>.</p>
+    <p lang="es">Esta página se mudó a <strong>doorhook.app/privacy</strong>.</p>
+    <div class="fallback-links">
+      <a class="fallback-link" id="privacy-en" href="https://doorhook.app/privacy" lang="en">Read Privacy Policy (English)</a>
+      <a class="fallback-link" id="privacy-es" href="https://doorhook.app/privacy?lang=es" lang="es">Leer política de privacidad (Español)</a>
+    </div>
+  </div>
 </main>
+<script>
+(function (global) {
+  "use strict";
+
+  var CANONICAL_BASE = "https://doorhook.app/privacy";
+  var ALLOWED_ANCHORS = Object.freeze([
+    "delete", "data", "children", "sharing", "security", "contact",
+    "sync", "photos", "widgets", "watch", "web", "updates"
+  ]);
+
+  function normalizeLang(raw) {
+    if (typeof raw !== "string") return "";
+    var v = raw.trim().toLowerCase();
+    return v === "en" || v === "es" ? v : "";
+  }
+
+  function sanitizeAnchor(rawHash) {
+    if (typeof rawHash !== "string") return "";
+    var stripped = rawHash.replace(/^#+/, "").trim();
+    if (!stripped || stripped.indexOf("=") !== -1) return "";
+    var lower = stripped.toLowerCase();
+    return ALLOWED_ANCHORS.indexOf(lower) !== -1 ? lower : "";
+  }
+
+  function extractLangFromParams(raw) {
+    if (typeof raw !== "string") return "";
+    var body = raw.replace(/^[?#]/, "");
+    if (!body || body.indexOf("=") === -1) return "";
+    try {
+      var params = new URLSearchParams(body);
+      var all = params.getAll("lang");
+      if (all.length !== 1) return "";
+      return normalizeLang(all[0]);
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function buildCanonicalPrivacyUrl(search, hash, storedLang, browserLang) {
+    var fromSearch = extractLangFromParams(search || "");
+    var fromHash = extractLangFromParams(hash || "");
+    var chosen = fromSearch || fromHash || normalizeLang(storedLang || "");
+    if (!chosen && typeof browserLang === "string" && /^es\b/i.test(browserLang.trim())) {
+      chosen = "es";
+    }
+    var anchor = sanitizeAnchor(hash || "");
+    var query = chosen === "es" ? "?lang=es" : "";
+    return CANONICAL_BASE + query + (anchor ? "#" + anchor : "");
+  }
+
+  if (global.__DOORHOOK_PRIVACY_HARNESS__) {
+    global.__DOORHOOK_PRIVACY_TEST__ = {
+      CANONICAL_BASE: CANONICAL_BASE,
+      ALLOWED_ANCHORS: ALLOWED_ANCHORS,
+      buildCanonicalPrivacyUrl: buildCanonicalPrivacyUrl,
+      sanitizeAnchor: sanitizeAnchor
+    };
+    return;
+  }
+
+  var savedLang = "";
+  try { savedLang = window.localStorage.getItem("doorhook.lang") || ""; } catch (error) { /* Storage unavailable. */ }
+  var anchor = sanitizeAnchor(window.location.hash || "");
+  var enLink = document.getElementById("privacy-en");
+  var esLink = document.getElementById("privacy-es");
+  if (enLink && anchor) enLink.href = CANONICAL_BASE + "#" + anchor;
+  if (esLink && anchor) esLink.href = CANONICAL_BASE + "?lang=es#" + anchor;
+
+  var target = buildCanonicalPrivacyUrl(
+    window.location.search || "",
+    window.location.hash || "",
+    savedLang,
+    navigator.language || ""
+  );
+  window.location.replace(target);
+})(typeof globalThis !== "undefined" ? globalThis : window);
+</script>
 </body>
 </html>
