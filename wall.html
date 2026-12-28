@@ -1,0 +1,4412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<!-- Production HTTP response headers must also set:
+     Content-Security-Policy: frame-ancestors 'none'
+     X-Content-Type-Options: nosniff
+     Referrer-Policy: no-referrer -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-dl9BOCZxSU2tM7EmlSkUeZHQwY8r9CctMS/KA5dbexM='; script-src 'sha256-6TnGaywPuCFoOFLQO4lAmCFc5A9g9GEiJPiYLBBUSIo='; connect-src https://dnxgswtojawknnbllilr.supabase.co wss://dnxgswtojawknnbllilr.supabase.co; img-src data:; font-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="A shared screen for the kitchen or front door. Open-source touchscreen mirror for Doorhook Wall Board.">
+<title>Wall Board · Doorhook</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23CF3F29'/%3E%3Crect x='16' y='20' width='40' height='60' rx='10' fill='%23FBF7F0'/%3E%3Crect x='62' y='20' width='22' height='26' rx='8' fill='%23FBEFCF'/%3E%3Crect x='62' y='52' width='22' height='28' rx='8' fill='%23E7F2DE'/%3E%3C/svg%3E">
+<style>
+/* Doorhook Wall Board — Frozen Wave 23 §6 Tokens (1:1 parity with Shared/HubbubTheme.swift) */
+:root,
+:root[data-theme="light"] {
+  --paper: #FBF7F0;
+  --card: #FFFFFF;
+  --sunken: #F3ECE1;
+  --board: #F1E7D7;
+  --ink: #2A211A;
+  --ink-soft: #6A5D51;
+  --hairline: #E8DECF;
+  --control-stroke: #8C7D6E;
+  --brand: #CF3F29;
+  --brand-text: #B93622;
+  --on-brand: #FFFFFF;
+  --shadow: rgba(42, 33, 26, 0.12);
+  --star: #A86F00;
+  --star-text: #8C5B00;
+  --star-bevel: #6E4700;
+  --jar-glass: rgba(255, 255, 255, 0.92);
+
+  --coral-solid: #E8604C;     --coral-tint: #FCE5E0;     --coral-on: #140E0B;     --coral-stroke: #CF4935;
+  --crimson-solid: #C93652;   --crimson-tint: #FCE3E8;   --crimson-on: #FFFFFF;   --crimson-stroke: #B32E48;
+  --tangerine-solid: #D96818; --tangerine-tint: #FDEBD9; --tangerine-on: #140E0B; --tangerine-stroke: #B85612;
+  --sunflower-solid: #B97F00; --sunflower-tint: #FBEFCF; --sunflower-on: #140E0B; --sunflower-stroke: #9D6B00;
+  --sage-solid: #527F36;      --sage-tint: #E7F2DE;      --sage-on: #FFFFFF;      --sage-stroke: #527F36;
+  --mint-solid: #2F9E77;      --mint-tint: #DCF2E9;      --mint-on: #140E0B;      --mint-stroke: #248563;
+  --teal-solid: #167E8A;      --teal-tint: #D9F1F4;      --teal-on: #FFFFFF;      --teal-stroke: #167E8A;
+  --blueberry-solid: #3C72D7; --blueberry-tint: #E1EAFB; --blueberry-on: #FFFFFF; --blueberry-stroke: #3667C2;
+  --indigo-solid: #4D54C8;    --indigo-tint: #E5E7FA;    --indigo-on: #FFFFFF;    --indigo-stroke: #4D54C8;
+  --grape-solid: #7E5BD0;     --grape-tint: #EBE4FA;     --grape-on: #FFFFFF;     --grape-stroke: #7E5BD0;
+  --bubblegum-solid: #D95C8E; --bubblegum-tint: #FBE4ED; --bubblegum-on: #140E0B; --bubblegum-stroke: #C34377;
+  --caramel-solid: #A9714A;   --caramel-tint: #F4E8DD;   --caramel-on: #140E0B;   --caramel-stroke: #986341;
+  --slate-solid: #5A6678;     --slate-tint: #E8ECF1;     --slate-on: #FFFFFF;     --slate-stroke: #5A6678;
+
+  --radius-hero: 24px;
+  --radius-card: 22px;
+  --radius-chip: 14px;
+  --motion-reserve: 8px;
+  --body-inset: 18px;
+  --col-gap: 18px;
+  --masthead-h: 88px;
+  --clock-size: 72px;
+  --rounded: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+  --burn-x: 0px;
+  --burn-y: 0px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="night"]) {
+    --paper: #171310;
+    --card: #241E19;
+    --sunken: #100D0B;
+    --board: #0E0B09;
+    --ink: #F8F0E4;
+    --ink-soft: #BBAD9C;
+    --hairline: #3A3129;
+    --control-stroke: #8E7F71;
+    --brand: #FF7A62;
+    --brand-text: #FF9480;
+    --on-brand: #171310;
+    --shadow: rgba(0, 0, 0, 0.50);
+    --star: #FFCB4D;
+    --star-text: #FFCB4D;
+    --star-bevel: #9A6B00;
+    --jar-glass: rgba(16, 13, 11, 0.85);
+
+    --coral-solid: #FF8A76;     --coral-tint: #46271F;     --coral-on: #171310;     --coral-stroke: #FF8A76;
+    --crimson-solid: #F57E95;   --crimson-tint: #4A1F29;   --crimson-on: #171310;   --crimson-stroke: #F57E95;
+    --tangerine-solid: #FF9F5A; --tangerine-tint: #4A2B16; --tangerine-on: #171310; --tangerine-stroke: #FF9F5A;
+    --sunflower-solid: #F2BE4B; --sunflower-tint: #43351A; --sunflower-on: #171310; --sunflower-stroke: #F2BE4B;
+    --sage-solid: #94C76E;      --sage-tint: #25371A;      --sage-on: #171310;      --sage-stroke: #94C76E;
+    --mint-solid: #5FCBA3;      --mint-tint: #1B3A2E;      --mint-on: #171310;      --mint-stroke: #5FCBA3;
+    --teal-solid: #55C7D4;      --teal-tint: #14373D;      --teal-on: #171310;      --teal-stroke: #55C7D4;
+    --blueberry-solid: #86AEFA; --blueberry-tint: #212F4D; --blueberry-on: #171310; --blueberry-stroke: #86AEFA;
+    --indigo-solid: #959BF5;    --indigo-tint: #23264F;    --indigo-on: #171310;    --indigo-stroke: #959BF5;
+    --grape-solid: #B59CF2;     --grape-tint: #33284C;     --grape-on: #171310;     --grape-stroke: #B59CF2;
+    --bubblegum-solid: #F592B7; --bubblegum-tint: #472536; --bubblegum-on: #171310; --bubblegum-stroke: #F592B7;
+    --caramel-solid: #D8A67F;   --caramel-tint: #3E2E21;   --caramel-on: #171310;   --caramel-stroke: #D8A67F;
+    --slate-solid: #9FAEC2;     --slate-tint: #262C36;     --slate-on: #171310;     --slate-stroke: #9FAEC2;
+  }
+}
+
+/* Explicit Dark override works even on a Light OS */
+:root[data-theme="dark"] {
+  --paper: #171310;
+  --card: #241E19;
+  --sunken: #100D0B;
+  --board: #0E0B09;
+  --ink: #F8F0E4;
+  --ink-soft: #BBAD9C;
+  --hairline: #3A3129;
+  --control-stroke: #8E7F71;
+  --brand: #FF7A62;
+  --brand-text: #FF9480;
+  --on-brand: #171310;
+  --shadow: rgba(0, 0, 0, 0.50);
+  --star: #FFCB4D;
+  --star-text: #FFCB4D;
+  --star-bevel: #9A6B00;
+  --jar-glass: rgba(16, 13, 11, 0.85);
+
+  --coral-solid: #FF8A76;     --coral-tint: #46271F;     --coral-on: #171310;     --coral-stroke: #FF8A76;
+  --crimson-solid: #F57E95;   --crimson-tint: #4A1F29;   --crimson-on: #171310;   --crimson-stroke: #F57E95;
+  --tangerine-solid: #FF9F5A; --tangerine-tint: #4A2B16; --tangerine-on: #171310; --tangerine-stroke: #FF9F5A;
+  --sunflower-solid: #F2BE4B; --sunflower-tint: #43351A; --sunflower-on: #171310; --sunflower-stroke: #F2BE4B;
+  --sage-solid: #94C76E;      --sage-tint: #25371A;      --sage-on: #171310;      --sage-stroke: #94C76E;
+  --mint-solid: #5FCBA3;      --mint-tint: #1B3A2E;      --mint-on: #171310;      --mint-stroke: #5FCBA3;
+  --teal-solid: #55C7D4;      --teal-tint: #14373D;      --teal-on: #171310;      --teal-stroke: #55C7D4;
+  --blueberry-solid: #86AEFA; --blueberry-tint: #212F4D; --blueberry-on: #171310; --blueberry-stroke: #86AEFA;
+  --indigo-solid: #959BF5;    --indigo-tint: #23264F;    --indigo-on: #171310;    --indigo-stroke: #959BF5;
+  --grape-solid: #B59CF2;     --grape-tint: #33284C;     --grape-on: #171310;     --grape-stroke: #B59CF2;
+  --bubblegum-solid: #F592B7; --bubblegum-tint: #472536; --bubblegum-on: #171310; --bubblegum-stroke: #F592B7;
+  --caramel-solid: #D8A67F;   --caramel-tint: #3E2E21;   --caramel-on: #171310;   --caramel-stroke: #D8A67F;
+  --slate-solid: #9FAEC2;     --slate-tint: #262C36;     --slate-on: #171310;     --slate-stroke: #9FAEC2;
+}
+
+/* Explicit Ambient Night Mode: Night core tokens + Dark member families */
+:root[data-theme="night"] {
+  --paper: #0D0B09;
+  --card: #171310;
+  --sunken: #090706;
+  --board: #090706;
+  --ink: #D6C9B8;
+  --ink-soft: #9A8C7C;
+  --hairline: #2B241E;
+  --control-stroke: #7C6E60;
+  --brand: #D66754;
+  --brand-text: #E87D6A;
+  --on-brand: #0D0B09;
+  --shadow: rgba(0, 0, 0, 0.72);
+  --star: #E0B24C;
+  --star-text: #E0B24C;
+  --star-bevel: #7A5600;
+  --jar-glass: rgba(9, 7, 6, 0.90);
+
+  --coral-solid: #FF8A76;     --coral-tint: #46271F;     --coral-on: #171310;     --coral-stroke: #FF8A76;
+  --crimson-solid: #F57E95;   --crimson-tint: #4A1F29;   --crimson-on: #171310;   --crimson-stroke: #F57E95;
+  --tangerine-solid: #FF9F5A; --tangerine-tint: #4A2B16; --tangerine-on: #171310; --tangerine-stroke: #FF9F5A;
+  --sunflower-solid: #F2BE4B; --sunflower-tint: #43351A; --sunflower-on: #171310; --sunflower-stroke: #F2BE4B;
+  --sage-solid: #94C76E;      --sage-tint: #25371A;      --sage-on: #171310;      --sage-stroke: #94C76E;
+  --mint-solid: #5FCBA3;      --mint-tint: #1B3A2E;      --mint-on: #171310;      --mint-stroke: #5FCBA3;
+  --teal-solid: #55C7D4;      --teal-tint: #14373D;      --teal-on: #171310;      --teal-stroke: #55C7D4;
+  --blueberry-solid: #86AEFA; --blueberry-tint: #212F4D; --blueberry-on: #171310; --blueberry-stroke: #86AEFA;
+  --indigo-solid: #959BF5;    --indigo-tint: #23264F;    --indigo-on: #171310;    --indigo-stroke: #959BF5;
+  --grape-solid: #B59CF2;     --grape-tint: #33284C;     --grape-on: #171310;     --grape-stroke: #B59CF2;
+  --bubblegum-solid: #F592B7; --bubblegum-tint: #472536; --bubblegum-on: #171310; --bubblegum-stroke: #F592B7;
+  --caramel-solid: #D8A67F;   --caramel-tint: #3E2E21;   --caramel-on: #171310;   --caramel-stroke: #D8A67F;
+  --slate-solid: #9FAEC2;     --slate-tint: #262C36;     --slate-on: #171310;     --slate-stroke: #9FAEC2;
+}
+
+.c-coral     { --m-solid: var(--coral-solid);     --m-tint: var(--coral-tint);     --m-on: var(--coral-on);     --m-stroke: var(--coral-stroke); }
+.c-crimson   { --m-solid: var(--crimson-solid);   --m-tint: var(--crimson-tint);   --m-on: var(--crimson-on);   --m-stroke: var(--crimson-stroke); }
+.c-tangerine { --m-solid: var(--tangerine-solid); --m-tint: var(--tangerine-tint); --m-on: var(--tangerine-on); --m-stroke: var(--tangerine-stroke); }
+.c-sunflower { --m-solid: var(--sunflower-solid); --m-tint: var(--sunflower-tint); --m-on: var(--sunflower-on); --m-stroke: var(--sunflower-stroke); }
+.c-sage      { --m-solid: var(--sage-solid);      --m-tint: var(--sage-tint);      --m-on: var(--sage-on);      --m-stroke: var(--sage-stroke); }
+.c-mint      { --m-solid: var(--mint-solid);      --m-tint: var(--mint-tint);      --m-on: var(--mint-on);      --m-stroke: var(--mint-stroke); }
+.c-teal      { --m-solid: var(--teal-solid);      --m-tint: var(--teal-tint);      --m-on: var(--teal-on);      --m-stroke: var(--teal-stroke); }
+.c-blueberry { --m-solid: var(--blueberry-solid); --m-tint: var(--blueberry-tint); --m-on: var(--blueberry-on); --m-stroke: var(--blueberry-stroke); }
+.c-indigo    { --m-solid: var(--indigo-solid);    --m-tint: var(--indigo-tint);    --m-on: var(--indigo-on);    --m-stroke: var(--indigo-stroke); }
+.c-grape     { --m-solid: var(--grape-solid);     --m-tint: var(--grape-tint);     --m-on: var(--grape-on);     --m-stroke: var(--grape-stroke); }
+.c-bubblegum { --m-solid: var(--bubblegum-solid); --m-tint: var(--bubblegum-tint); --m-on: var(--bubblegum-on); --m-stroke: var(--bubblegum-stroke); }
+.c-caramel   { --m-solid: var(--caramel-solid);   --m-tint: var(--caramel-tint);   --m-on: var(--caramel-on);   --m-stroke: var(--caramel-stroke); }
+.c-slate     { --m-solid: var(--slate-solid);     --m-tint: var(--slate-tint);     --m-on: var(--slate-on);     --m-stroke: var(--slate-stroke); }
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--rounded);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 1rem/1.35 var(--rounded);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, ul, ol {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+button, select {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--blueberry-stroke);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.interactive-tile {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Outer Wall Viewport & Burn-In Motion Reserve ---------- */
+.wall-viewport {
+  width: 100%;
+  height: 100dvh;
+  padding: var(--motion-reserve);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.wall-viewport.allow-scroll {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.wall-stage {
+  width: 100%;
+  height: 100%;
+  padding: var(--body-inset);
+  display: grid;
+  grid-template-rows: var(--masthead-h) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  transform: translate3d(var(--burn-x), var(--burn-y), 0);
+  transition: transform 1.2s ease-in-out;
+}
+
+.wall-viewport.allow-scroll .wall-stage {
+  height: auto;
+  grid-template-rows: auto auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-stage,
+  .wall-stage * {
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Zone A: Masthead ---------- */
+.wall-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--masthead-h);
+  padding-bottom: 10px;
+}
+
+.masthead-left {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.wall-clock-time {
+  font-size: var(--clock-size);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.masthead-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wall-date {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.wall-nameplate {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.masthead-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-chip);
+  background: var(--card);
+  border: 1.5px solid var(--hairline);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.status-badge.is-quiet {
+  padding: 0 12px;
+  background: transparent;
+  border-color: transparent;
+}
+
+.status-badge.is-warning {
+  background: var(--sunflower-tint);
+  border-color: var(--sunflower-stroke);
+  color: var(--ink);
+}
+
+.status-badge.is-offline {
+  background: var(--sunken);
+  border-color: var(--control-stroke);
+  color: var(--ink);
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  flex: none;
+  background: var(--sage-solid);
+  border: 1.5px solid var(--sage-stroke);
+}
+
+.status-badge.is-warning .status-dot {
+  background: var(--sunflower-solid);
+  border-color: var(--sunflower-stroke);
+}
+
+.status-badge.is-offline .status-dot {
+  background: var(--sunken);
+  border: 2px solid var(--control-stroke);
+}
+
+.lock-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-chip);
+  background: var(--sunken);
+  border: 1.5px solid var(--control-stroke);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-chip);
+  background: var(--card);
+  border: 1.5px solid var(--control-stroke);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.icon-btn:active {
+  background: var(--sunken);
+}
+
+.icon-btn[aria-pressed="true"] {
+  background: var(--sunflower-tint);
+  border-color: var(--sunflower-stroke);
+  color: var(--ink);
+}
+
+/* ---------- Main 2-Column Body Grid (62% Schedule / 38% Rail) ---------- */
+.wall-body {
+  display: grid;
+  grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+  gap: var(--col-gap);
+  min-width: 0;
+  min-height: 0;
+}
+
+.zone-schedule,
+.zone-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--col-gap);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ---------- Cards & Surfaces (Two elevations: paper + opaque card) ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  box-shadow: 0 3px 10px var(--shadow);
+  min-width: 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+/* ---------- Zone B: Schedule Hero, Week Strip & Timeline ---------- */
+.hero-card {
+  border-radius: var(--radius-hero);
+  padding: 16px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  min-height: 144px;
+  flex: none;
+}
+
+.hero-accent {
+  width: 6px;
+  border-radius: 999px;
+  flex: none;
+  background: var(--brand);
+}
+
+.hero-accent.is-soon {
+  background: var(--sunflower-stroke);
+}
+
+.hero-accent.is-calm {
+  background: var(--sage-solid);
+}
+
+.hero-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.hero-top-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-chip);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  background: var(--sunken);
+  border: 1.5px solid var(--control-stroke);
+  color: var(--ink);
+}
+
+.eyebrow-pill.is-now {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+
+.eyebrow-pill.is-soon {
+  /* Neon P0 #1: Soon uses sunflower tint + ink + sunflower stroke (never inkSoft in Night!) */
+  background: var(--sunflower-tint);
+  border-color: var(--sunflower-stroke);
+  color: var(--ink);
+}
+
+.hero-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.hero-sub {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 64px;
+  flex: none;
+}
+
+.day-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 48px;
+  min-height: 56px;
+  padding: 6px 4px;
+  border-radius: var(--radius-chip);
+  background: var(--card);
+  border: 1.5px solid var(--control-stroke);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.day-pill[aria-selected="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+
+.day-pill__name {
+  font-size: 0.90625rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.day-pill__num {
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.day-pill__dots {
+  display: inline-flex;
+  gap: 4px;
+  height: 6px;
+  align-items: center;
+}
+
+.day-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--brand-text);
+}
+
+.day-pill[aria-selected="true"] .day-pill__dot {
+  background: var(--on-brand);
+}
+
+.timeline-card {
+  flex: 1 1 0;
+  min-height: 180px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.scroll-pane {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+  overscroll-behavior: contain;
+}
+
+.scroll-cue {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.90625rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.event-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-chip);
+  background: var(--card);
+  border: 1.5px solid var(--hairline);
+  min-height: 58px;
+}
+
+.event-row.is-active {
+  background: var(--sunflower-tint);
+  border-color: var(--sunflower-stroke);
+}
+
+/* Neon P0 #2: Finished / past events use opaque sunken + ink-soft + explicit Done/Past text */
+.event-row.is-past,
+.event-row.is-done {
+  background: var(--sunken);
+  border-color: var(--hairline);
+}
+
+.event-time {
+  min-width: 98px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+  flex: none;
+}
+
+.event-row.is-past .event-time,
+.event-row.is-done .event-time {
+  color: var(--ink-soft);
+}
+
+.event-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-title {
+  font-size: 1.4375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.event-row.is-done .event-title {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.event-row.is-past .event-title {
+  color: var(--ink-soft);
+}
+
+.event-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-chip);
+  font-size: 0.90625rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  border: 1.5px solid var(--control-stroke);
+  background: var(--sunken);
+  flex: none;
+}
+
+.event-row.is-active .event-status {
+  background: var(--card);
+  border-color: var(--sunflower-stroke);
+  color: var(--ink);
+}
+
+.past-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--radius-chip);
+  background: var(--sunken);
+  border: 1.5px solid var(--control-stroke);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.empty-state {
+  padding: 20px 14px;
+  border-radius: var(--radius-chip);
+  background: var(--sunken);
+  border: 1.5px solid var(--hairline);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* ---------- Zone C: Rail (Dinner, Stars & Chores, Notes & Countdowns) ---------- */
+.dinner-card {
+  padding: 14px 18px;
+  min-height: 92px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.dinner-label {
+  font-size: 0.90625rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dinner-title {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.stars-card {
+  flex: 1 1 0;
+  min-height: 220px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.kid-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kid-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  min-width: 48px;
+  padding: 8px 14px;
+  border-radius: var(--radius-chip);
+  background: var(--card);
+  border: 2px solid var(--m-stroke, var(--control-stroke));
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.kid-tab[aria-selected="true"] {
+  background: var(--m-tint, var(--sunflower-tint));
+  border-color: var(--m-stroke, var(--control-stroke));
+  color: var(--ink);
+}
+
+.kid-tab__stars {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--star-text);
+}
+
+.kid-tab[aria-selected="true"] .kid-tab__stars {
+  color: var(--ink);
+}
+
+.kid-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-chip);
+  background: var(--sunken);
+  border: 1.5px solid var(--control-stroke);
+}
+
+.jar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.jar-vessel {
+  width: 40px;
+  height: 44px;
+  border-radius: 10px 10px 14px 14px;
+  background: var(--jar-glass);
+  border: 2px solid var(--star-bevel);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  flex: none;
+}
+
+.jar-fill {
+  background: var(--star);
+  width: 100%;
+}
+
+.jar-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.jar-balance {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--star-text);
+}
+
+.jar-goal {
+  font-size: 0.90625rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.chore-row,
+.step-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: var(--radius-chip);
+  background: var(--card);
+  border: 2px solid var(--m-stroke, var(--control-stroke));
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.step-row {
+  min-height: 52px;
+  padding-left: 18px;
+}
+
+.chore-row.is-done,
+.step-row.is-done {
+  background: var(--sunken);
+  border-color: var(--control-stroke);
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.chore-row.is-readonly,
+.step-row.is-readonly {
+  background: var(--sunken);
+  border-color: var(--control-stroke);
+  color: var(--ink);
+  cursor: default;
+}
+
+.chore-row.is-pending,
+.step-row.is-pending {
+  background: var(--sunflower-tint);
+  border-color: var(--sunflower-stroke);
+  color: var(--ink);
+}
+
+.chore-check-box {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 2px solid var(--m-stroke, var(--control-stroke));
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  font-weight: 900;
+  font-size: 1rem;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.chore-row.is-done .chore-check-box,
+.step-row.is-done .chore-check-box {
+  background: var(--sage-solid);
+  border-color: var(--sage-stroke);
+  color: var(--sage-on);
+}
+
+.chore-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.chore-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.chore-row.is-done .chore-title,
+.step-row.is-done .chore-title {
+  text-decoration: line-through;
+}
+
+.chore-sub {
+  font-size: 0.90625rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.chore-row.is-pending .chore-sub,
+.step-row.is-pending .chore-sub {
+  color: var(--ink);
+}
+
+.chore-stars {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--star-text);
+  flex: none;
+}
+
+.routine-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-chip);
+  background: var(--sunken);
+  border: 1.5px solid var(--hairline);
+}
+
+.routine-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.celebration-banner {
+  padding: 12px 14px;
+  border-radius: var(--radius-chip);
+  background: var(--sage-tint);
+  border: 2px solid var(--sage-stroke);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.reward-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 8px 14px;
+  border-radius: var(--radius-chip);
+  background: var(--card);
+  border: 1.5px solid var(--control-stroke);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  min-width: 52px;
+  padding: 10px 20px;
+  border-radius: var(--radius-chip);
+  background: var(--brand);
+  border: 2px solid var(--brand);
+  color: var(--on-brand);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary-btn:disabled,
+.secondary-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rail-footer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 12px;
+  min-height: 108px;
+  flex: none;
+}
+
+.note-card,
+.countdown-card {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-kicker {
+  font-size: 0.90625rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.note-text {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.countdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.countdown-ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-chip);
+  background: var(--sunken);
+  border: 1.5px solid var(--hairline);
+}
+
+.countdown-days {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--brand-text);
+  flex: none;
+}
+
+/* ---------- Full-Screen States: Pairing, Removed, Shield, Expired, Unavailable, Nightstand ---------- */
+.center-shell {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.center-card {
+  width: 100%;
+  max-width: 640px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pair-code {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  text-align: center;
+  padding: 20px 16px;
+  border-radius: var(--radius-card);
+  background: var(--sunken);
+  border: 2px solid var(--control-stroke);
+  color: var(--ink);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.kiosk-guide {
+  padding: 14px 16px;
+  border-radius: var(--radius-chip);
+  background: var(--sunken);
+  border: 1.5px solid var(--hairline);
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.kiosk-guide summary {
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}
+
+.kiosk-guide p,
+.kiosk-guide code {
+  font-size: 0.90625rem;
+  line-height: 1.45;
+}
+
+.kiosk-guide code {
+  display: block;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  overflow-x: auto;
+}
+
+/* Nightstand overlay */
+.nightstand-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 32px;
+  text-align: center;
+}
+
+.nightstand-clock {
+  font-size: clamp(4.5rem, 14vw, 7.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.nightstand-tomorrow {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  max-width: 560px;
+}
+
+/* Demo bar */
+.demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-chip);
+  background: var(--sunflower-tint);
+  border: 1.5px solid var(--sunflower-stroke);
+  color: var(--ink);
+  font-size: 0.90625rem;
+  font-weight: 800;
+}
+
+.demo-bar select {
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1.5px solid var(--control-stroke);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.notice-banner {
+  padding: 10px 14px;
+  border-radius: var(--radius-chip);
+  background: var(--sunflower-tint);
+  border: 1.5px solid var(--sunflower-stroke);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+/* ---------- Responsive §6 Breakpoints ---------- */
+@media (min-width: 1440px) and (min-height: 700px) {
+  :root {
+    --masthead-h: 96px;
+    --clock-size: 84px;
+  }
+}
+
+/* Portrait or width < 980px (regular portrait >= 740x700) */
+@media (max-width: 979px) and (min-width: 740px) and (min-height: 700px) {
+  :root {
+    --masthead-h: 88px;
+    --clock-size: 64px;
+  }
+  .wall-viewport {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  .wall-stage {
+    height: auto;
+    grid-template-rows: auto auto;
+  }
+  .wall-body {
+    grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  }
+}
+
+/* Compact: width < 740px or height < 700px (phones, split view) */
+@media (max-width: 739px), (max-height: 699px) {
+  :root {
+    --body-inset: 16px;
+    --masthead-h: auto;
+    --clock-size: 48px;
+  }
+  .wall-viewport {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  .wall-stage {
+    height: auto;
+    grid-template-rows: auto auto;
+  }
+  .wall-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .timeline-card,
+  .stars-card {
+    overflow: visible;
+  }
+  .scroll-pane {
+    overflow: visible;
+  }
+}
+
+/* Explicit accessibility reflow mode */
+.wall-viewport.is-reflow {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.wall-viewport.is-reflow .wall-stage {
+  height: auto;
+  grid-template-rows: auto auto;
+}
+
+.wall-viewport.is-reflow .wall-clock-time {
+  font-size: min(var(--clock-size), 72px);
+}
+
+.wall-viewport.is-reflow .wall-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+</style>
+</head>
+<body>
+<div id="wall-root" class="wall-viewport" data-testid="wall.root"></div>
+<div id="wall-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<script>
+(function (global) {
+  'use strict';
+
+  /* ============================================================================
+   * 1. Pinned Configuration & Constants (Never inferred from URL / query / hash)
+   * ============================================================================ */
+  const CONFIG = Object.freeze({
+    supabaseUrl: 'https://dnxgswtojawknnbllilr.supabase.co',
+    anonKey: 'sb_publishable_USnxyW1xBWyF-4s2G40gtw_iwhB6DMX',
+    dedicatedSetupUrl: 'https://doorhook.app/wall',
+    sharedDemoHosts: Object.freeze(['gabevaldiviajr.github.io']),
+    storagePrefix: 'doorhook.wall.v23.',
+    tokenKey: 'doorhook.wall.v23.token',
+    cacheKey: 'doorhook.wall.v23.cache',
+    outboxKey: 'doorhook.wall.v23.outbox',
+    lockName: 'doorhook.wall.v23.owner',
+    channelName: 'doorhook.wall.v23',
+    maxPayloadBytes: 524288,
+    maxOutboxEntries: 32,
+    fetchTimeoutMs: 15000,
+    heartbeatIntervalMs: 25000,
+    ackTimeoutMs: 10000,
+    revalidateIntervalMs: 60000,
+    idleResetMs: 75000,
+    nightstandWakeMs: 120000,
+    burnInIntervalMs: 300000,
+    staleBannerMs: 300000
+  });
+
+  const BURN_IN_OFFSETS = Object.freeze([
+    Object.freeze([0, 0]),
+    Object.freeze([4, 0]),
+    Object.freeze([6, 3]),
+    Object.freeze([4, 4]),
+    Object.freeze([0, 4]),
+    Object.freeze([-4, 4]),
+    Object.freeze([-6, 2]),
+    Object.freeze([-4, 0])
+  ]);
+
+  const MEMBER_COLORS = Object.freeze([
+    'coral', 'blueberry', 'sage', 'grape', 'tangerine', 'teal',
+    'crimson', 'indigo', 'mint', 'bubblegum', 'caramel', 'sunflower', 'slate'
+  ]);
+
+  const ALLOWED_ACTIONS = new Set(['check', 'step', 'goal', 'request']);
+  const ALLOWED_SLOTS = new Set(['morning', 'afterSchool', 'bedtime']);
+  const UUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+  const TOKEN_RE = /^wd23_[0-9a-f]{64}$/;
+  const PAIR_CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
+  const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+  const ISO_INSTANT_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/;
+  const FORBIDDEN_TEXT_RE = /(HUB-[A-Z0-9]{6}|https?:\/\/|doorhook:\/\/|wd23_|wp23_|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/i;
+
+  /* ============================================================================
+   * 2. Frozen §8 Bilingual Copy Dictionary (EN / ES verbatim parity)
+   * ============================================================================ */
+  const COPY = Object.freeze({
+    en: Object.freeze({
+      wallBoard: 'Wall Board',
+      wallDisplay: 'Wall Display',
+      wallDisplays: 'Wall Displays',
+      tagline: 'A shared screen for the kitchen or front door',
+      openOnThisDevice: 'Open Wall Board on this device',
+      startAsWallBoard: 'Start as Wall Board',
+      addDisplay: 'Add a display',
+      setupOpenSource: 'Set up an open-source touchscreen',
+      needsSupabase: 'Pairing needs a home connected to Supabase.',
+      pairDisplay: 'Pair this display',
+      pairInstructions: 'On a parent’s phone, open Doorhook, go to Settings → Wall Board and enter this code.',
+      enterCodePrompt: 'Enter the code shown on the display',
+      codeExpired: 'That code expired. Get a new code.',
+      waitingApproval: 'Waiting for approval…',
+      displayName: 'Display name',
+      frontDoor: 'Front door',
+      familyNameOnScreen: 'Family name on screen',
+      showOnDisplay: 'Show on this display',
+      anyoneNearby: 'Anyone nearby can see what you choose.',
+      kidsCanCheckChores: 'Kids can check off chores here',
+      anyoneCanChooseChild: 'Anyone here can choose a child’s name.',
+      chooseGoal: 'Choose a goal',
+      askForReward: 'Ask for a reward',
+      approveDisplay: 'Approve display',
+      rename: 'Rename',
+      save: 'Save',
+      pending: 'Pending',
+      active: 'Active',
+      expired: 'Expired',
+      removed: 'Removed',
+      lastSeenMin: (n) => `Last seen ${n} min ago`,
+      neverConnected: 'Never connected',
+      removeDisplay: 'Remove display',
+      revokeWarning: 'Access ends now. An offline display may keep showing plans for up to 15 minutes.',
+      removedNotice: 'This display was removed. Ask a parent to pair it again.',
+      guidedAccess: 'Use Guided Access to keep this device in Doorhook.',
+      locked: 'Locked',
+      grownUpsOnly: 'Grown-ups only',
+      exit: 'Exit',
+      grownUpUnlock: 'Grown-up unlock',
+      askGrownUpUnlock: 'Ask a grown-up to unlock',
+      enterWallPin: 'Enter the Wall PIN',
+      wrongPin: 'That’s not it. Try again.',
+      cancel: 'Cancel',
+      tryAgain: 'Try again',
+      more: 'More',
+      today: 'Today',
+      tomorrow: 'Tomorrow',
+      now: 'Now',
+      nextUp: 'Next up',
+      inMin: (n) => `In ${n} min`,
+      allDay: 'All day',
+      readyForTomorrow: 'Ready for tomorrow',
+      nothingPlannedToday: 'Nothing planned for today',
+      done: 'Done',
+      past: 'Past',
+      earlierEvents: (n) => `${n} earlier events`,
+      tonightsDinner: 'Tonight’s dinner',
+      familyNotes: 'Family notes',
+      countdowns: 'Countdowns',
+      starsAndChores: 'Stars & chores',
+      starJar: 'Star jar',
+      whosHere: 'Who’s here?',
+      notYou: 'Not you?',
+      morning: 'Morning',
+      afterSchool: 'After school',
+      bedtime: 'Bedtime',
+      starsCount: (n) => (n === 1 ? '1 star' : `${n} stars`),
+      askForIt: 'Ask for it',
+      askGrownUpCheck: 'Ask a grown-up to check this off',
+      allDoneToday: 'All done for today!',
+      waitingToSync: 'Waiting to sync',
+      saved: 'Saved',
+      couldNotSave: 'Couldn’t save that. Try again.',
+      thisChanged: 'This changed. Check it again.',
+      connected: 'Connected',
+      reconnecting: 'Reconnecting…',
+      offlineUpdated: (t) => `Offline · Updated ${t}`,
+      connectToRefresh: 'Connect to refresh the board.',
+      plansUnavailable: 'Plans are unavailable. Try again.',
+      storageUnavailable: 'Storage unavailable. Pair again after restart.',
+      autoNightMode: 'Auto Night Mode',
+      starts: 'Starts',
+      ends: 'Ends',
+      nightstandClock: 'Nightstand clock',
+      tapToView: 'Tap to view Wall Board',
+      offlineDemo: 'Offline demo',
+      resetDemo: 'Reset demo',
+      shieldTitle: 'Wall Board is open in another tab.',
+      shieldHint: 'Close the other tab or continue there so only one screen syncs at a time.',
+      unisolatedOriginNote: 'This preview host is for setup and offline demo only. For a live paired display, open Doorhook Wall Board on a dedicated HTTPS origin.',
+      openDedicatedOrigin: 'Open dedicated Wall Display',
+      kioskGuideTitle: 'Dedicated kiosk setup (Raspberry Pi / Linux & Android)',
+      daysLeft: (n) => (n === 0 ? 'Today' : n === 1 ? '1 day' : `${n} days`),
+      eventsCount: (n) => (n === 0 ? 'No events' : n === 1 ? '1 event' : `${n} events`),
+      requested: 'Requested',
+      ready: 'Ready',
+      otherTimes: 'Other times',
+      moreKids: 'More children',
+      exitDemo: 'Pairing setup',
+      themeLight: 'Light',
+      themeDark: 'Dark',
+      themeNight: 'Night',
+      scrollMore: 'Scroll for more'
+    }),
+    es: Object.freeze({
+      wallBoard: 'Pizarrón de pared',
+      wallDisplay: 'Pantalla de pared',
+      wallDisplays: 'Pantallas de pared',
+      tagline: 'Una pantalla para todos en la cocina o la entrada',
+      openOnThisDevice: 'Abrir el pizarrón en este dispositivo',
+      startAsWallBoard: 'Abrir siempre como pizarrón',
+      addDisplay: 'Agregar una pantalla',
+      setupOpenSource: 'Configurar una pantalla táctil de código abierto',
+      needsSupabase: 'Para vincular una pantalla, conecta tu hogar a Supabase.',
+      pairDisplay: 'Vincular esta pantalla',
+      pairInstructions: 'En el teléfono de mamá o papá, abre Doorhook, entra en Ajustes → Pizarrón de pared y escribe este código.',
+      enterCodePrompt: 'Escribe el código que aparece en la pantalla',
+      codeExpired: 'Ese código venció. Pide otro código.',
+      waitingApproval: 'Esperando aprobación…',
+      displayName: 'Nombre de la pantalla',
+      frontDoor: 'Entrada',
+      familyNameOnScreen: 'Nombre de la familia en pantalla',
+      showOnDisplay: 'Mostrar en esta pantalla',
+      anyoneNearby: 'Cualquier persona que esté cerca podrá ver lo que elijas.',
+      kidsCanCheckChores: 'Los niños pueden marcar quehaceres aquí',
+      anyoneCanChooseChild: 'Cualquiera puede elegir el nombre de un niño aquí.',
+      chooseGoal: 'Elegir una meta',
+      askForReward: 'Pedir un premio',
+      approveDisplay: 'Aprobar pantalla',
+      rename: 'Cambiar nombre',
+      save: 'Guardar',
+      pending: 'Pendiente',
+      active: 'Activa',
+      expired: 'Vencida',
+      removed: 'Desvinculada',
+      lastSeenMin: (n) => `Vista hace ${n} min`,
+      neverConnected: 'Aún no se ha conectado',
+      removeDisplay: 'Quitar pantalla',
+      revokeWarning: 'El acceso termina ahora. Si la pantalla está sin conexión, los planes podrían verse hasta 15 minutos más.',
+      removedNotice: 'Esta pantalla se desvinculó. Pídele a mamá o papá que la vincule otra vez.',
+      guidedAccess: 'Usa Acceso guiado para mantener este dispositivo en Doorhook.',
+      locked: 'Bloqueado',
+      grownUpsOnly: 'Solo adultos',
+      exit: 'Salir',
+      grownUpUnlock: 'Desbloqueo para adultos',
+      askGrownUpUnlock: 'Pídele a un adulto que lo desbloquee',
+      enterWallPin: 'Escribe el PIN del pizarrón',
+      wrongPin: 'Ese no es. Inténtalo de nuevo.',
+      cancel: 'Cancelar',
+      tryAgain: 'Intentar de nuevo',
+      more: 'Más',
+      today: 'Hoy',
+      tomorrow: 'Mañana',
+      now: 'Ahora',
+      nextUp: 'Lo que sigue',
+      inMin: (n) => `En ${n} min`,
+      allDay: 'Todo el día',
+      readyForTomorrow: 'Listos para mañana',
+      nothingPlannedToday: 'No hay planes para hoy',
+      done: 'Hecho',
+      past: 'Ya pasó',
+      earlierEvents: (n) => `${n} eventos anteriores`,
+      tonightsDinner: 'La cena de hoy',
+      familyNotes: 'Notas familiares',
+      countdowns: 'Cuentas regresivas',
+      starsAndChores: 'Estrellas y quehaceres',
+      starJar: 'Frasco de estrellas',
+      whosHere: '¿Quién eres?',
+      notYou: '¿No eres tú?',
+      morning: 'Mañana',
+      afterSchool: 'Después de clases',
+      bedtime: 'Hora de dormir',
+      starsCount: (n) => (n === 1 ? '1 estrella' : `${n} estrellas`),
+      askForIt: 'Pedirlo',
+      askGrownUpCheck: 'Pídele a un adulto que lo marque',
+      allDoneToday: '¡Todo listo por hoy!',
+      waitingToSync: 'Esperando sincronización',
+      saved: 'Guardado',
+      couldNotSave: 'No se pudo guardar. Inténtalo de nuevo.',
+      thisChanged: 'Esto cambió. Revísalo de nuevo.',
+      connected: 'Conectado',
+      reconnecting: 'Reconectando…',
+      offlineUpdated: (t) => `Sin conexión · Actualizado a las ${t}`,
+      connectToRefresh: 'Conéctate para actualizar el pizarrón.',
+      plansUnavailable: 'Los planes no están disponibles. Inténtalo de nuevo.',
+      storageUnavailable: 'No hay almacenamiento disponible. Vuelve a vincular la pantalla al reiniciar.',
+      autoNightMode: 'Modo nocturno automático',
+      starts: 'Inicio',
+      ends: 'Fin',
+      nightstandClock: 'Reloj de noche',
+      tapToView: 'Toca para ver el pizarrón',
+      offlineDemo: 'Demo sin conexión',
+      resetDemo: 'Reiniciar demo',
+      shieldTitle: 'El pizarrón ya está abierto en otra pestaña.',
+      shieldHint: 'Cierra la otra pestaña o úsalo allí para que solo una pantalla sincronice a la vez.',
+      unisolatedOriginNote: 'Este sitio compartido es solo para configuración y demo sin conexión. Para una pantalla vinculada real, abre el pizarrón en un dominio HTTPS dedicado.',
+      openDedicatedOrigin: 'Abrir pantalla dedicada',
+      kioskGuideTitle: 'Configuración de quiosco (Raspberry Pi / Linux y Android)',
+      daysLeft: (n) => (n === 0 ? 'Hoy' : n === 1 ? '1 día' : `${n} días`),
+      eventsCount: (n) => (n === 0 ? 'Sin eventos' : n === 1 ? '1 evento' : `${n} eventos`),
+      requested: 'Pedido',
+      ready: 'Listo',
+      otherTimes: 'Otros horarios',
+      moreKids: 'Más niños',
+      exitDemo: 'Configurar vinculación',
+      themeLight: 'Claro',
+      themeDark: 'Oscuro',
+      themeNight: 'Nocturno',
+      scrollMore: 'Desliza para ver más'
+    })
+  });
+
+  /* ============================================================================
+   * 3. Deterministic Offline v23 Demo Fixture (§7 frozen at 2026-12-28 LA)
+   * ============================================================================ */
+  const DEMO_FIXTURE_JSON = `{
+    "schema": 23,
+    "nameplate": "The Rivera Family",
+    "policy": "1",
+    "nightStart": 1260,
+    "nightEnd": 390,
+    "nightstand": true,
+    "zone": "America/Los_Angeles",
+    "day": "2026-12-28",
+    "language": "en",
+    "actions": ["check", "step", "goal", "request"],
+    "events": [
+      {
+        "key": "11111111-1111-4111-8111-111111111101@2026-12-28",
+        "title": "Winter Break Camp",
+        "start": "2026-12-28T08:00:00Z",
+        "end": "2026-12-29T08:00:00Z",
+        "allDay": true,
+        "done": false
+      },
+      {
+        "key": "11111111-1111-4111-8111-111111111102@2026-12-28",
+        "title": "Walk the dog",
+        "start": "2026-12-28T15:00:00Z",
+        "end": "2026-12-28T15:30:00Z",
+        "allDay": false,
+        "done": true
+      },
+      {
+        "key": "11111111-1111-4111-8111-111111111103@2026-12-28",
+        "title": "Library story hour",
+        "start": "2026-12-28T16:00:00Z",
+        "end": "2026-12-28T17:00:00Z",
+        "allDay": false,
+        "done": false
+      },
+      {
+        "key": "11111111-1111-4111-8111-111111111104@2026-12-28",
+        "title": "Piano lesson",
+        "start": "2026-12-29T01:45:00Z",
+        "end": "2026-12-29T02:30:00Z",
+        "allDay": false,
+        "done": false
+      },
+      {
+        "key": "11111111-1111-4111-8111-111111111105@2026-12-28",
+        "title": "Cousins sleepover",
+        "start": "2026-12-29T04:30:00Z",
+        "end": "2026-12-29T16:00:00Z",
+        "allDay": false,
+        "done": false
+      },
+      {
+        "key": "11111111-1111-4111-8111-111111111106@2026-12-29",
+        "title": "Soccer practice",
+        "start": "2026-12-29T17:00:00Z",
+        "end": "2026-12-29T18:15:00Z",
+        "allDay": false,
+        "done": false
+      },
+      {
+        "key": "11111111-1111-4111-8111-111111111107@2026-12-30",
+        "title": "Dentist checkup",
+        "start": "2026-12-30T18:30:00Z",
+        "end": "2026-12-30T19:15:00Z",
+        "allDay": false,
+        "done": false
+      }
+    ],
+    "dinners": [
+      { "day": "2026-12-28", "title": "Chicken noodle soup and warm bread" }
+    ],
+    "countdowns": [
+      { "day": "2027-01-01", "title": "New Year’s Day pancakes" },
+      { "day": "2027-01-09", "title": "Maya’s 9th birthday" },
+      { "day": "2027-01-18", "title": "Mountain cabin weekend" }
+    ],
+    "notes": [
+      { "text": "Raincoats are by the front bench. Library books due Wednesday." }
+    ],
+    "kids": [
+      {
+        "id": "22222222-2222-4222-8222-222222222201",
+        "name": "Maya",
+        "stars": 14,
+        "goal": "44444444-4444-4444-8444-444444444401",
+        "goalPrior": "55555555-5555-4555-8555-555555555501",
+        "work": [
+          {
+            "kind": "routine",
+            "id": "33333333-3333-4333-8333-333333333301",
+            "slot": "morning",
+            "title": "Morning ready",
+            "amount": 3,
+            "version": "66666666-6666-4666-8666-666666666601",
+            "done": false,
+            "canCheck": true,
+            "steps": [
+              { "id": "77777777-7777-4777-8777-777777777701", "title": "Brush teeth", "checked": false },
+              { "id": "77777777-7777-4777-8777-777777777702", "title": "Pack backpack", "checked": false }
+            ]
+          },
+          {
+            "kind": "chore",
+            "id": "33333333-3333-4333-8333-333333333302",
+            "slot": "afterSchool",
+            "title": "Unload lunchbox",
+            "amount": 2,
+            "version": "66666666-6666-4666-8666-666666666602",
+            "done": false,
+            "canCheck": true,
+            "steps": []
+          },
+          {
+            "kind": "chore",
+            "id": "33333333-3333-4333-8333-333333333303",
+            "slot": "bedtime",
+            "title": "Read 15 minutes",
+            "amount": 2,
+            "version": "66666666-6666-4666-8666-666666666603",
+            "done": false,
+            "canCheck": false,
+            "steps": []
+          }
+        ],
+        "rewards": [
+          {
+            "id": "44444444-4444-4444-8444-444444444401",
+            "title": "Family movie night pick",
+            "cost": 12,
+            "version": "88888888-8888-4888-8888-888888888801"
+          },
+          {
+            "id": "44444444-4444-4444-8444-444444444402",
+            "title": "Ice cream parlor trip",
+            "cost": 15,
+            "version": "88888888-8888-4888-8888-888888888802",
+            "state": "pending"
+          }
+        ]
+      },
+      {
+        "id": "22222222-2222-4222-8222-222222222202",
+        "name": "Leo",
+        "stars": 8,
+        "goal": "44444444-4444-4444-8444-444444444401",
+        "work": [
+          {
+            "kind": "chore",
+            "id": "33333333-3333-4333-8333-333333333304",
+            "slot": "morning",
+            "title": "Feed the fish",
+            "amount": 1,
+            "version": "66666666-6666-4666-8666-666666666604",
+            "done": true,
+            "canCheck": false,
+            "steps": []
+          },
+          {
+            "kind": "chore",
+            "id": "33333333-3333-4333-8333-333333333305",
+            "slot": "afterSchool",
+            "title": "Put shoes on rack",
+            "amount": 2,
+            "version": "66666666-6666-4666-8666-666666666605",
+            "done": false,
+            "canCheck": true,
+            "steps": []
+          }
+        ],
+        "rewards": [
+          {
+            "id": "44444444-4444-4444-8444-444444444401",
+            "title": "Family movie night pick",
+            "cost": 12,
+            "version": "88888888-8888-4888-8888-888888888801"
+          }
+        ]
+      }
+    ]
+  }`;
+
+  const DEMO_CLOCKS = Object.freeze({
+    '07:45': '2026-12-28T15:45:00Z',
+    '17:30': '2026-12-29T01:30:00Z',
+    '20:00': '2026-12-29T04:00:00Z',
+    '21:00': '2026-12-29T05:00:00Z',
+    '06:30': '2026-12-28T14:30:00Z'
+  });
+
+  function buildDemoVariant(variant) {
+    const base = JSON.parse(DEMO_FIXTURE_JSON);
+    if (variant === 'empty') {
+      base.events = [];
+      base.dinners = [];
+      base.notes = [];
+      base.countdowns = [];
+      base.kids = [];
+      return base;
+    }
+    if (variant === '16-kids') {
+      const names = [
+        'Maya', 'Leo', 'Sofia', 'Mateo', 'Nora', 'Liam', 'Elena', 'Lucas',
+        'Aria', 'Owen', 'Camila', 'Ezra', 'Chloe', 'Gael', 'Mila', 'Hugo'
+      ];
+      base.kids = names.map((name, i) => ({
+        id: `22222222-2222-4222-8222-2222222222${String(i + 1).padStart(2, '0')}`,
+        name,
+        stars: (i + 3) * 2,
+        work: [
+          {
+            kind: 'chore',
+            id: `33333333-3333-4333-8333-3333333333${String(i + 10).padStart(2, '0')}`,
+            slot: 'morning',
+            title: `Tidy shelf ${i + 1}`,
+            amount: 2,
+            version: `66666666-6666-4666-8666-6666666666${String(i + 10).padStart(2, '0')}`,
+            done: false,
+            canCheck: true,
+            steps: []
+          }
+        ],
+        rewards: []
+      }));
+      return base;
+    }
+    if (variant === 'long-es') {
+      base.language = 'es';
+      base.nameplate = 'Familia Valdivia-Castellanos';
+      base.dinners = [{ day: '2026-12-28', title: 'Caldo de pollo con verduras frescas y tortillas calientitas' }];
+      base.notes = [{ text: 'Recuerden llevar los impermeables azules y devolver los libros prestados de la biblioteca municipal antes del miércoles por la tarde.' }];
+      base.events[2].title = 'Hora de cuentos bilingües en la biblioteca del vecindario';
+      base.kids[0].work[0].title = 'Rutina completa antes de salir a la escuela';
+      base.kids[0].work[1].title = 'Vaciar la lonchera y lavar el termo de agua';
+      return base;
+    }
+    if (variant === '12-events') {
+      base.events = [];
+      for (let i = 0; i < 12; i++) {
+        const startHourUtc = 14 + i;
+        const dayOffset = startHourUtc >= 24 ? 29 : 28;
+        const hh = String(startHourUtc % 24).padStart(2, '0');
+        const endHourUtc = startHourUtc + 1;
+        const endDay = endHourUtc >= 24 ? 29 : 28;
+        const eh = String(endHourUtc % 24).padStart(2, '0');
+        base.events.push({
+          key: `11111111-1111-4111-8111-1111111112${String(i).padStart(2, '0')}@2026-12-28`,
+          title: `Family activity ${i + 1}`,
+          start: `2026-12-${dayOffset}T${hh}:00:00Z`,
+          end: `2026-12-${endDay}T${eh}:00:00Z`,
+          allDay: false,
+          done: i < 2
+        });
+      }
+      return base;
+    }
+    return base;
+  }
+
+  /* ============================================================================
+   * 4. Strict Recursive Schema & Allow-List Validator (§3 & §5)
+   * ============================================================================ */
+  function isPlainObject(v) {
+    return typeof v === 'object' && v !== null && !Array.isArray(v);
+  }
+
+  function hasOnlyKeys(obj, allowed) {
+    if (!isPlainObject(obj)) return false;
+    for (const k of Object.keys(obj)) {
+      if (!allowed.has(k)) return false;
+    }
+    return true;
+  }
+
+  function isValidIanaZone(zone) {
+    if (typeof zone !== 'string' || zone.length === 0 || zone.length > 64) return false;
+    try {
+      new Intl.DateTimeFormat('en-US', { timeZone: zone }).format(new Date(0));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function isValidIsoInstant(s) {
+    if (typeof s !== 'string' || !ISO_INSTANT_RE.test(s)) return false;
+    const ms = Date.parse(s);
+    return Number.isFinite(ms);
+  }
+
+  function isSafeString(s, maxLen) {
+    if (typeof s !== 'string' || s.length > maxLen) return false;
+    if (FORBIDDEN_TEXT_RE.test(s)) return false;
+    return true;
+  }
+
+  const FETCH_KEYS = new Set(['status', 'cursor', 'serverTime', 'validUntil', 'wake', 'display', 'payload']);
+  const PAYLOAD_KEYS = new Set([
+    'schema', 'nameplate', 'policy', 'nightStart', 'nightEnd', 'nightstand',
+    'zone', 'day', 'language', 'actions', 'events', 'dinners', 'countdowns', 'notes', 'kids'
+  ]);
+  const EVENT_KEYS = new Set(['key', 'title', 'start', 'end', 'allDay', 'done']);
+  const DATED_KEYS = new Set(['day', 'title']);
+  const NOTE_KEYS = new Set(['text']);
+  const KID_KEYS = new Set(['id', 'name', 'stars', 'work', 'rewards', 'goal', 'goalPrior']);
+  const WORK_KEYS = new Set(['kind', 'id', 'slot', 'title', 'amount', 'version', 'prior', 'done', 'steps', 'canCheck']);
+  const STEP_KEYS = new Set(['id', 'title', 'checked']);
+  const REWARD_KEYS = new Set(['id', 'title', 'cost', 'version', 'state']);
+
+  function validateProjection(payload) {
+    if (!hasOnlyKeys(payload, PAYLOAD_KEYS)) return { ok: false, reason: 'unexpected_payload_keys' };
+    if (payload.schema !== 23) return { ok: false, reason: 'unsupported_schema' };
+    if (!isSafeString(payload.nameplate, 48)) return { ok: false, reason: 'bad_nameplate' };
+    if (typeof payload.policy !== 'string' || !/^\d+$/.test(payload.policy)) return { ok: false, reason: 'bad_policy' };
+    if (!Number.isInteger(payload.nightStart) || payload.nightStart < 0 || payload.nightStart > 1439) return { ok: false, reason: 'bad_night_start' };
+    if (!Number.isInteger(payload.nightEnd) || payload.nightEnd < 0 || payload.nightEnd > 1439) return { ok: false, reason: 'bad_night_end' };
+    if (typeof payload.nightstand !== 'boolean') return { ok: false, reason: 'bad_nightstand' };
+    if (!isValidIanaZone(payload.zone)) return { ok: false, reason: 'bad_zone' };
+    if (typeof payload.day !== 'string' || !DAY_RE.test(payload.day)) return { ok: false, reason: 'bad_day' };
+    if (payload.language !== 'en' && payload.language !== 'es') return { ok: false, reason: 'bad_language' };
+    if (!Array.isArray(payload.actions) || payload.actions.length > 4) return { ok: false, reason: 'bad_actions' };
+    const seenActions = new Set();
+    for (const a of payload.actions) {
+      if (typeof a !== 'string' || !ALLOWED_ACTIONS.has(a) || seenActions.has(a)) return { ok: false, reason: 'bad_action_item' };
+      seenActions.add(a);
+    }
+
+    if (!Array.isArray(payload.events) || payload.events.length > 512) return { ok: false, reason: 'bad_events' };
+    const seenEvents = new Set();
+    for (const ev of payload.events) {
+      if (!hasOnlyKeys(ev, EVENT_KEYS)) return { ok: false, reason: 'bad_event_keys' };
+      if (typeof ev.key !== 'string' || ev.key.length === 0 || seenEvents.has(ev.key)) return { ok: false, reason: 'dup_event' };
+      seenEvents.add(ev.key);
+      if (!isSafeString(ev.title, 160)) return { ok: false, reason: 'bad_event_title' };
+      if (!isValidIsoInstant(ev.start) || !isValidIsoInstant(ev.end)) return { ok: false, reason: 'bad_event_time' };
+      if (Date.parse(ev.end) <= Date.parse(ev.start)) return { ok: false, reason: 'bad_event_interval' };
+      if (typeof ev.allDay !== 'boolean' || typeof ev.done !== 'boolean') return { ok: false, reason: 'bad_event_flags' };
+    }
+
+    if (!Array.isArray(payload.dinners)) return { ok: false, reason: 'bad_dinners' };
+    for (const d of payload.dinners) {
+      if (!hasOnlyKeys(d, DATED_KEYS)) return { ok: false, reason: 'bad_dinner_keys' };
+      if (typeof d.day !== 'string' || !DAY_RE.test(d.day) || !isSafeString(d.title, 120)) return { ok: false, reason: 'bad_dinner' };
+    }
+
+    if (!Array.isArray(payload.countdowns)) return { ok: false, reason: 'bad_countdowns' };
+    for (const cd of payload.countdowns) {
+      if (!hasOnlyKeys(cd, DATED_KEYS)) return { ok: false, reason: 'bad_countdown_keys' };
+      if (typeof cd.day !== 'string' || !DAY_RE.test(cd.day) || !isSafeString(cd.title, 120)) return { ok: false, reason: 'bad_countdown' };
+    }
+
+    if (!Array.isArray(payload.notes)) return { ok: false, reason: 'bad_notes' };
+    for (const n of payload.notes) {
+      if (!hasOnlyKeys(n, NOTE_KEYS) || !isSafeString(n.text, 400)) return { ok: false, reason: 'bad_note' };
+    }
+
+    if (!Array.isArray(payload.kids) || payload.kids.length > 16) return { ok: false, reason: 'bad_kids' };
+    const seenKids = new Set();
+    for (const kid of payload.kids) {
+      if (!hasOnlyKeys(kid, KID_KEYS)) return { ok: false, reason: 'bad_kid_keys' };
+      if (typeof kid.id !== 'string' || !UUID_RE.test(kid.id)) return { ok: false, reason: 'bad_kid_id' };
+      const kidUpper = kid.id.toUpperCase();
+      if (seenKids.has(kidUpper)) return { ok: false, reason: 'dup_kid' };
+      seenKids.add(kidUpper);
+      if (!isSafeString(kid.name, 32) || !Number.isInteger(kid.stars)) return { ok: false, reason: 'bad_kid_fields' };
+      if (kid.goal !== undefined && kid.goal !== null && (typeof kid.goal !== 'string' || !UUID_RE.test(kid.goal))) return { ok: false, reason: 'bad_goal' };
+      if (kid.goalPrior !== undefined && kid.goalPrior !== null && (typeof kid.goalPrior !== 'string' || !UUID_RE.test(kid.goalPrior))) return { ok: false, reason: 'bad_goal_prior' };
+      if (!Array.isArray(kid.work) || !Array.isArray(kid.rewards)) return { ok: false, reason: 'bad_kid_lists' };
+
+      const seenWork = new Set();
+      for (const w of kid.work) {
+        if (!hasOnlyKeys(w, WORK_KEYS)) return { ok: false, reason: 'bad_work_keys' };
+        if (w.kind !== 'chore' && w.kind !== 'routine') return { ok: false, reason: 'bad_work_kind' };
+        if (typeof w.id !== 'string' || !UUID_RE.test(w.id) || seenWork.has(w.id.toUpperCase())) return { ok: false, reason: 'bad_work_id' };
+        seenWork.add(w.id.toUpperCase());
+        if (typeof w.version !== 'string' || !UUID_RE.test(w.version)) return { ok: false, reason: 'bad_work_version' };
+        if (w.prior !== undefined && w.prior !== null && (typeof w.prior !== 'string' || !UUID_RE.test(w.prior))) return { ok: false, reason: 'bad_work_prior' };
+        if (w.slot !== undefined && w.slot !== null && !ALLOWED_SLOTS.has(w.slot)) return { ok: false, reason: 'bad_work_slot' };
+        if (!isSafeString(w.title, 120) || !Number.isInteger(w.amount)) return { ok: false, reason: 'bad_work_fields' };
+        if (typeof w.done !== 'boolean' || typeof w.canCheck !== 'boolean') return { ok: false, reason: 'bad_work_flags' };
+        if (!Array.isArray(w.steps)) return { ok: false, reason: 'bad_steps' };
+        const seenSteps = new Set();
+        for (const st of w.steps) {
+          if (!hasOnlyKeys(st, STEP_KEYS)) return { ok: false, reason: 'bad_step_keys' };
+          if (typeof st.id !== 'string' || !UUID_RE.test(st.id) || seenSteps.has(st.id.toUpperCase())) return { ok: false, reason: 'bad_step_id' };
+          seenSteps.add(st.id.toUpperCase());
+          if (!isSafeString(st.title, 120) || typeof st.checked !== 'boolean') return { ok: false, reason: 'bad_step_fields' };
+        }
+      }
+
+      const seenRewards = new Set();
+      for (const r of kid.rewards) {
+        if (!hasOnlyKeys(r, REWARD_KEYS)) return { ok: false, reason: 'bad_reward_keys' };
+        if (typeof r.id !== 'string' || !UUID_RE.test(r.id) || seenRewards.has(r.id.toUpperCase())) return { ok: false, reason: 'bad_reward_id' };
+        seenRewards.add(r.id.toUpperCase());
+        if (typeof r.version !== 'string' || !UUID_RE.test(r.version)) return { ok: false, reason: 'bad_reward_version' };
+        if (!isSafeString(r.title, 120) || !Number.isInteger(r.cost)) return { ok: false, reason: 'bad_reward_fields' };
+        if (r.state !== undefined && r.state !== null && r.state !== 'pending' && r.state !== 'ready') return { ok: false, reason: 'bad_reward_state' };
+      }
+    }
+
+    const encodedLen = new TextEncoder().encode(JSON.stringify(payload)).length;
+    if (encodedLen > CONFIG.maxPayloadBytes) return { ok: false, reason: 'oversize' };
+    return { ok: true };
+  }
+
+  function validateFetchResponse(res) {
+    if (!hasOnlyKeys(res, FETCH_KEYS)) return { ok: false, reason: 'bad_envelope_keys' };
+    if (res.status === 'revoked' || res.status === 'unavailable') return { ok: true };
+    if (res.status !== 'ok' && res.status !== 'unchanged') return { ok: false, reason: 'bad_status' };
+    if (typeof res.cursor !== 'string' || res.cursor.length === 0) return { ok: false, reason: 'bad_cursor' };
+    if (!isValidIsoInstant(res.serverTime) || !isValidIsoInstant(res.validUntil)) return { ok: false, reason: 'bad_times' };
+    if (Date.parse(res.validUntil) <= Date.parse(res.serverTime)) return { ok: false, reason: 'expired_envelope' };
+    if (typeof res.wake !== 'string' || !UUID_RE.test(res.wake)) return { ok: false, reason: 'bad_wake' };
+    if (typeof res.display !== 'string' || !UUID_RE.test(res.display)) return { ok: false, reason: 'bad_display' };
+    if (res.status === 'unchanged') {
+      if (res.payload !== undefined && res.payload !== null) return { ok: false, reason: 'unexpected_payload' };
+      return { ok: true };
+    }
+    return validateProjection(res.payload);
+  }
+
+  /* ============================================================================
+   * 5. Origin Isolation & Time / Calendar Helpers (§2, §5, §6)
+   * ============================================================================ */
+  function isLiveOriginAllowed(loc) {
+    if (!loc || loc.protocol !== 'https:') return false;
+    const host = (loc.hostname || '').toLowerCase();
+    if (!host) return false;
+    if (host.endsWith('.github.io') || CONFIG.sharedDemoHosts.includes(host)) return false;
+    return true;
+  }
+
+  function isNightMinute(minute, start, end) {
+    if (!Number.isInteger(minute) || !Number.isInteger(start) || !Number.isInteger(end)) return false;
+    if (minute < 0 || minute > 1439 || start < 0 || start > 1439 || end < 0 || end > 1439) return false;
+    if (start === end) return false;
+    return start < end ? (minute >= start && minute < end) : (minute >= start || minute < end);
+  }
+
+  function getHomeParts(ms, zone) {
+    const dtf = new Intl.DateTimeFormat('en-US', {
+      timeZone: zone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23'
+    });
+    const parts = {};
+    for (const p of dtf.formatToParts(new Date(ms))) {
+      parts[p.type] = p.value;
+    }
+    const hour = Number(parts.hour) % 24;
+    const minute = Number(parts.minute);
+    const dayKey = `${parts.year}-${parts.month}-${parts.day}`;
+    return { year: Number(parts.year), month: Number(parts.month), day: Number(parts.day), hour, minute, totalMinutes: hour * 60 + minute, dayKey };
+  }
+
+  function getRoutineSlot(hour) {
+    if (hour >= 5 && hour < 12) return 'morning';
+    if (hour >= 12 && hour < 18) return 'afterSchool';
+    return 'bedtime';
+  }
+
+  function addCivilDays(dayKey, offset) {
+    const [y, m, d] = dayKey.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d + offset));
+    return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+  }
+
+  function civilDayDiff(fromDayKey, toDayKey) {
+    const [y1, m1, d1] = fromDayKey.split('-').map(Number);
+    const [y2, m2, d2] = toDayKey.split('-').map(Number);
+    return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+  }
+
+  function formatClock(ms, zone, lang) {
+    const locale = lang === 'es' ? 'es-MX' : 'en-US';
+    return new Intl.DateTimeFormat(locale, {
+      timeZone: zone,
+      hour: 'numeric',
+      minute: '2-digit'
+    }).format(new Date(ms));
+  }
+
+  function formatFullDate(ms, zone, lang) {
+    const locale = lang === 'es' ? 'es-MX' : 'en-US';
+    return new Intl.DateTimeFormat(locale, {
+      timeZone: zone,
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric'
+    }).format(new Date(ms));
+  }
+
+  function formatShortWeekday(dayKey, lang) {
+    const [y, m, d] = dayKey.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+    const locale = lang === 'es' ? 'es-MX' : 'en-US';
+    return new Intl.DateTimeFormat(locale, { timeZone: 'UTC', weekday: 'short' }).format(dt);
+  }
+
+  function eventOverlapsDay(ev, dayKey, zone) {
+    const startMs = Date.parse(ev.start);
+    const endMs = Date.parse(ev.end);
+    const startDay = getHomeParts(startMs, zone).dayKey;
+    const endDay = getHomeParts(Math.max(startMs, endMs - 1), zone).dayKey;
+    return dayKey >= startDay && dayKey <= endDay;
+  }
+
+  function expandDayBuckets(payload) {
+    const days = [];
+    const sorted = [...payload.events].sort((a, b) => {
+      const diff = Date.parse(a.start) - Date.parse(b.start);
+      return diff !== 0 ? diff : a.key.localeCompare(b.key);
+    });
+    for (let i = 0; i < 7; i++) {
+      const dayKey = addCivilDays(payload.day, i);
+      const events = sorted.filter((ev) => eventOverlapsDay(ev, dayKey, payload.zone));
+      days.push({ index: i, dayKey, dayNum: Number(dayKey.slice(8, 10)), events });
+    }
+    return days;
+  }
+
+  function selectHeroEvent(payload, nowMs) {
+    const buckets = expandDayBuckets(payload);
+    const todayEvents = buckets[0]?.events || [];
+    const tomorrowEvents = buckets[1]?.events || [];
+    const homeNow = getHomeParts(nowMs, payload.zone);
+
+    const unfinished = (ev) => !ev.done;
+    const inProgressTimed = todayEvents.find((ev) => !ev.allDay && unfinished(ev) && Date.parse(ev.start) <= nowMs && Date.parse(ev.end) > nowMs);
+    if (inProgressTimed) return { kind: 'now', event: inProgressTimed };
+
+    const nextTimedToday = todayEvents.find((ev) => !ev.allDay && unfinished(ev) && Date.parse(ev.start) > nowMs);
+    if (nextTimedToday) return { kind: 'next', event: nextTimedToday };
+
+    const remainingAllDay = todayEvents.find((ev) => ev.allDay && unfinished(ev));
+    if (remainingAllDay) return { kind: 'allDay', event: remainingAllDay };
+
+    if (homeNow.hour >= 19) {
+      const tomorrowFirst = tomorrowEvents.find((ev) => unfinished(ev));
+      if (tomorrowFirst) return { kind: 'tomorrow', event: tomorrowFirst };
+    }
+    return { kind: 'clear', event: null };
+  }
+
+  /* ============================================================================
+   * 6. Wall Board Controller (DOM, State Machine, Sync, Lease, Outbox, WakeLock)
+   * ============================================================================ */
+  function createWallController(injectedEnv) {
+    const env = Object.assign({
+      window: global.window || global,
+      document: global.document,
+      localStorage: global.localStorage,
+      fetch: global.fetch ? global.fetch.bind(global) : null,
+      WebSocket: global.WebSocket,
+      navigator: global.navigator || {},
+      location: global.location || { protocol: 'https:', hostname: 'doorhook.app', origin: 'https://doorhook.app' },
+      performance: global.performance || { now: () => Date.now() },
+      now: () => Date.now(),
+      setTimeout: global.setTimeout.bind(global),
+      clearTimeout: global.clearTimeout.bind(global),
+      setInterval: global.setInterval.bind(global),
+      clearInterval: global.clearInterval.bind(global),
+      BroadcastChannel: global.BroadcastChannel,
+      matchMedia: global.matchMedia ? global.matchMedia.bind(global) : () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+      randomUUID: () => (global.crypto && global.crypto.randomUUID ? global.crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+        const r = Math.random() * 16 | 0;
+        return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16).toUpperCase();
+      })).toUpperCase()
+    }, injectedEnv || {});
+
+    const state = {
+      epoch: 1,
+      phase: 'unpaired', // shielded | unpaired | pairing | validating | fresh | offline | expired | removed | unavailable
+      demoMode: false,
+      demoVariant: 'default',
+      demoClockKey: '07:45',
+      demoTheme: 'auto', // auto | light | dark | night
+      prePairLang: (env.navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en',
+      storageUnavailable: false,
+      storageAnnounced: false,
+      token: null,
+      displayId: null,
+      wakeId: null,
+      cursor: null,
+      payload: null,
+      serverOffsetMs: 0,
+      lastValidatedWallMs: null,
+      leaseStartMonoMs: null,
+      leaseDurationMs: 0,
+      offlineSinceMs: null,
+      reconnectingSinceMs: null,
+      socketConnected: false,
+      inFlightPull: false,
+      pullDirty: false,
+      forcedFetchThrottleMs: 0,
+      pairCode: null,
+      pairPollSecret: null, // memory-only, NEVER persisted or written to DOM
+      pairExpiresAtMs: 0,
+      pairIntervalMs: 5000,
+      pairExpired: false,
+      selectedDayIndex: 0,
+      selectedChildId: null,
+      expandedPast: false,
+      expandedGoals: false,
+      expandedOtherSlots: false,
+      expandedMoreKids: false,
+      expandedCountdowns: false,
+      celebrateChildId: null,
+      nightOverride: null, // null | 'night' | 'day'
+      nightOverrideBoundary: null,
+      nightstandAwakeUntilMs: 0,
+      burnInStep: 0,
+      reduceMotion: false,
+      noticeText: null,
+      outbox: [],
+      pendingWorkIds: new Set(),
+      pendingRewardIds: new Set(),
+      bucketCacheKey: null,
+      bucketCacheValue: null
+    };
+
+    let abortController = null;
+    let pollTimer = null;
+    let revalidateTimer = null;
+    let minuteTimer = null;
+    let idleTimer = null;
+    let burnInTimer = null;
+    let leaseTimer = null;
+    let ws = null;
+    let wsHeartbeatTimer = null;
+    let wsAckTimer = null;
+    let wsReconnectTimer = null;
+    let wsBackoffMs = 1000;
+    let wsRefCounter = 1;
+    let wakeSentinel = null;
+    let channel = null;
+    let lockHeld = false;
+    let lockRelease = null;
+    let disposed = false;
+
+    function t() {
+      const lang = state.payload ? state.payload.language : state.prePairLang;
+      return COPY[lang === 'es' ? 'es' : 'en'];
+    }
+
+    function currentLang() {
+      return state.payload ? state.payload.language : state.prePairLang;
+    }
+
+    function currentNowMs() {
+      if (state.demoMode) {
+        return Date.parse(DEMO_CLOCKS[state.demoClockKey] || DEMO_CLOCKS['07:45']);
+      }
+      return env.now() + state.serverOffsetMs;
+    }
+
+    function announce(message) {
+      const region = env.document && env.document.getElementById('wall-live-region');
+      if (region && message) {
+        region.textContent = '';
+        region.textContent = message;
+      }
+    }
+
+    /* ---------- Safe Storage Helpers ---------- */
+    function readStorage(key) {
+      if (state.demoMode || state.storageUnavailable) return null;
+      try {
+        return env.localStorage ? env.localStorage.getItem(key) : null;
+      } catch {
+        markStorageUnavailable();
+        return null;
+      }
+    }
+
+    function writeStorage(key, value) {
+      if (state.demoMode) return false;
+      if (state.storageUnavailable) return false;
+      try {
+        if (!env.localStorage) throw new Error('no_storage');
+        env.localStorage.setItem(key, value);
+        return true;
+      } catch {
+        markStorageUnavailable();
+        return false;
+      }
+    }
+
+    function removeStorage(key) {
+      if (state.demoMode) return;
+      try {
+        if (env.localStorage) env.localStorage.removeItem(key);
+      } catch {
+        // Ignore storage errors during purge
+      }
+    }
+
+    function markStorageUnavailable() {
+      state.storageUnavailable = true;
+      if (!state.storageAnnounced) {
+        state.storageAnnounced = true;
+        state.noticeText = t().storageUnavailable;
+        announce(t().storageUnavailable);
+      }
+    }
+
+    function saveCache(res) {
+      if (state.demoMode || !state.payload) return;
+      const entry = {
+        origin: env.location.origin,
+        display: state.displayId,
+        wake: state.wakeId,
+        cursor: state.cursor,
+        serverTime: res.serverTime,
+        validUntil: res.validUntil,
+        validatedAt: env.now(),
+        payload: state.payload
+      };
+      writeStorage(CONFIG.cacheKey, JSON.stringify(entry));
+    }
+
+    function loadOutbox() {
+      if (state.demoMode) return [];
+      const raw = readStorage(CONFIG.outboxKey);
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter((item) =>
+          isPlainObject(item) &&
+          item.origin === env.location.origin &&
+          item.display === state.displayId &&
+          UUID_RE.test(item.opID || '') &&
+          (item.kind === 'check' || item.kind === 'step')
+        ).slice(0, CONFIG.maxOutboxEntries);
+      } catch {
+        removeStorage(CONFIG.outboxKey);
+        return [];
+      }
+    }
+
+    function persistOutbox() {
+      if (state.demoMode) return true;
+      return writeStorage(CONFIG.outboxKey, JSON.stringify(state.outbox));
+    }
+
+    function syncPendingWorkSet() {
+      state.pendingWorkIds.clear();
+      for (const item of state.outbox) {
+        if (item.id) state.pendingWorkIds.add(item.id.toUpperCase());
+      }
+    }
+
+    /* ---------- Lease Tracking (§5) ---------- */
+    function setLeaseFromResponse(res, rttMs) {
+      const serverMs = Date.parse(res.serverTime);
+      const validUntilMs = Date.parse(res.validUntil);
+      const rawDuration = validUntilMs - serverMs;
+      const conservative = Math.max(0, rawDuration - Math.max(0, rttMs));
+      state.serverOffsetMs = serverMs - env.now();
+      state.lastValidatedWallMs = env.now();
+      state.leaseStartMonoMs = env.performance.now();
+      state.leaseDurationMs = Math.min(conservative, 15 * 60 * 1000);
+      scheduleLeaseExpiry();
+    }
+
+    function isLeaseValid() {
+      if (state.demoMode) return state.phase === 'fresh' || state.phase === 'offline';
+      const nowWall = env.now();
+      const nowMono = env.performance.now();
+      if (!Number.isFinite(nowWall) || !Number.isFinite(nowMono)) return false;
+      if (state.lastValidatedWallMs === null || nowWall < state.lastValidatedWallMs - 60000) return false;
+      if (state.leaseStartMonoMs === null || state.leaseDurationMs <= 0) return false;
+      const elapsed = nowMono - state.leaseStartMonoMs;
+      if (!Number.isFinite(elapsed) || elapsed < 0) return false;
+      return elapsed < state.leaseDurationMs;
+    }
+
+    function scheduleLeaseExpiry() {
+      if (leaseTimer) { env.clearTimeout(leaseTimer); leaseTimer = null; }
+      if (state.demoMode || state.leaseDurationMs <= 0) return;
+      const remaining = Math.max(0, state.leaseDurationMs - (env.performance.now() - state.leaseStartMonoMs));
+      leaseTimer = env.setTimeout(() => {
+        if (!state.demoMode && state.phase !== 'revoked' && state.phase !== 'removed' && state.phase !== 'unpaired' && state.phase !== 'pairing' && !isLeaseValid()) {
+          expireLease();
+        }
+      }, remaining + 25);
+    }
+
+    function expireLease() {
+      state.payload = null;
+      state.bucketCacheKey = null;
+      state.bucketCacheValue = null;
+      state.selectedChildId = null;
+      state.outbox = [];
+      state.pendingWorkIds.clear();
+      state.pendingRewardIds.clear();
+      state.leaseStartMonoMs = null;
+      state.leaseDurationMs = 0;
+      removeStorage(CONFIG.cacheKey);
+      removeStorage(CONFIG.outboxKey);
+      state.phase = 'expired';
+      announce(t().connectToRefresh);
+      render();
+    }
+
+    /* ---------- Wake Lock API (§5) ---------- */
+    async function acquireWakeLock() {
+      if (disposed) return;
+      const visible = !env.document || env.document.visibilityState !== 'hidden';
+      const eligible = visible && state.phase !== 'shielded' && state.phase !== 'removed';
+      if (!eligible || wakeSentinel || !env.navigator.wakeLock || typeof env.navigator.wakeLock.request !== 'function') return;
+      try {
+        const sentinel = await env.navigator.wakeLock.request('screen');
+        if (disposed || state.phase === 'shielded' || state.phase === 'removed') {
+          await sentinel.release().catch(() => {});
+          return;
+        }
+        wakeSentinel = sentinel;
+        if (typeof sentinel.addEventListener === 'function') {
+          sentinel.addEventListener('release', () => {
+            if (wakeSentinel === sentinel) wakeSentinel = null;
+          });
+        }
+      } catch {
+        // Unsupported or denied; gracefully continue
+      }
+    }
+
+    function releaseWakeLock() {
+      if (wakeSentinel) {
+        const s = wakeSentinel;
+        wakeSentinel = null;
+        try { s.release().catch(() => {}); } catch {}
+      }
+    }
+
+    /* ---------- Theme & Ambient Night Mode (§6) ---------- */
+    function isScheduledNight() {
+      if (!state.payload) return false;
+      const parts = getHomeParts(currentNowMs(), state.payload.zone);
+      return isNightMinute(parts.totalMinutes, state.payload.nightStart, state.payload.nightEnd);
+    }
+
+    function isNightActive() {
+      if (state.demoMode && state.demoTheme === 'night') return true;
+      if (state.demoMode && (state.demoTheme === 'light' || state.demoTheme === 'dark')) return false;
+      const scheduled = isScheduledNight();
+      if (state.nightOverride !== null) {
+        if (state.nightOverrideBoundary !== null && state.nightOverrideBoundary !== scheduled) {
+          state.nightOverride = null;
+          state.nightOverrideBoundary = null;
+        } else {
+          return state.nightOverride === 'night';
+        }
+      }
+      return scheduled;
+    }
+
+    function applyTheme() {
+      const root = env.document && env.document.documentElement;
+      if (!root) return;
+      root.setAttribute('lang', currentLang());
+      if (isNightActive()) {
+        root.setAttribute('data-theme', 'night');
+      } else if (state.demoMode && (state.demoTheme === 'light' || state.demoTheme === 'dark')) {
+        root.setAttribute('data-theme', state.demoTheme);
+      } else {
+        root.removeAttribute('data-theme');
+      }
+    }
+
+    function isNightstandVisible() {
+      if (state.phase !== 'fresh' && state.phase !== 'offline') return false;
+      if (!state.payload || !state.payload.nightstand) return false;
+      if (!isNightActive()) return false;
+      if (state.nightstandAwakeUntilMs > env.now()) return false;
+      return true;
+    }
+
+    /* ---------- Burn-In Pixel Shift (§6) ---------- */
+    function applyBurnInShift() {
+      const root = env.document && env.document.documentElement;
+      if (!root || !root.style || typeof root.style.setProperty !== 'function') return;
+      if (state.reduceMotion) {
+        root.style.setProperty('--burn-x', '0px');
+        root.style.setProperty('--burn-y', '0px');
+        return;
+      }
+      const [x, y] = BURN_IN_OFFSETS[state.burnInStep % BURN_IN_OFFSETS.length];
+      root.style.setProperty('--burn-x', `${x}px`);
+      root.style.setProperty('--burn-y', `${y}px`);
+    }
+
+    function startBurnInTimer() {
+      if (burnInTimer) env.clearInterval(burnInTimer);
+      burnInTimer = env.setInterval(() => {
+        if (!state.reduceMotion && (state.phase === 'fresh' || state.phase === 'offline')) {
+          state.burnInStep = (state.burnInStep + 1) % BURN_IN_OFFSETS.length;
+          applyBurnInShift();
+        }
+      }, CONFIG.burnInIntervalMs);
+    }
+
+    /* ---------- 75-Second Idle Reset (§6) ---------- */
+    function resetIdleTimer() {
+      if (idleTimer) { env.clearTimeout(idleTimer); idleTimer = null; }
+      if (state.phase !== 'fresh' && state.phase !== 'offline') return;
+      idleTimer = env.setTimeout(() => {
+        const changed = state.selectedChildId !== null || state.selectedDayIndex !== 0 ||
+          state.expandedGoals || state.expandedOtherSlots || state.expandedPast ||
+          state.expandedMoreKids || state.expandedCountdowns;
+        state.selectedChildId = null;
+        state.selectedDayIndex = 0;
+        state.expandedGoals = false;
+        state.expandedOtherSlots = false;
+        state.expandedPast = false;
+        state.expandedMoreKids = false;
+        state.expandedCountdowns = false;
+        if (changed) {
+          // Reset inner scroll panes without stealing active screen-reader focus
+          if (env.document && typeof env.document.querySelectorAll === 'function') {
+            for (const pane of env.document.querySelectorAll('.scroll-pane')) {
+              pane.scrollTop = 0;
+            }
+          }
+          render();
+        }
+      }, CONFIG.idleResetMs);
+    }
+
+    /* ---------- Network RPC Client (§3 & §5) ---------- */
+    async function callRpc(name, bodyObj, epochAtStart) {
+      if (state.demoMode) throw new Error('demo_no_network');
+      if (!env.fetch) throw new Error('no_fetch');
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      abortController = controller;
+      const timeoutId = env.setTimeout(() => {
+        if (controller) controller.abort();
+      }, CONFIG.fetchTimeoutMs);
+      const startMono = env.performance.now();
+      try {
+        const res = await env.fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/hubbub_wall_${name}_v23`, {
+          method: 'POST',
+          headers: {
+            'apikey': CONFIG.anonKey,
+            'Authorization': `Bearer ${CONFIG.anonKey}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(bodyObj || {}),
+          credentials: 'omit',
+          cache: 'no-store',
+          referrerPolicy: 'no-referrer',
+          redirect: 'error',
+          signal: controller ? controller.signal : undefined
+        });
+        const rttMs = env.performance.now() - startMono;
+        if (epochAtStart !== state.epoch) return { stale: true };
+        const retryAfterHeader = res.headers && typeof res.headers.get === 'function' ? res.headers.get('retry-after') : null;
+        const text = await res.text();
+        if (new TextEncoder().encode(text).length > CONFIG.maxPayloadBytes + 8192) {
+          return { ok: false, oversized: true, rttMs };
+        }
+        let data = null;
+        try { data = JSON.parse(text); } catch { data = null; }
+        if (res.status === 429 || (data && data.code === 'PT429')) {
+          const retryAfterSec = retryAfterHeader ? Number(retryAfterHeader) : 60;
+          return { ok: false, rateLimited: true, retryAfterMs: Number.isFinite(retryAfterSec) ? retryAfterSec * 1000 : 60000, rttMs };
+        }
+        if (!res.ok || data === null) {
+          return { ok: false, httpStatus: res.status, rttMs };
+        }
+        return { ok: true, data, rttMs };
+      } catch (err) {
+        return { ok: false, networkError: true, error: err, rttMs: env.performance.now() - startMono };
+      } finally {
+        env.clearTimeout(timeoutId);
+        if (abortController === controller) abortController = null;
+      }
+    }
+
+    /* ---------- Revocation & Local Forget (§5) ---------- */
+    function revokeAndPurge(broadcast) {
+      state.epoch += 1;
+      if (abortController) { try { abortController.abort(); } catch {} abortController = null; }
+      stopTimersAndSocket();
+      releaseWakeLock();
+
+      state.token = null;
+      state.displayId = null;
+      state.wakeId = null;
+      state.cursor = null;
+      state.payload = null;
+      state.bucketCacheKey = null;
+      state.bucketCacheValue = null;
+      state.pairCode = null;
+      state.pairPollSecret = null;
+      state.pairExpired = false;
+      state.selectedChildId = null;
+      state.outbox = [];
+      state.pendingWorkIds.clear();
+      state.pendingRewardIds.clear();
+      state.leaseStartMonoMs = null;
+      state.leaseDurationMs = 0;
+      state.noticeText = null;
+
+      removeStorage(CONFIG.tokenKey);
+      removeStorage(CONFIG.cacheKey);
+      removeStorage(CONFIG.outboxKey);
+
+      if (broadcast && channel) {
+        try { channel.postMessage({ type: 'revoked', origin: env.location.origin }); } catch {}
+      }
+
+      state.phase = 'removed';
+      announce(t().removedNotice);
+      render();
+    }
+
+    function stopTimersAndSocket() {
+      if (pollTimer) { env.clearTimeout(pollTimer); pollTimer = null; }
+      if (revalidateTimer) { env.clearInterval(revalidateTimer); revalidateTimer = null; }
+      if (leaseTimer) { env.clearTimeout(leaseTimer); leaseTimer = null; }
+      if (idleTimer) { env.clearTimeout(idleTimer); idleTimer = null; }
+      closeWebSocket();
+    }
+
+    /* ---------- Pairing Flow (§2 & §3) ---------- */
+    async function beginPairing() {
+      if (state.demoMode) {
+        state.demoMode = false;
+        state.payload = null;
+      }
+      if (!isLiveOriginAllowed(env.location)) {
+        state.phase = 'unpaired';
+        render();
+        return;
+      }
+      const epoch = ++state.epoch;
+      stopTimersAndSocket();
+      state.pairCode = null;
+      state.pairPollSecret = null;
+      state.pairExpired = false;
+      state.phase = 'pairing';
+      render();
+
+      const res = await callRpc('pair_start', {}, epoch);
+      if (epoch !== state.epoch) return;
+      if (!res.ok || !res.data || res.data.status !== 'started' ||
+          !PAIR_CODE_RE.test(res.data.code || '') ||
+          typeof res.data.pollSecret !== 'string' ||
+          !res.data.pollSecret.startsWith('wp23_') ||
+          !isValidIsoInstant(res.data.expiresAt)) {
+        state.pairExpired = true;
+        render();
+        return;
+      }
+      state.pairCode = res.data.code;
+      state.pairPollSecret = res.data.pollSecret;
+      state.pairExpiresAtMs = Date.parse(res.data.expiresAt);
+      state.pairIntervalMs = Math.max(5000, (Number(res.data.interval) || 5) * 1000);
+      render();
+      schedulePairPoll(epoch);
+    }
+
+    function schedulePairPoll(epoch) {
+      if (pollTimer) env.clearTimeout(pollTimer);
+      pollTimer = env.setTimeout(async () => {
+        if (epoch !== state.epoch || state.phase !== 'pairing' || !state.pairPollSecret) return;
+        if (env.now() >= state.pairExpiresAtMs) {
+          state.pairPollSecret = null;
+          state.pairExpired = true;
+          render();
+          return;
+        }
+        const res = await callRpc('pair_poll', { p_poll_secret: state.pairPollSecret }, epoch);
+        if (epoch !== state.epoch || state.phase !== 'pairing') return;
+        if (res.rateLimited) {
+          state.pairIntervalMs = Math.max(state.pairIntervalMs, res.retryAfterMs || 60000);
+          schedulePairPoll(epoch);
+          return;
+        }
+        if (!res.ok || !res.data) {
+          schedulePairPoll(epoch);
+          return;
+        }
+        if (res.data.status === 'pending') {
+          schedulePairPoll(epoch);
+          return;
+        }
+        if (res.data.status === 'paired' && TOKEN_RE.test(res.data.token || '')) {
+          state.pairPollSecret = null;
+          state.pairCode = null;
+          state.token = res.data.token;
+          writeStorage(CONFIG.tokenKey, state.token);
+          state.phase = 'validating';
+          render();
+          await pullProjection(true);
+          return;
+        }
+        // Expired or invalid
+        state.pairPollSecret = null;
+        state.pairExpired = true;
+        render();
+      }, state.pairIntervalMs);
+    }
+
+    /* ---------- Live Projection Fetch & Outbox Replay (§5) ---------- */
+    async function pullProjection(forceNullCursor, isRetryAfterUnchanged) {
+      if (state.demoMode || !state.token || state.phase === 'shielded' || state.phase === 'removed') return;
+      if (state.inFlightPull) {
+        state.pullDirty = true;
+        return;
+      }
+      const nowMono = env.performance.now();
+      if (!forceNullCursor && nowMono < state.forcedFetchThrottleMs) {
+        state.pullDirty = true;
+        return;
+      }
+      state.inFlightPull = true;
+      state.pullDirty = false;
+      const epoch = state.epoch;
+      const knownCursor = forceNullCursor || !state.payload ? null : state.cursor;
+
+      try {
+        const res = await callRpc('fetch', { p_token: state.token, p_known_cursor: knownCursor }, epoch);
+        if (epoch !== state.epoch || res.stale) return;
+
+        if (res.rateLimited) {
+          state.forcedFetchThrottleMs = env.performance.now() + (res.retryAfterMs || 60000);
+          handleTransientFetchFailure();
+          return;
+        }
+        if (!res.ok) {
+          if (res.oversized) {
+            state.phase = 'unavailable';
+            render();
+            return;
+          }
+          handleTransientFetchFailure();
+          return;
+        }
+
+        const validation = validateFetchResponse(res.data);
+        if (!validation.ok) {
+          state.phase = 'unavailable';
+          render();
+          return;
+        }
+
+        if (res.data.status === 'revoked') {
+          revokeAndPurge(true);
+          return;
+        }
+        if (res.data.status === 'unavailable') {
+          state.phase = 'unavailable';
+          render();
+          return;
+        }
+        if (res.data.status === 'unchanged') {
+          if (!state.payload) {
+            if (!isRetryAfterUnchanged) {
+              state.inFlightPull = false;
+              await pullProjection(true, true);
+              return;
+            }
+            state.phase = 'unavailable';
+            render();
+            return;
+          }
+          setLeaseFromResponse(res.data, res.rttMs);
+          state.offlineSinceMs = null;
+          state.reconnectingSinceMs = null;
+          state.phase = 'fresh';
+          saveCache(res.data);
+          ensureWebSocket();
+          render();
+          if (state.outbox.length > 0) await replayOutbox();
+          return;
+        }
+
+        // status === 'ok'
+        state.displayId = res.data.display;
+        state.wakeId = res.data.wake;
+        state.cursor = res.data.cursor;
+        state.payload = res.data.payload;
+        if (state.selectedChildId && !state.payload.kids.some((k) => k.id.toUpperCase() === state.selectedChildId.toUpperCase())) {
+          state.selectedChildId = null;
+        }
+        state.bucketCacheKey = null;
+        setLeaseFromResponse(res.data, res.rttMs);
+        state.offlineSinceMs = null;
+        state.reconnectingSinceMs = null;
+        state.phase = 'fresh';
+        state.outbox = loadOutbox();
+        syncPendingWorkSet();
+        saveCache(res.data);
+        ensureWebSocket();
+        startRevalidateTimer();
+        resetIdleTimer();
+        acquireWakeLock();
+        render();
+        if (state.outbox.length > 0) await replayOutbox();
+      } finally {
+        state.inFlightPull = false;
+        if (state.pullDirty && epoch === state.epoch && state.token) {
+          state.pullDirty = false;
+          await pullProjection(false);
+        }
+      }
+    }
+
+    function handleTransientFetchFailure() {
+      const wasOnline = state.phase === 'fresh';
+      if (state.payload && isLeaseValid()) {
+        if (!state.offlineSinceMs) state.offlineSinceMs = env.now();
+        state.phase = 'offline';
+        if (wasOnline) {
+          const ts = formatClock(state.lastValidatedWallMs || env.now(), state.payload.zone, currentLang());
+          announce(t().offlineUpdated(ts));
+        }
+        render();
+      } else if (state.token) {
+        expireLease();
+      }
+    }
+
+    function startRevalidateTimer() {
+      if (revalidateTimer) return;
+      revalidateTimer = env.setInterval(() => {
+        const visible = !env.document || env.document.visibilityState !== 'hidden';
+        if (visible && !state.demoMode && state.token && state.phase !== 'shielded' && state.phase !== 'removed') {
+          pullProjection(false);
+        }
+      }, CONFIG.revalidateIntervalMs);
+    }
+
+    /* ---------- Live WebSocket Broadcast Hint Listener (§5) ---------- */
+    function closeWebSocket() {
+      if (wsHeartbeatTimer) { env.clearInterval(wsHeartbeatTimer); wsHeartbeatTimer = null; }
+      if (wsAckTimer) { env.clearTimeout(wsAckTimer); wsAckTimer = null; }
+      if (wsReconnectTimer) { env.clearTimeout(wsReconnectTimer); wsReconnectTimer = null; }
+      state.socketConnected = false;
+      if (ws) {
+        try { ws.close(); } catch {}
+        ws = null;
+      }
+    }
+
+    function ensureWebSocket() {
+      if (state.demoMode || !state.wakeId || !env.WebSocket || ws) return;
+      const epoch = state.epoch;
+      const wsBase = CONFIG.supabaseUrl.replace(/^https:/, 'wss:').replace(/^http:/, 'ws:');
+      const url = `${wsBase}/realtime/v1/websocket?apikey=${encodeURIComponent(CONFIG.anonKey)}&vsn=1.0.0`;
+      const topic = `realtime:wall23:${state.wakeId.toLowerCase()}`;
+      let socket;
+      try {
+        socket = new env.WebSocket(url);
+      } catch {
+        scheduleWsReconnect(epoch);
+        return;
+      }
+      ws = socket;
+      let joinRef = null;
+      let pendingHeartbeatRef = null;
+
+      function armAckTimeout() {
+        if (wsAckTimer) env.clearTimeout(wsAckTimer);
+        wsAckTimer = env.setTimeout(() => {
+          if (ws === socket) {
+            try { socket.close(); } catch {}
+          }
+        }, CONFIG.ackTimeoutMs);
+      }
+
+      socket.onopen = () => {
+        if (epoch !== state.epoch || ws !== socket) return;
+        joinRef = String(++wsRefCounter);
+        socket.send(JSON.stringify({
+          topic,
+          event: 'phx_join',
+          payload: { config: { broadcast: { self: false }, presence: { key: '' }, postgres_changes: [], private: false } },
+          ref: joinRef
+        }));
+        armAckTimeout();
+      };
+
+      socket.onmessage = (evt) => {
+        if (epoch !== state.epoch || ws !== socket) return;
+        let msg;
+        try { msg = JSON.parse(evt.data); } catch { return; }
+        if (!isPlainObject(msg)) return;
+
+        // Handle phoenix replies BEFORE filtering application topics
+        if (msg.event === 'phx_reply') {
+          if (msg.ref === joinRef && msg.topic === topic) {
+            if (wsAckTimer) { env.clearTimeout(wsAckTimer); wsAckTimer = null; }
+            if (msg.payload && msg.payload.status === 'ok') {
+              state.socketConnected = true;
+              state.reconnectingSinceMs = null;
+              wsBackoffMs = 1000;
+              if (wsHeartbeatTimer) env.clearInterval(wsHeartbeatTimer);
+              wsHeartbeatTimer = env.setInterval(() => {
+                if (ws !== socket || epoch !== state.epoch) return;
+                pendingHeartbeatRef = String(++wsRefCounter);
+                try {
+                  socket.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: pendingHeartbeatRef }));
+                  armAckTimeout();
+                } catch {
+                  try { socket.close(); } catch {}
+                }
+              }, CONFIG.heartbeatIntervalMs);
+              pullProjection(false);
+            } else {
+              try { socket.close(); } catch {}
+            }
+          } else if (msg.ref === pendingHeartbeatRef && msg.topic === 'phoenix') {
+            if (wsAckTimer) { env.clearTimeout(wsAckTimer); wsAckTimer = null; }
+            pendingHeartbeatRef = null;
+          }
+          return;
+        }
+
+        if (msg.topic !== topic) return;
+        if (msg.event === 'broadcast' && msg.payload && msg.payload.event === 'sync') {
+          // Untrusted invalidation hint only
+          pullProjection(false);
+        } else if (msg.event === 'phx_error' || msg.event === 'phx_close') {
+          try { socket.close(); } catch {}
+        }
+      };
+
+      socket.onerror = () => {
+        if (ws === socket) {
+          try { socket.close(); } catch {}
+        }
+      };
+
+      socket.onclose = () => {
+        if (ws !== socket) return;
+        ws = null;
+        state.socketConnected = false;
+        if (wsHeartbeatTimer) { env.clearInterval(wsHeartbeatTimer); wsHeartbeatTimer = null; }
+        if (wsAckTimer) { env.clearTimeout(wsAckTimer); wsAckTimer = null; }
+        if (epoch === state.epoch && !disposed && state.token && state.phase !== 'removed' && state.phase !== 'shielded') {
+          if (!state.reconnectingSinceMs) state.reconnectingSinceMs = env.now();
+          render();
+          scheduleWsReconnect(epoch);
+        }
+      };
+    }
+
+    function scheduleWsReconnect(epoch) {
+      if (wsReconnectTimer) env.clearTimeout(wsReconnectTimer);
+      const jitter = 0.75 + Math.random() * 0.5;
+      const delay = Math.min(60000, Math.round(wsBackoffMs * jitter));
+      wsBackoffMs = Math.min(60000, wsBackoffMs * 2);
+      wsReconnectTimer = env.setTimeout(() => {
+        if (epoch === state.epoch && !disposed && state.token && state.phase !== 'removed' && state.phase !== 'shielded') {
+          ensureWebSocket();
+        }
+      }, delay);
+    }
+
+    /* ---------- Kid Actions & Durable Offline Outbox (§3 & §5) ---------- */
+    async function submitWorkAction(kid, work, stepId) {
+      resetIdleTimer();
+      if (!work.canCheck || work.done) return;
+      const workUpper = work.id.toUpperCase();
+      if (state.pendingWorkIds.has(workUpper)) return;
+
+      if (state.demoMode) {
+        applyDemoWorkAction(kid, work, stepId);
+        return;
+      }
+      if (!isLeaseValid() || !state.payload || !state.token) return;
+      if (state.storageUnavailable && state.phase === 'offline') {
+        state.noticeText = t().storageUnavailable;
+        announce(t().storageUnavailable);
+        render();
+        return;
+      }
+      if (state.outbox.length >= CONFIG.maxOutboxEntries) {
+        state.noticeText = t().couldNotSave;
+        announce(t().couldNotSave);
+        render();
+        return;
+      }
+
+      const opID = env.randomUUID().toUpperCase();
+      const action = {
+        kind: stepId ? 'step' : 'check',
+        policy: state.payload.policy,
+        child: kid.id.toUpperCase(),
+        id: workUpper,
+        version: work.version.toUpperCase(),
+        day: state.payload.day
+      };
+      if (stepId) action.step = stepId.toUpperCase();
+      if (work.prior) action.prior = work.prior.toUpperCase();
+
+      const outboxItem = {
+        opID,
+        origin: env.location.origin,
+        display: state.displayId,
+        policy: state.payload.policy,
+        child: kid.id.toUpperCase(),
+        day: state.payload.day,
+        kind: action.kind,
+        id: workUpper,
+        step: action.step,
+        version: action.version,
+        prior: action.prior,
+        deadline: state.lastValidatedWallMs + state.leaseDurationMs,
+        action
+      };
+
+      state.outbox.push(outboxItem);
+      syncPendingWorkSet();
+      persistOutbox();
+      render();
+
+      if (state.phase === 'fresh') {
+        await replayOutbox();
+      } else {
+        announce(t().waitingToSync);
+      }
+    }
+
+    async function replayOutbox() {
+      if (state.demoMode || !state.token || state.outbox.length === 0) return;
+      const epoch = state.epoch;
+      let anyAccepted = false;
+
+      while (state.outbox.length > 0 && epoch === state.epoch) {
+        const entry = state.outbox[0];
+        if (!state.payload || entry.policy !== state.payload.policy || entry.day !== state.payload.day) {
+          state.outbox.shift();
+          syncPendingWorkSet();
+          persistOutbox();
+          state.noticeText = t().thisChanged;
+          announce(t().thisChanged);
+          continue;
+        }
+
+        const res = await callRpc('kid_action', { p_token: state.token, p_op_id: entry.opID, p_action: entry.action }, epoch);
+        if (epoch !== state.epoch || res.stale) return;
+        if (!res.ok) {
+          if (res.networkError || res.rateLimited) {
+            handleTransientFetchFailure();
+            return;
+          }
+          state.outbox.shift();
+          syncPendingWorkSet();
+          persistOutbox();
+          state.noticeText = t().couldNotSave;
+          announce(t().couldNotSave);
+          continue;
+        }
+        const st = res.data && res.data.status;
+        if (st === 'revoked') {
+          revokeAndPurge(true);
+          return;
+        }
+        if (st === 'applied' || st === 'satisfied') {
+          state.outbox.shift();
+          syncPendingWorkSet();
+          persistOutbox();
+          anyAccepted = true;
+          announce(t().saved);
+        } else if (st === 'conflict' || st === 'staleDay' || st === 'denied' || st === 'invalid') {
+          state.outbox.shift();
+          syncPendingWorkSet();
+          persistOutbox();
+          state.noticeText = t().thisChanged;
+          announce(t().thisChanged);
+          anyAccepted = true;
+        } else {
+          // unavailable -> keep for retry while lease valid
+          return;
+        }
+      }
+
+      if (anyAccepted && epoch === state.epoch) {
+        const prevUnfinished = countKidUnfinished(state.selectedChildId);
+        await pullProjection(false);
+        const nowUnfinished = countKidUnfinished(state.selectedChildId);
+        if (prevUnfinished > 0 && nowUnfinished === 0 && state.selectedChildId) {
+          state.celebrateChildId = state.selectedChildId;
+          announce(t().allDoneToday);
+          render();
+        }
+      } else {
+        render();
+      }
+    }
+
+    async function submitRewardAction(kid, reward, kind) {
+      resetIdleTimer();
+      if (state.demoMode) {
+        applyDemoRewardAction(kid, reward, kind);
+        return;
+      }
+      // Goal and request require online authorization (never queued offline)
+      if (state.phase !== 'fresh' || !state.payload || !state.token) {
+        state.noticeText = t().connectToRefresh;
+        announce(t().connectToRefresh);
+        render();
+        return;
+      }
+      const rUpper = reward.id.toUpperCase();
+      if (state.pendingRewardIds.has(rUpper)) return;
+      state.pendingRewardIds.add(rUpper);
+      render();
+
+      const epoch = state.epoch;
+      const opID = env.randomUUID().toUpperCase();
+      const action = {
+        kind,
+        policy: state.payload.policy,
+        child: kid.id.toUpperCase(),
+        reward: rUpper,
+        version: reward.version.toUpperCase()
+      };
+      if (kind === 'goal' && kid.goalPrior) action.prior = kid.goalPrior.toUpperCase();
+
+      const res = await callRpc('kid_action', { p_token: state.token, p_op_id: opID, p_action: action }, epoch);
+      if (epoch !== state.epoch) return;
+      state.pendingRewardIds.delete(rUpper);
+      if (!res.ok || !res.data) {
+        state.noticeText = t().couldNotSave;
+        announce(t().couldNotSave);
+        render();
+        return;
+      }
+      if (res.data.status === 'revoked') {
+        revokeAndPurge(true);
+        return;
+      }
+      if (res.data.status === 'applied' || res.data.status === 'satisfied') {
+        announce(t().saved);
+        await pullProjection(false);
+      } else {
+        state.noticeText = t().thisChanged;
+        announce(t().thisChanged);
+        await pullProjection(false);
+      }
+    }
+
+    function countKidUnfinished(kidId) {
+      if (!kidId || !state.payload) return 0;
+      const kid = state.payload.kids.find((k) => k.id.toUpperCase() === kidId.toUpperCase());
+      if (!kid) return 0;
+      return kid.work.filter((w) => !w.done).length;
+    }
+
+    /* ---------- Synthetic Offline Demo Mutations (Zero network/storage) ---------- */
+    function applyDemoWorkAction(kid, work, stepId) {
+      const prevUnfinished = kid.work.filter((w) => !w.done).length;
+      if (stepId) {
+        const st = work.steps.find((s) => s.id.toUpperCase() === stepId.toUpperCase());
+        if (!st || st.checked) return;
+        st.checked = true;
+        if (work.steps.every((s) => s.checked)) {
+          work.done = true;
+          work.canCheck = false;
+          kid.stars += work.amount;
+        }
+      } else {
+        work.done = true;
+        work.canCheck = false;
+        kid.stars += work.amount;
+      }
+      const nowUnfinished = kid.work.filter((w) => !w.done).length;
+      if (prevUnfinished > 0 && nowUnfinished === 0) {
+        state.celebrateChildId = kid.id.toUpperCase();
+        announce(t().allDoneToday);
+      } else {
+        announce(t().saved);
+      }
+      render();
+    }
+
+    function applyDemoRewardAction(kid, reward, kind) {
+      if (kind === 'goal') {
+        kid.goal = reward.id.toUpperCase();
+        state.expandedGoals = false;
+        announce(t().saved);
+      } else if (kind === 'request') {
+        if (kid.stars >= reward.cost && !reward.state) {
+          reward.state = 'pending';
+          announce(t().saved);
+        }
+      }
+      render();
+    }
+
+    function enterDemo(variant, clockKey) {
+      stopTimersAndSocket();
+      state.demoMode = true;
+      state.demoVariant = variant || 'default';
+      state.demoClockKey = clockKey || state.demoClockKey || '07:45';
+      state.selectedDayIndex = 0;
+      state.selectedChildId = null;
+      state.expandedPast = false;
+      state.expandedGoals = false;
+      state.expandedOtherSlots = false;
+      state.expandedMoreKids = false;
+      state.expandedCountdowns = false;
+      state.celebrateChildId = null;
+      state.noticeText = null;
+      state.nightOverride = null;
+      state.nightstandAwakeUntilMs = 0;
+
+      if (state.demoVariant === 'revoked') {
+        state.payload = null;
+        state.phase = 'removed';
+      } else if (state.demoVariant === 'expired') {
+        state.payload = null;
+        state.phase = 'expired';
+      } else {
+        state.payload = buildDemoVariant(state.demoVariant);
+        state.bucketCacheKey = null;
+        state.lastValidatedWallMs = currentNowMs() - 3 * 60 * 1000;
+        state.phase = state.demoVariant === 'offline' ? 'offline' : 'fresh';
+      }
+      render();
+    }
+
+    /* ---------- DOM Builder Helpers (textContent only — zero innerHTML XSS) ---------- */
+    function el(tag, attrs, children) {
+      const node = env.document.createElement(tag);
+      if (attrs) {
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v === undefined || v === null || v === false) continue;
+          if (k === 'className') node.className = v;
+          else if (k === 'text') node.textContent = String(v);
+          else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+          else node.setAttribute(k, v === true ? '' : String(v));
+        }
+      }
+      if (children) {
+        for (const ch of (Array.isArray(children) ? children : [children])) {
+          if (ch === null || ch === undefined || ch === false) continue;
+          node.appendChild(typeof ch === 'string' ? env.document.createTextNode(ch) : ch);
+        }
+      }
+      return node;
+    }
+
+    /* ---------- Rendering Views ---------- */
+    function render() {
+      if (!env.document) return;
+      const root = env.document.getElementById('wall-root');
+      if (!root) return;
+      applyTheme();
+      applyBurnInShift();
+
+      while (root.firstChild) root.removeChild(root.firstChild);
+
+      const allowScroll = state.phase !== 'fresh' && state.phase !== 'offline';
+      root.className = allowScroll ? 'wall-viewport allow-scroll' : 'wall-viewport';
+
+      if (state.phase === 'shielded') {
+        root.appendChild(renderShield());
+        return;
+      }
+      if (state.phase === 'removed') {
+        root.appendChild(renderRemoved());
+        return;
+      }
+      if (state.phase === 'unpaired' || state.phase === 'pairing') {
+        root.appendChild(renderPairingOrSetup());
+        return;
+      }
+      if (state.phase === 'validating') {
+        root.appendChild(renderCenterMessage(t().wallBoard, t().waitingApproval, false));
+        return;
+      }
+      if (state.phase === 'expired') {
+        root.appendChild(renderExpired());
+        return;
+      }
+      if (state.phase === 'unavailable' || !state.payload) {
+        root.appendChild(renderUnavailable());
+        return;
+      }
+
+      const stage = el('div', { className: 'wall-stage' }, [
+        renderMasthead(),
+        renderBody()
+      ]);
+      if (state.demoMode) {
+        stage.insertBefore(renderDemoBar(), stage.firstChild);
+        root.className = 'wall-viewport allow-scroll';
+      }
+      root.appendChild(stage);
+
+      if (isNightstandVisible()) {
+        root.appendChild(renderNightstand());
+      }
+    }
+
+    function renderDemoBar() {
+      const c = t();
+      const langBtn = el('button', {
+        type: 'button',
+        className: 'secondary-btn interactive-tile',
+        text: currentLang() === 'en' ? 'ES' : 'EN',
+        onClick: () => {
+          if (state.payload) {
+            state.payload.language = state.payload.language === 'en' ? 'es' : 'en';
+          } else {
+            state.prePairLang = state.prePairLang === 'en' ? 'es' : 'en';
+          }
+          render();
+        }
+      });
+
+      const themeSelect = el('select', {
+        'aria-label': 'Theme',
+        onChange: (e) => { state.demoTheme = e.target.value; render(); }
+      }, [
+        el('option', { value: 'auto', text: c.autoNightMode, selected: state.demoTheme === 'auto' }),
+        el('option', { value: 'light', text: c.themeLight, selected: state.demoTheme === 'light' }),
+        el('option', { value: 'dark', text: c.themeDark, selected: state.demoTheme === 'dark' }),
+        el('option', { value: 'night', text: c.themeNight, selected: state.demoTheme === 'night' })
+      ]);
+
+      const clockSelect = el('select', {
+        'aria-label': 'Demo clock',
+        onChange: (e) => { state.demoClockKey = e.target.value; state.nightstandAwakeUntilMs = 0; render(); }
+      }, Object.keys(DEMO_CLOCKS).map((k) => el('option', { value: k, text: k, selected: state.demoClockKey === k })));
+
+      const variantSelect = el('select', {
+        'aria-label': 'Demo scenario',
+        onChange: (e) => { enterDemo(e.target.value, state.demoClockKey); }
+      }, ['default', 'empty', '16-kids', 'long-es', '12-events', 'offline', 'expired', 'revoked'].map((v) =>
+        el('option', { value: v, text: v, selected: state.demoVariant === v })
+      ));
+
+      const resetBtn = el('button', {
+        type: 'button',
+        className: 'secondary-btn interactive-tile',
+        text: c.resetDemo,
+        onClick: () => enterDemo(state.demoVariant, state.demoClockKey)
+      });
+
+      const exitBtn = el('button', {
+        type: 'button',
+        className: 'secondary-btn interactive-tile',
+        text: c.exitDemo,
+        onClick: () => {
+          state.demoMode = false;
+          state.payload = null;
+          state.phase = 'unpaired';
+          render();
+        }
+      });
+
+      return el('div', { className: 'demo-bar', role: 'region', 'aria-label': c.offlineDemo }, [
+        el('span', { text: c.offlineDemo }),
+        langBtn,
+        themeSelect,
+        clockSelect,
+        variantSelect,
+        resetBtn,
+        exitBtn
+      ]);
+    }
+
+    function renderMasthead() {
+      const c = t();
+      const nowMs = currentNowMs();
+      const zone = state.payload.zone;
+      const clockText = formatClock(nowMs, zone, currentLang());
+      const dateText = formatFullDate(nowMs, zone, currentLang());
+      const titleText = state.payload.nameplate && state.payload.nameplate.trim().length > 0
+        ? state.payload.nameplate.trim()
+        : c.wallBoard;
+
+      const isOffline = state.phase === 'offline';
+      const isStaleReconnecting = !state.demoMode && !isOffline && state.reconnectingSinceMs && (env.now() - state.reconnectingSinceMs >= CONFIG.staleBannerMs);
+      const isReconnecting = !state.demoMode && !isOffline && !state.socketConnected && state.reconnectingSinceMs;
+
+      let statusLabel = c.connected;
+      let statusClass = 'status-badge is-quiet';
+      let showText = false;
+      if (isOffline) {
+        const ts = formatClock(state.lastValidatedWallMs || nowMs, zone, currentLang());
+        statusLabel = c.offlineUpdated(ts);
+        statusClass = 'status-badge is-offline';
+        showText = true;
+      } else if (isStaleReconnecting) {
+        const ts = formatClock(state.lastValidatedWallMs || nowMs, zone, currentLang());
+        statusLabel = `${c.reconnecting} · ${ts}`;
+        statusClass = 'status-badge is-warning';
+        showText = true;
+      } else if (isReconnecting) {
+        statusLabel = c.reconnecting;
+        statusClass = 'status-badge is-warning';
+        showText = true;
+      }
+
+      const nightNow = isNightActive();
+      const nightBtn = el('button', {
+        type: 'button',
+        className: 'icon-btn interactive-tile',
+        'data-testid': 'wall.night',
+        'aria-pressed': nightNow ? 'true' : 'false',
+        'aria-label': c.autoNightMode,
+        onClick: () => {
+          const scheduled = isScheduledNight();
+          state.nightOverride = nightNow ? 'day' : 'night';
+          state.nightOverrideBoundary = scheduled;
+          state.nightstandAwakeUntilMs = 0;
+          if (state.demoMode) state.demoTheme = nightNow ? 'light' : 'night';
+          render();
+        }
+      }, [
+        el('span', { 'aria-hidden': 'true', text: nightNow ? '☀' : '☾' }),
+        el('span', { text: nightNow ? c.themeLight : c.themeNight })
+      ]);
+
+      return el('header', { className: 'wall-masthead' }, [
+        el('div', { className: 'masthead-left', 'data-testid': 'wall.clock' }, [
+          el('div', { className: 'wall-clock-time tabular', text: clockText }),
+          el('div', { className: 'masthead-meta' }, [
+            el('div', { className: 'wall-date', text: dateText }),
+            el('h1', { className: 'wall-nameplate', text: titleText })
+          ])
+        ]),
+        el('div', { className: 'masthead-right' }, [
+          el('div', {
+            className: statusClass,
+            'data-testid': 'wall.status',
+            role: 'status',
+            'aria-label': statusLabel
+          }, [
+            el('span', { className: 'status-dot', 'aria-hidden': 'true' }),
+            showText ? el('span', { text: statusLabel }) : el('span', { className: 'sr-only', text: statusLabel })
+          ]),
+          el('div', { className: 'lock-indicator', 'aria-label': c.locked }, [
+            el('span', { 'aria-hidden': 'true', text: '🔒' }),
+            el('span', { text: c.locked })
+          ]),
+          nightBtn
+        ])
+      ]);
+    }
+
+    function renderBody() {
+      const bucketsKey = `${state.epoch}:${state.cursor || 'demo'}:${state.payload.day}`;
+      if (state.bucketCacheKey !== bucketsKey) {
+        state.bucketCacheKey = bucketsKey;
+        state.bucketCacheValue = expandDayBuckets(state.payload);
+      }
+      const buckets = state.bucketCacheValue;
+
+      return el('main', { className: 'wall-body' }, [
+        renderScheduleColumn(buckets),
+        renderRailColumn()
+      ]);
+    }
+
+    function renderScheduleColumn(buckets) {
+      const c = t();
+      const nowMs = currentNowMs();
+      const zone = state.payload.zone;
+      const hero = selectHeroEvent(state.payload, nowMs);
+
+      let eyebrowText = c.readyForTomorrow;
+      let eyebrowClass = 'eyebrow-pill';
+      let accentClass = 'hero-accent is-calm';
+      let heroTitle = c.nothingPlannedToday;
+      let heroSub = '';
+
+      if (hero.kind === 'now') {
+        eyebrowText = c.now;
+        eyebrowClass = 'eyebrow-pill is-now';
+        accentClass = 'hero-accent';
+        heroTitle = hero.event.title;
+        heroSub = `${formatClock(Date.parse(hero.event.start), zone, currentLang())} – ${formatClock(Date.parse(hero.event.end), zone, currentLang())}`;
+      } else if (hero.kind === 'next') {
+        const mins = Math.max(1, Math.round((Date.parse(hero.event.start) - nowMs) / 60000));
+        const isSoon = mins <= 45;
+        eyebrowText = isSoon ? `${c.nextUp} · ${c.inMin(mins)}` : c.nextUp;
+        eyebrowClass = isSoon ? 'eyebrow-pill is-soon' : 'eyebrow-pill';
+        accentClass = isSoon ? 'hero-accent is-soon' : 'hero-accent';
+        heroTitle = hero.event.title;
+        heroSub = `${formatClock(Date.parse(hero.event.start), zone, currentLang())} – ${formatClock(Date.parse(hero.event.end), zone, currentLang())}`;
+      } else if (hero.kind === 'allDay') {
+        eyebrowText = c.allDay;
+        accentClass = 'hero-accent';
+        heroTitle = hero.event.title;
+        heroSub = c.today;
+      } else if (hero.kind === 'tomorrow') {
+        eyebrowText = `${c.tomorrow} · ${c.nextUp}`;
+        accentClass = 'hero-accent is-calm';
+        heroTitle = hero.event.title;
+        heroSub = hero.event.allDay ? c.allDay : formatClock(Date.parse(hero.event.start), zone, currentLang());
+      }
+
+      const heroCard = el('section', { className: 'card hero-card', 'data-testid': 'wall.hero', 'aria-label': eyebrowText }, [
+        el('div', { className: accentClass, 'aria-hidden': 'true' }),
+        el('div', { className: 'hero-content' }, [
+          el('div', { className: 'hero-top-row' }, [
+            el('span', { className: eyebrowClass, text: eyebrowText })
+          ]),
+          el('h2', { className: 'hero-title', text: heroTitle }),
+          heroSub ? el('div', { className: 'hero-sub tabular', text: heroSub }) : null
+        ])
+      ]);
+
+      const weekStrip = el('nav', {
+        className: 'week-strip',
+        'data-testid': 'wall.week',
+        role: 'tablist',
+        'aria-label': c.today
+      }, buckets.map((bucket) => {
+        const labelShort = bucket.index === 0 ? c.today : bucket.index === 1 ? c.tomorrow : formatShortWeekday(bucket.dayKey, currentLang());
+        const dots = Math.min(3, bucket.events.length);
+        return el('button', {
+          type: 'button',
+          role: 'tab',
+          className: 'day-pill interactive-tile',
+          'data-testid': `wall.day.${bucket.dayKey}`,
+          'aria-selected': state.selectedDayIndex === bucket.index ? 'true' : 'false',
+          'aria-label': `${labelShort} ${bucket.dayNum}, ${c.eventsCount(bucket.events.length)}`,
+          onClick: () => {
+            resetIdleTimer();
+            state.selectedDayIndex = bucket.index;
+            state.expandedPast = false;
+            render();
+          }
+        }, [
+          el('span', { className: 'day-pill__name', text: labelShort }),
+          el('span', { className: 'day-pill__num tabular', text: String(bucket.dayNum) }),
+          el('span', { className: 'day-pill__dots', 'aria-hidden': 'true' },
+            Array.from({ length: dots }, () => el('span', { className: 'day-pill__dot' }))
+          )
+        ]);
+      }));
+
+      const selectedBucket = buckets[state.selectedDayIndex] || buckets[0];
+      const activeAndUpcoming = [];
+      const pastOrDone = [];
+      for (const ev of selectedBucket.events) {
+        const ended = !ev.allDay && Date.parse(ev.end) <= nowMs && selectedBucket.index === 0;
+        if (ev.done || ended) pastOrDone.push({ ev, ended });
+        else activeAndUpcoming.push(ev);
+      }
+
+      const timelineNodes = [];
+      if (selectedBucket.events.length === 0) {
+        timelineNodes.push(el('div', { className: 'empty-state', text: c.nothingPlannedToday }));
+      } else {
+        for (const ev of activeAndUpcoming) {
+          const isCurrent = !ev.allDay && Date.parse(ev.start) <= nowMs && Date.parse(ev.end) > nowMs;
+          timelineNodes.push(renderEventRow(ev, isCurrent ? 'active' : 'upcoming'));
+        }
+        if (pastOrDone.length > 0) {
+          timelineNodes.push(el('button', {
+            type: 'button',
+            className: 'past-toggle interactive-tile',
+            'aria-expanded': state.expandedPast ? 'true' : 'false',
+            onClick: () => {
+              resetIdleTimer();
+              state.expandedPast = !state.expandedPast;
+              render();
+            }
+          }, [
+            el('span', { text: c.earlierEvents(pastOrDone.length) }),
+            el('span', { 'aria-hidden': 'true', text: state.expandedPast ? '▲' : '▼' })
+          ]));
+          if (state.expandedPast) {
+            for (const item of pastOrDone) {
+              timelineNodes.push(renderEventRow(item.ev, item.ev.done ? 'done' : 'past'));
+            }
+          }
+        }
+      }
+
+      const timelineCard = el('section', {
+        className: 'card timeline-card',
+        'data-testid': 'wall.timeline',
+        'aria-label': selectedBucket.dayKey
+      }, [
+        el('div', { className: 'scroll-pane' }, timelineNodes),
+        selectedBucket.events.length > 5 ? el('div', { className: 'scroll-cue', text: c.scrollMore }) : null
+      ]);
+
+      return el('div', { className: 'zone-schedule' }, [heroCard, weekStrip, timelineCard]);
+    }
+
+    function renderEventRow(ev, mode) {
+      const c = t();
+      const zone = state.payload.zone;
+      const timeText = ev.allDay ? c.allDay : formatClock(Date.parse(ev.start), zone, currentLang());
+      let rowClass = 'event-row';
+      let statusBadge = null;
+      if (mode === 'active') {
+        rowClass += ' is-active';
+        statusBadge = el('span', { className: 'event-status', text: c.now });
+      } else if (mode === 'done') {
+        rowClass += ' is-done';
+        statusBadge = el('span', { className: 'event-status', text: `✓ ${c.done}` });
+      } else if (mode === 'past') {
+        rowClass += ' is-past';
+        statusBadge = el('span', { className: 'event-status', text: c.past });
+      }
+      return el('div', { className: rowClass }, [
+        el('div', { className: 'event-time tabular', text: timeText }),
+        el('div', { className: 'event-main' }, [
+          el('div', { className: 'event-title', text: ev.title })
+        ]),
+        statusBadge
+      ]);
+    }
+
+    function renderRailColumn() {
+      const c = t();
+      const nodes = [];
+
+      if (state.noticeText) {
+        nodes.push(el('div', { className: 'notice-banner', role: 'status', text: state.noticeText }));
+      }
+
+      // Dinner (hide if empty so space returns to tasks)
+      if (state.payload.dinners.length > 0) {
+        nodes.push(el('section', { className: 'card dinner-card', 'data-testid': 'wall.dinner' }, [
+          el('div', { className: 'dinner-label', text: c.tonightsDinner }),
+          el('h2', { className: 'dinner-title', text: state.payload.dinners[0].title })
+        ]));
+      }
+
+      // Stars & chores
+      if (state.payload.kids.length > 0) {
+        nodes.push(renderStarsCard());
+      }
+
+      // Notes & Countdowns footer (hide empty sections)
+      const hasNotes = state.payload.notes.length > 0;
+      const hasCountdowns = state.payload.countdowns.length > 0;
+      if (hasNotes || hasCountdowns) {
+        const footerChildren = [];
+        if (hasNotes) {
+          footerChildren.push(el('section', { className: 'card note-card', 'data-testid': 'wall.notes' }, [
+            el('h2', { className: 'card-kicker', text: c.familyNotes }),
+            el('p', { className: 'note-text', text: state.payload.notes[0].text })
+          ]));
+        }
+        if (hasCountdowns) {
+          const maxInline = hasNotes ? 1 : 2;
+          const visibleCountdowns = state.expandedCountdowns
+            ? state.payload.countdowns
+            : state.payload.countdowns.slice(0, maxInline);
+          const remaining = state.payload.countdowns.length - visibleCountdowns.length;
+          footerChildren.push(el('section', { className: 'card countdown-card', 'data-testid': 'wall.countdowns' }, [
+            el('h2', { className: 'card-kicker', text: c.countdowns }),
+            el('div', { className: 'countdown-list' }, visibleCountdowns.map((cd) => {
+              const diff = Math.max(0, civilDayDiff(state.payload.day, cd.day));
+              return el('div', { className: 'countdown-ticket' }, [
+                el('span', { className: 'note-text', text: cd.title }),
+                el('span', { className: 'countdown-days tabular', text: c.daysLeft(diff) })
+              ]);
+            })),
+            remaining > 0 ? el('button', {
+              type: 'button',
+              className: 'secondary-btn interactive-tile',
+              'aria-expanded': 'false',
+              text: `${c.more} (+${remaining})`,
+              onClick: () => { resetIdleTimer(); state.expandedCountdowns = true; render(); }
+            }) : null
+          ]));
+        }
+        nodes.push(el('div', { className: 'rail-footer' }, footerChildren));
+      }
+
+      return el('div', { className: 'zone-rail' }, nodes);
+    }
+
+    function renderStarsCard() {
+      const c = t();
+      const kids = state.payload.kids;
+      const selectedKid = state.selectedChildId
+        ? kids.find((k) => k.id.toUpperCase() === state.selectedChildId.toUpperCase()) || null
+        : null;
+      const visibleKids = state.expandedMoreKids ? kids : kids.slice(0, 4);
+      const hiddenKidsCount = kids.length - visibleKids.length;
+
+      const tabButtons = visibleKids.map((kid, idx) => {
+        const colorClass = `c-${MEMBER_COLORS[idx % MEMBER_COLORS.length]}`;
+        const kidUpper = kid.id.toUpperCase();
+        const isSelected = selectedKid && selectedKid.id.toUpperCase() === kidUpper;
+        return el('button', {
+          type: 'button',
+          role: 'tab',
+          className: `kid-tab interactive-tile ${colorClass}`,
+          'data-testid': `wall.kid.${kidUpper}`,
+          'aria-selected': isSelected ? 'true' : 'false',
+          'aria-label': `${kid.name}, ${c.starsCount(kid.stars)}`,
+          onClick: () => {
+            resetIdleTimer();
+            state.selectedChildId = kidUpper;
+            state.expandedGoals = false;
+            state.expandedOtherSlots = false;
+            state.celebrateChildId = null;
+            render();
+          }
+        }, [
+          el('span', { text: kid.name }),
+          el('span', { className: 'kid-tab__stars tabular', 'aria-hidden': 'true', text: String(kid.stars) })
+        ]);
+      });
+
+      if (hiddenKidsCount > 0) {
+        tabButtons.push(el('button', {
+          type: 'button',
+          className: 'secondary-btn interactive-tile',
+          'aria-expanded': 'false',
+          'aria-label': `${c.moreKids} (+${hiddenKidsCount})`,
+          text: `${c.more} (+${hiddenKidsCount})`,
+          onClick: () => { resetIdleTimer(); state.expandedMoreKids = true; render(); }
+        }));
+      }
+
+      const contentNodes = [];
+      if (!selectedKid) {
+        // At rest: compact read-only first-child summary + chooser (never inferred actor)
+        const previewKid = kids[0];
+        const nextTask = previewKid.work.find((w) => !w.done);
+        contentNodes.push(el('div', { className: 'kid-summary-bar' }, [
+          el('div', { className: 'jar-meta' }, [
+            el('div', { className: 'chore-title', text: c.whosHere }),
+            el('div', {
+              className: 'chore-sub',
+              text: nextTask
+                ? `${previewKid.name} · ${c.starsCount(previewKid.stars)} · ${nextTask.title}`
+                : `${previewKid.name} · ${c.starsCount(previewKid.stars)}`
+            })
+          ])
+        ]));
+      } else {
+        const kidIdx = kids.findIndex((k) => k.id.toUpperCase() === selectedKid.id.toUpperCase());
+        const colorClass = `c-${MEMBER_COLORS[Math.max(0, kidIdx) % MEMBER_COLORS.length]}`;
+        const activeGoal = selectedKid.goal
+          ? selectedKid.rewards.find((r) => r.id.toUpperCase() === selectedKid.goal.toUpperCase())
+          : selectedKid.rewards[0] || null;
+        const fillPct = activeGoal && activeGoal.cost > 0
+          ? Math.min(100, Math.round((selectedKid.stars / activeGoal.cost) * 100))
+          : Math.min(100, selectedKid.stars * 5);
+
+        const jarFill = el('div', { className: 'jar-fill' });
+        jarFill.style.height = `${fillPct}%`;
+
+        contentNodes.push(el('div', { className: 'kid-summary-bar' }, [
+          el('div', { className: 'jar-pill' }, [
+            el('div', { className: 'jar-vessel', 'aria-hidden': 'true' }, [jarFill]),
+            el('div', { className: 'jar-meta' }, [
+              el('div', { className: 'jar-balance tabular', text: `${selectedKid.name} · ${c.starsCount(selectedKid.stars)}` }),
+              activeGoal ? el('div', {
+                className: 'jar-goal tabular',
+                text: `${activeGoal.title} (${selectedKid.stars}/${activeGoal.cost})`
+              }) : el('div', { className: 'jar-goal', text: c.starJar })
+            ])
+          ]),
+          el('button', {
+            type: 'button',
+            className: 'secondary-btn interactive-tile',
+            text: c.notYou,
+            onClick: () => {
+              resetIdleTimer();
+              state.selectedChildId = null;
+              state.expandedGoals = false;
+              render();
+            }
+          })
+        ]));
+
+        if (state.celebrateChildId === selectedKid.id.toUpperCase()) {
+          contentNodes.push(el('div', { className: 'celebration-banner', role: 'status', text: c.allDoneToday }));
+        }
+
+        // Routine slot prioritization (05:00-11:59 morning, 12:00-17:59 afterSchool, else bedtime)
+        const currentSlot = getRoutineSlot(getHomeParts(currentNowMs(), state.payload.zone).hour);
+        const primaryWork = [];
+        const otherSlotWork = [];
+        for (const w of selectedKid.work) {
+          if (!w.slot || w.slot === currentSlot) primaryWork.push(w);
+          else otherSlotWork.push(w);
+        }
+        const sortWork = (list) => [...list].sort((a, b) => Number(a.done) - Number(b.done));
+
+        const workPaneNodes = [];
+        for (const w of sortWork(primaryWork)) {
+          workPaneNodes.push(renderWorkItem(selectedKid, w, colorClass));
+        }
+        if (otherSlotWork.length > 0) {
+          workPaneNodes.push(el('button', {
+            type: 'button',
+            className: 'past-toggle interactive-tile',
+            'aria-expanded': state.expandedOtherSlots ? 'true' : 'false',
+            onClick: () => { resetIdleTimer(); state.expandedOtherSlots = !state.expandedOtherSlots; render(); }
+          }, [
+            el('span', { text: `${c.otherTimes} (${otherSlotWork.length})` }),
+            el('span', { 'aria-hidden': 'true', text: state.expandedOtherSlots ? '▲' : '▼' })
+          ]));
+          if (state.expandedOtherSlots) {
+            for (const w of sortWork(otherSlotWork)) {
+              workPaneNodes.push(renderWorkItem(selectedKid, w, colorClass));
+            }
+          }
+        }
+
+        // Goal & Request controls (only if permitted by payload.actions; NEVER direct spend/redeem!)
+        const canGoal = state.payload.actions.includes('goal') && selectedKid.rewards.length > 0;
+        const canRequest = state.payload.actions.includes('request') && selectedKid.rewards.length > 0;
+        if (canGoal || canRequest) {
+          const rewardControls = [];
+          if (canRequest && activeGoal) {
+            const rewardUpper = activeGoal.id.toUpperCase();
+            const isBusy = state.pendingRewardIds.has(rewardUpper);
+            if (activeGoal.state === 'pending') {
+              rewardControls.push(el('span', { className: 'eyebrow-pill', text: `${activeGoal.title} · ${c.pending}` }));
+            } else if (activeGoal.state === 'ready') {
+              rewardControls.push(el('span', { className: 'eyebrow-pill is-soon', text: `${activeGoal.title} · ${c.ready}` }));
+            } else if (selectedKid.stars >= activeGoal.cost) {
+              rewardControls.push(el('button', {
+                type: 'button',
+                className: 'primary-btn interactive-tile',
+                'data-testid': `wall.request.${rewardUpper}`,
+                disabled: isBusy,
+                text: `${c.askForIt} · ${activeGoal.title}`,
+                onClick: () => submitRewardAction(selectedKid, activeGoal, 'request')
+              }));
+            }
+          }
+          if (canGoal) {
+            rewardControls.push(el('button', {
+              type: 'button',
+              className: 'secondary-btn interactive-tile',
+              'aria-expanded': state.expandedGoals ? 'true' : 'false',
+              text: c.chooseGoal,
+              onClick: () => { resetIdleTimer(); state.expandedGoals = !state.expandedGoals; render(); }
+            }));
+          }
+          if (rewardControls.length > 0) {
+            workPaneNodes.push(el('div', { className: 'reward-actions' }, rewardControls));
+          }
+          if (canGoal && state.expandedGoals) {
+            for (const r of selectedKid.rewards) {
+              const rUpper = r.id.toUpperCase();
+              const isCurrentGoal = selectedKid.goal && selectedKid.goal.toUpperCase() === rUpper;
+              workPaneNodes.push(el('button', {
+                type: 'button',
+                className: `secondary-btn interactive-tile`,
+                'data-testid': `wall.goal.${rUpper}`,
+                'aria-pressed': isCurrentGoal ? 'true' : 'false',
+                text: `${r.title} (${c.starsCount(r.cost)})`,
+                onClick: () => submitRewardAction(selectedKid, r, 'goal')
+              }));
+            }
+          }
+        }
+
+        contentNodes.push(el('div', { className: 'scroll-pane' }, workPaneNodes));
+      }
+
+      return el('section', { className: 'card stars-card', 'data-testid': 'wall.stars' }, [
+        el('div', { className: 'section-header' }, [
+          el('h2', { className: 'section-title', text: c.starsAndChores })
+        ]),
+        el('div', { className: 'kid-tabs', role: 'tablist', 'aria-label': c.whosHere }, tabButtons),
+        ...contentNodes
+      ]);
+    }
+
+    function renderWorkItem(kid, work, colorClass) {
+      const c = t();
+      const workUpper = work.id.toUpperCase();
+      const isPending = state.pendingWorkIds.has(workUpper);
+      const slotLabel = work.slot ? c[work.slot] : '';
+
+      if (work.kind === 'routine') {
+        const stepsDone = work.steps.filter((s) => s.checked).length;
+        const stepNodes = work.steps.map((st) => {
+          const stUpper = st.id.toUpperCase();
+          if (st.checked) {
+            return el('div', {
+              className: `step-row is-done ${colorClass}`,
+              'data-testid': `wall.step.${stUpper}`,
+              'aria-label': `${st.title}, ${c.done}`
+            }, [
+              el('span', { className: 'chore-check-box', 'aria-hidden': 'true', text: '✓' }),
+              el('div', { className: 'chore-body' }, [
+                el('div', { className: 'chore-title', text: st.title }),
+                el('div', { className: 'chore-sub', text: c.done })
+              ])
+            ]);
+          }
+          if (!work.canCheck) {
+            return el('div', {
+              className: `step-row is-readonly ${colorClass}`,
+              'data-testid': `wall.step.${stUpper}`
+            }, [
+              el('span', { 'aria-hidden': 'true', text: '🔒' }),
+              el('div', { className: 'chore-body' }, [
+                el('div', { className: 'chore-title', text: st.title }),
+                el('div', { className: 'chore-sub', text: c.askGrownUpCheck })
+              ])
+            ]);
+          }
+          return el('button', {
+            type: 'button',
+            className: `step-row interactive-tile ${colorClass}${isPending ? ' is-pending' : ''}`,
+            'data-testid': `wall.step.${stUpper}`,
+            disabled: isPending,
+            'aria-label': `${kid.name}, ${work.title}, ${st.title}${isPending ? `, ${c.waitingToSync}` : ''}`,
+            onClick: () => submitWorkAction(kid, work, stUpper)
+          }, [
+            el('span', { className: 'chore-check-box', 'aria-hidden': 'true', text: isPending ? '…' : '' }),
+            el('div', { className: 'chore-body' }, [
+              el('div', { className: 'chore-title', text: st.title }),
+              isPending ? el('div', { className: 'chore-sub', text: c.waitingToSync }) : null
+            ])
+          ]);
+        });
+
+        return el('div', { className: 'routine-block', 'data-work-id': workUpper }, [
+          el('div', { className: 'routine-head' }, [
+            el('span', { text: `${work.title}${slotLabel ? ` · ${slotLabel}` : ''} (${stepsDone}/${work.steps.length})` }),
+            el('span', { className: 'chore-stars tabular', text: c.starsCount(work.amount) })
+          ]),
+          ...stepNodes
+        ]);
+      }
+
+      // Single chore
+      if (work.done) {
+        return el('div', {
+          className: `chore-row is-done ${colorClass}`,
+          'data-testid': `wall.check.${workUpper}`,
+          'aria-label': `${work.title}, ${c.done}`
+        }, [
+          el('span', { className: 'chore-check-box', 'aria-hidden': 'true', text: '✓' }),
+          el('div', { className: 'chore-body' }, [
+            el('div', { className: 'chore-title', text: work.title }),
+            el('div', { className: 'chore-sub', text: c.done })
+          ]),
+          el('span', { className: 'chore-stars tabular', text: c.starsCount(work.amount) })
+        ]);
+      }
+
+      if (!work.canCheck) {
+        return el('div', {
+          className: `chore-row is-readonly ${colorClass}`,
+          'data-testid': `wall.check.${workUpper}`
+        }, [
+          el('span', { 'aria-hidden': 'true', text: '🔒' }),
+          el('div', { className: 'chore-body' }, [
+            el('div', { className: 'chore-title', text: work.title }),
+            el('div', { className: 'chore-sub', text: c.askGrownUpCheck })
+          ]),
+          el('span', { className: 'chore-stars tabular', text: c.starsCount(work.amount) })
+        ]);
+      }
+
+      return el('button', {
+        type: 'button',
+        className: `chore-row interactive-tile ${colorClass}${isPending ? ' is-pending' : ''}`,
+        'data-testid': `wall.check.${workUpper}`,
+        disabled: isPending,
+        'aria-label': `${kid.name}, ${work.title}, ${c.starsCount(work.amount)}${isPending ? `, ${c.waitingToSync}` : ''}`,
+        onClick: () => submitWorkAction(kid, work, null)
+      }, [
+        el('span', { className: 'chore-check-box', 'aria-hidden': 'true', text: isPending ? '…' : '' }),
+        el('div', { className: 'chore-body' }, [
+          el('div', { className: 'chore-title', text: work.title }),
+          isPending ? el('div', { className: 'chore-sub', text: c.waitingToSync })
+            : (slotLabel ? el('div', { className: 'chore-sub', text: slotLabel }) : null)
+        ]),
+        el('span', { className: 'chore-stars tabular', text: c.starsCount(work.amount) })
+      ]);
+    }
+
+    function renderNightstand() {
+      const c = t();
+      const nowMs = currentNowMs();
+      const zone = state.payload.zone;
+      const clockText = formatClock(nowMs, zone, currentLang());
+      const buckets = expandDayBuckets(state.payload);
+      const tomorrowFirst = buckets[1]?.events.find((ev) => !ev.done) || null;
+
+      return el('div', {
+        className: 'nightstand-overlay',
+        'data-testid': 'wall.nightstand',
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-label': c.nightstandClock
+      }, [
+        el('div', { className: 'nightstand-clock tabular', text: clockText }),
+        tomorrowFirst ? el('div', {
+          className: 'nightstand-tomorrow',
+          text: `${c.tomorrow}: ${tomorrowFirst.title}`
+        }) : null,
+        el('button', {
+          type: 'button',
+          className: 'primary-btn interactive-tile',
+          'data-testid': 'wall.wake',
+          text: c.tapToView,
+          onClick: (e) => {
+            e.stopPropagation();
+            state.nightstandAwakeUntilMs = env.now() + CONFIG.nightstandWakeMs;
+            resetIdleTimer();
+            render();
+          }
+        })
+      ]);
+    }
+
+    function renderPairingOrSetup() {
+      const c = t();
+      const liveAllowed = isLiveOriginAllowed(env.location);
+      const langToggle = el('button', {
+        type: 'button',
+        className: 'secondary-btn interactive-tile',
+        text: state.prePairLang === 'en' ? 'Español' : 'English',
+        onClick: () => {
+          state.prePairLang = state.prePairLang === 'en' ? 'es' : 'en';
+          render();
+        }
+      });
+
+      const body = [
+        el('div', { className: 'section-header' }, [
+          el('h1', { className: 'section-title', text: c.wallBoard }),
+          langToggle
+        ]),
+        el('p', { text: c.tagline })
+      ];
+
+      if (state.phase === 'pairing') {
+        if (state.pairExpired) {
+          body.push(el('div', { className: 'notice-banner', role: 'status', text: c.codeExpired }));
+          body.push(el('div', { className: 'btn-row' }, [
+            el('button', {
+              type: 'button',
+              className: 'primary-btn interactive-tile',
+              'data-testid': 'wall.pair.retry',
+              text: c.tryAgain,
+              onClick: () => beginPairing()
+            }),
+            el('button', {
+              type: 'button',
+              className: 'secondary-btn interactive-tile',
+              text: c.cancel,
+              onClick: () => { stopTimersAndSocket(); state.phase = 'unpaired'; render(); }
+            })
+          ]));
+        } else {
+          const spaced = state.pairCode ? state.pairCode.split('').join(' ') : '· · · · · ·';
+          body.push(el('div', { className: 'pair-code tabular', 'data-testid': 'wall.pair.code', text: spaced }));
+          body.push(el('p', { text: c.pairInstructions }));
+          body.push(el('p', { className: 'chore-sub', text: c.waitingApproval }));
+          body.push(el('div', { className: 'btn-row' }, [
+            el('button', {
+              type: 'button',
+              className: 'secondary-btn interactive-tile',
+              text: c.cancel,
+              onClick: () => { stopTimersAndSocket(); state.pairPollSecret = null; state.phase = 'unpaired'; render(); }
+            })
+          ]));
+        }
+      } else {
+        if (!liveAllowed) {
+          body.push(el('div', { className: 'notice-banner', text: c.unisolatedOriginNote }));
+        }
+        const actions = [];
+        if (liveAllowed) {
+          actions.push(el('button', {
+            type: 'button',
+            className: 'primary-btn interactive-tile',
+            text: c.pairDisplay,
+            onClick: () => beginPairing()
+          }));
+        } else {
+          actions.push(el('a', {
+            className: 'primary-btn interactive-tile',
+            href: CONFIG.dedicatedSetupUrl,
+            rel: 'noreferrer',
+            text: c.openDedicatedOrigin
+          }));
+        }
+        actions.push(el('button', {
+          type: 'button',
+          className: 'secondary-btn interactive-tile',
+          'data-testid': 'wall.demo',
+          text: c.offlineDemo,
+          onClick: () => enterDemo('default', '07:45')
+        }));
+        body.push(el('div', { className: 'btn-row' }, actions));
+        body.push(el('details', { className: 'kiosk-guide' }, [
+          el('summary', { text: c.kioskGuideTitle }),
+          el('p', { text: 'Raspberry Pi / Linux (dedicated profile, auto-launch Chromium kiosk):' }),
+          el('code', { text: 'chromium-browser --kiosk --noerrdialogs --disable-infobars --user-data-dir=/home/kiosk/.doorhook-wall https://doorhook.app/wall' }),
+          el('p', { text: 'Android / LineageOS: install on a dedicated user profile, pin the browser tab with Screen Pinning or managed single-app lock, and keep OS sleep/wake verified.' })
+        ]));
+      }
+
+      return el('main', { className: 'center-shell' }, [
+        el('section', { className: 'card center-card' }, body)
+      ]);
+    }
+
+    function renderRemoved() {
+      const c = t();
+      return el('main', { className: 'center-shell' }, [
+        el('section', { className: 'card center-card', 'data-testid': 'wall.removed' }, [
+          el('h1', { className: 'section-title', text: c.wallDisplay }),
+          el('p', { text: c.removedNotice }),
+          el('div', { className: 'btn-row' }, [
+            isLiveOriginAllowed(env.location) ? el('button', {
+              type: 'button',
+              className: 'primary-btn interactive-tile',
+              text: c.pairDisplay,
+              onClick: () => beginPairing()
+            }) : null,
+            el('button', {
+              type: 'button',
+              className: 'secondary-btn interactive-tile',
+              'data-testid': 'wall.demo',
+              text: c.offlineDemo,
+              onClick: () => enterDemo('default', '07:45')
+            })
+          ])
+        ])
+      ]);
+    }
+
+    function renderShield() {
+      const c = t();
+      return el('main', { className: 'center-shell' }, [
+        el('section', { className: 'card center-card', 'data-testid': 'wall.shield' }, [
+          el('h1', { className: 'section-title', text: c.shieldTitle }),
+          el('p', { text: c.shieldHint })
+        ])
+      ]);
+    }
+
+    function renderExpired() {
+      const c = t();
+      const clockText = formatClock(currentNowMs(), 'UTC', currentLang());
+      return el('main', { className: 'center-shell' }, [
+        el('section', { className: 'card center-card' }, [
+          el('div', { className: 'wall-clock-time tabular', 'data-testid': 'wall.clock', text: clockText }),
+          el('p', { text: c.connectToRefresh }),
+          el('div', { className: 'btn-row' }, [
+            el('button', {
+              type: 'button',
+              className: 'primary-btn interactive-tile',
+              text: c.tryAgain,
+              onClick: () => {
+                if (state.demoMode) enterDemo('default', state.demoClockKey);
+                else pullProjection(true);
+              }
+            })
+          ])
+        ])
+      ]);
+    }
+
+    function renderUnavailable() {
+      const c = t();
+      return el('main', { className: 'center-shell' }, [
+        el('section', { className: 'card center-card' }, [
+          el('h1', { className: 'section-title', text: c.wallBoard }),
+          el('p', { text: c.plansUnavailable }),
+          el('div', { className: 'btn-row' }, [
+            el('button', {
+              type: 'button',
+              className: 'primary-btn interactive-tile',
+              text: c.tryAgain,
+              onClick: () => pullProjection(true)
+            })
+          ])
+        ])
+      ]);
+    }
+
+    function renderCenterMessage(title, subtitle) {
+      return el('main', { className: 'center-shell' }, [
+        el('section', { className: 'card center-card' }, [
+          el('h1', { className: 'section-title', text: title }),
+          el('p', { text: subtitle })
+        ])
+      ]);
+    }
+
+    /* ---------- Multi-Tab Lock, Visibility, BFCache & Lifecycle (§5) ---------- */
+    async function acquireTabLock() {
+      if (!env.navigator.locks || typeof env.navigator.locks.request !== 'function') {
+        lockHeld = true;
+        return true;
+      }
+      return new Promise((resolve) => {
+        env.navigator.locks.request(CONFIG.lockName, { ifAvailable: true }, (lock) => {
+          if (!lock) {
+            lockHeld = false;
+            resolve(false);
+            return;
+          }
+          lockHeld = true;
+          resolve(true);
+          return new Promise((release) => { lockRelease = release; });
+        }).catch(() => {
+          lockHeld = true;
+          resolve(true);
+        });
+      });
+    }
+
+    function setupListeners() {
+      const mql = env.matchMedia('(prefers-reduced-motion: reduce)');
+      state.reduceMotion = Boolean(mql && mql.matches);
+      if (mql && typeof mql.addEventListener === 'function') {
+        mql.addEventListener('change', (e) => {
+          state.reduceMotion = Boolean(e.matches);
+          applyBurnInShift();
+        });
+      }
+
+      if (env.document && typeof env.document.addEventListener === 'function') {
+        env.document.addEventListener('contextmenu', (e) => { e.preventDefault(); });
+        env.document.addEventListener('visibilitychange', () => {
+          if (env.document.visibilityState === 'hidden') {
+            releaseWakeLock();
+          } else {
+            acquireWakeLock();
+            if (!state.demoMode && state.token && state.phase !== 'shielded' && state.phase !== 'removed') {
+              pullProjection(false);
+            }
+          }
+        });
+      }
+
+      if (env.window && typeof env.window.addEventListener === 'function') {
+        env.window.addEventListener('online', () => {
+          if (!state.demoMode && state.token && state.phase !== 'shielded' && state.phase !== 'removed') {
+            pullProjection(false);
+          }
+        });
+        env.window.addEventListener('pageshow', (e) => {
+          if (e && e.persisted && !state.demoMode && state.token && state.phase !== 'shielded' && state.phase !== 'removed') {
+            // BFCache restore: revalidate online before revealing cached private content
+            state.payload = null;
+            state.phase = 'validating';
+            render();
+            pullProjection(true);
+          }
+        });
+        env.window.addEventListener('pagehide', () => {
+          releaseWakeLock();
+        });
+        env.window.addEventListener('storage', (e) => {
+          if (state.demoMode) return;
+          if (e && e.key === CONFIG.tokenKey && !e.newValue && state.token) {
+            revokeAndPurge(false);
+          }
+        });
+      }
+
+      if (env.BroadcastChannel) {
+        try {
+          channel = new env.BroadcastChannel(CONFIG.channelName);
+          channel.onmessage = (e) => {
+            if (state.demoMode) return;
+            if (e && e.data && e.data.type === 'revoked' && e.data.origin === env.location.origin) {
+              revokeAndPurge(false);
+            }
+          };
+        } catch {
+          channel = null;
+        }
+      }
+    }
+
+    function startMinuteClock() {
+      if (minuteTimer) env.clearInterval(minuteTimer);
+      minuteTimer = env.setInterval(() => {
+        if (state.phase === 'fresh' || state.phase === 'offline' || state.phase === 'expired') {
+          if (!state.demoMode && state.payload) {
+            const parts = getHomeParts(currentNowMs(), state.payload.zone);
+            if (parts.dayKey !== state.payload.day) {
+              pullProjection(true);
+              return;
+            }
+          }
+          render();
+        }
+      }, 60000);
+    }
+
+    async function boot() {
+      setupListeners();
+      startBurnInTimer();
+      startMinuteClock();
+
+      const gotLock = await acquireTabLock();
+      if (!gotLock) {
+        state.phase = 'shielded';
+        releaseWakeLock();
+        render();
+        return;
+      }
+
+      if (isLiveOriginAllowed(env.location)) {
+        const savedToken = readStorage(CONFIG.tokenKey);
+        if (savedToken && TOKEN_RE.test(savedToken)) {
+          state.token = savedToken;
+          state.phase = 'validating';
+          render();
+          await pullProjection(true);
+          return;
+        }
+      }
+
+      state.phase = 'unpaired';
+      render();
+    }
+
+    function dispose() {
+      disposed = true;
+      stopTimersAndSocket();
+      if (burnInTimer) { env.clearInterval(burnInTimer); burnInTimer = null; }
+      if (minuteTimer) { env.clearInterval(minuteTimer); minuteTimer = null; }
+      releaseWakeLock();
+      if (channel) { try { channel.close(); } catch {} channel = null; }
+      if (lockRelease) { lockRelease(); lockRelease = null; }
+    }
+
+    return {
+      state,
+      boot,
+      dispose,
+      beginPairing,
+      pullProjection,
+      submitWorkAction,
+      submitRewardAction,
+      replayOutbox,
+      enterDemo,
+      revokeAndPurge,
+      expireLease,
+      render,
+      isNightActive,
+      isNightstandVisible,
+      acquireWakeLock,
+      releaseWakeLock
+    };
+  }
+
+  const exportsObj = {
+    CONFIG,
+    COPY,
+    BURN_IN_OFFSETS,
+    DEMO_FIXTURE_JSON,
+    DEMO_CLOCKS,
+    buildDemoVariant,
+    validateProjection,
+    validateFetchResponse,
+    isLiveOriginAllowed,
+    isNightMinute,
+    getRoutineSlot,
+    formatClock,
+    expandDayBuckets,
+    selectHeroEvent,
+    createWallController
+  };
+
+  if (global.__DOORHOOK_WALL_HARNESS__) {
+    global.__DOORHOOK_WALL_TEST__ = exportsObj;
+  } else if (global.document) {
+    const controller = createWallController();
+    if (global.document.readyState === 'loading') {
+      global.document.addEventListener('DOMContentLoaded', () => { controller.boot(); });
+    } else {
+      controller.boot();
+    }
+  }
+})(globalThis);
+</script>
+</body>
+</html>
