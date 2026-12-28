@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Terms of Use for Doorhook and Doorhook Plus household subscriptions, free trials, Founding Family Pass, and complimentary codes.">
+<title>Terms of Use · Doorhook</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B2%3C/text%3E%3C/svg%3E">
+<style>
+  /* Doorhook's archival palette, matched 1:1 with Shared/HubbubTheme.swift, plus Wave 25 Doorhook Plus WCAG AA tokens. */
+  :root {
+    --paper: #FBF7F0;
+    --card: #FFFFFF;
+    --sunken: #F3ECE1;
+    --ink: #2A211A;
+    --ink-soft: #6A5D51;
+    --hairline: #E8DECF;
+    --control-stroke: #8C7D6E;
+    --brand: #CF3F29;
+    --on-brand: #FFFFFF;
+    --brand-text: #B93622;
+    --shadow: rgba(42, 33, 26, 0.12);
+
+    --plus-surface: #FFFAF0;
+    --plus-ink: #243B35;
+    --plus-ink-soft: #465D55;
+    --plus-accent: #185849;
+    --plus-on-accent: #FFFFFF;
+    --brass-bg: #FBEFCF;
+    --brass-ink: #6E4700;
+    --brass-stroke: #9D6B00;
+
+    --coral: #FCE5E0;
+    --sunflower: #FBEFCF;
+    --mint: #DCF2E9;
+    --blueberry: #E1EAFB;
+    --caramel: #F4E8DD;
+    --sage: #E7F2DE;
+    --bubblegum: #FBE4ED;
+
+    --rounded: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #171310;
+      --card: #241E19;
+      --sunken: #100D0B;
+      --ink: #F8F0E4;
+      --ink-soft: #BBAD9C;
+      --hairline: #3A3129;
+      --control-stroke: #8E7F71;
+      --brand: #FF7A62;
+      --on-brand: #171310;
+      --brand-text: #FF9480;
+      --shadow: rgba(0, 0, 0, 0.50);
+
+      --plus-surface: #142A25;
+      --plus-ink: #FFFAF0;
+      --plus-ink-soft: #B9CEC4;
+      --plus-accent: #A6E6CC;
+      --plus-on-accent: #142A25;
+      --brass-bg: #43351A;
+      --brass-ink: #FFCB4D;
+      --brass-stroke: #F2BE4B;
+
+      --coral: #46271F;
+      --sunflower: #43351A;
+      --mint: #1B3A2E;
+      --blueberry: #212F4D;
+      --caramel: #3E2E21;
+      --sage: #25371A;
+      --bubblegum: #472536;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  [data-l="es"] { display: none; }
+  :root[lang="es"] [data-l="es"] { display: inline; }
+  :root[lang="es"] [data-l="en"] { display: none; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: var(--ink);
+    font: 500 1.0625rem/1.55 var(--rounded);
+    background-color: var(--paper);
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: -120px;
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--card);
+    border: 1.5px solid var(--control-stroke);
+    border-radius: 999px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .skip-link:focus { top: 12px; }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: max(12px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 56px max(18px, env(safe-area-inset-left));
+  }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .topbar__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .lang {
+    display: inline-flex;
+    padding: 3px;
+    background: var(--sunken);
+    border: 1.5px solid var(--control-stroke);
+    border-radius: 999px;
+  }
+  .lang button {
+    min-width: 48px;
+    min-height: 44px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lang button[aria-pressed="true"] {
+    color: var(--ink);
+    background: var(--card);
+    box-shadow: 0 1px 3px var(--shadow);
+  }
+
+  h1, h2, h3, p, ul, ol { margin: 0; }
+  h1 {
+    font-size: clamp(1.75rem, 6.5vw, 2.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  h2 { font-size: 1.3rem; font-weight: 800; line-height: 1.25; }
+  h3 { font-size: 1.0625rem; font-weight: 800; line-height: 1.3; }
+  a { color: var(--brand-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+  .lede { margin-top: 10px; font-size: 1.125rem; color: var(--ink-soft); }
+  .updated { margin-top: 8px; font-size: 0.94rem; color: var(--ink-soft); }
+
+  .promise {
+    margin-top: 16px;
+    padding: 14px 16px;
+    color: var(--plus-ink);
+    background: var(--plus-surface);
+    border: 1.5px solid var(--plus-accent);
+    border-radius: 16px;
+    font-weight: 700;
+  }
+  .promise__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--brass-ink);
+    background: var(--brass-bg);
+    border: 1.5px solid var(--brass-stroke);
+    border-radius: 999px;
+  }
+  .promise p { color: var(--plus-ink-soft); margin-top: 4px; font-weight: 500; }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+    margin-top: 18px;
+  }
+  nav li + li { margin-top: 0; }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--card);
+    border: 1.5px solid var(--control-stroke);
+    border-radius: 999px;
+    overflow-wrap: anywhere;
+  }
+  nav a:hover { background: var(--sunken); }
+
+  section {
+    margin-top: 18px;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+    box-shadow: 0 3px 10px var(--shadow);
+  }
+  @media (prefers-color-scheme: dark) {
+    section {
+      box-shadow: inset 0 1px 0 rgba(248, 240, 228, 0.08), 0 3px 10px var(--shadow);
+    }
+  }
+  section > * + * { margin-top: 12px; }
+  section h2 { display: flex; align-items: center; gap: 12px; }
+  .badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    background: var(--tint);
+  }
+  ul, ol { padding-left: 1.3em; }
+  li + li { margin-top: 8px; }
+  li::marker { color: var(--ink-soft); font-weight: 800; }
+  .aside {
+    padding: 12px 14px;
+    background: var(--sunken);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+  }
+
+  footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  footer p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 10px;
+  }
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 8px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--paper);
+  }
+  button:disabled, [aria-disabled="true"] {
+    opacity: 1;
+    background: var(--sunken);
+    color: var(--ink-soft);
+    border: 1.5px solid var(--control-stroke);
+  }
+
+  @media (prefers-contrast: more) {
+    section, nav a, .lang, .skip-link, button, .promise, .promise__pill { border: 2px solid var(--ink); box-shadow: none; }
+    :focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px var(--paper);
+    }
+  }
+  @media (forced-colors: active) {
+    :focus-visible { outline: 3px solid Highlight; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    :root {
+      --paper: #FFFFFF;
+      --card: #FFFFFF;
+      --sunken: #F3ECE1;
+      --ink: #2A211A;
+      --ink-soft: #6A5D51;
+      --hairline: #E8DECF;
+      --control-stroke: #8C7D6E;
+      --brand: #CF3F29;
+      --on-brand: #FFFFFF;
+      --brand-text: #B93622;
+      --shadow: transparent;
+    }
+    body { background: #FFFFFF; font-size: 11pt; }
+    .skip-link, .topbar .lang, nav { display: none !important; }
+    section { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+    @page { margin: 14mm; }
+  }
+</style>
+<script>
+  (function (root) {
+    var asked = /[?&#]lang=(en|es)(?:&|$)/i.exec(window.location.hash) || /[?&#]lang=(en|es)(?:&|$)/i.exec(window.location.search);
+    var picked = asked ? asked[1].toLowerCase() : "";
+    try { picked = picked || window.localStorage.getItem("doorhook.lang") || ""; } catch (error) { /* Storage unavailable. */ }
+    if (picked !== "en" && picked !== "es") picked = /^es\b/i.test(navigator.language || "") ? "es" : "en";
+    root.lang = picked;
+  })(document.documentElement);
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main-content"><span data-l="en">Skip to main content</span><span data-l="es">Ir al contenido principal</span></a>
+
+<div class="wrap">
+  <header>
+    <div class="topbar">
+      <span class="topbar__brand">Doorhook</span>
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button type="button" data-lang="en" lang="en" aria-label="EN (English)" aria-pressed="false">EN</button>
+        <button type="button" data-lang="es" lang="es" aria-label="ES (Español)" aria-pressed="false">ES</button>
+      </div>
+    </div>
+    <h1><span data-l="en">Terms of Use</span><span data-l="es">Términos de uso</span></h1>
+    <p class="lede"><span data-l="en">Plain terms for Doorhook, Doorhook Plus household passes, free trials, Founding Family passes, and complimentary codes.</span><span data-l="es">Términos claros para Doorhook, los pases de hogar Doorhook Plus, las pruebas gratis, el Pase de Familia Fundadora y los códigos de cortesía.</span></p>
+    <p class="updated"><span data-l="en">Effective December 28, 2026</span><span data-l="es">Vigente desde el 28 de diciembre de 2026</span></p>
+    <div class="promise">
+      <span class="promise__pill"><span aria-hidden="true">🏠</span> <span data-l="en">Doorhook Plus</span><span data-l="es">Doorhook Plus</span></span>
+      <div><span data-l="en">One pass for the whole house. Never per person, never ads.</span><span data-l="es">Un pase para toda la casa. Nunca por persona, nunca con anuncios.</span></div>
+      <p><span data-l="en">Free essentials for every household. One optional Doorhook Plus pass covers everyone. No ads.</span><span data-l="es">Funciones esenciales gratis para cada hogar. Un pase opcional de Doorhook Plus incluye a todos. Sin anuncios.</span></p>
+    </div>
+    <nav id="page-nav" aria-label="On this page">
+      <ul>
+        <li><a href="#overview"><span data-l="en">Household scope</span><span data-l="es">Alcance del hogar</span></a></li>
+        <li><a href="#free"><span data-l="en">Free forever</span><span data-l="es">Gratis para siempre</span></a></li>
+        <li><a href="#subscriptions"><span data-l="en">Subscriptions &amp; trial</span><span data-l="es">Suscripciones y prueba</span></a></li>
+        <li><a href="#billing"><span data-l="en">Apple billing &amp; leaving</span><span data-l="es">Cobros de Apple y salida</span></a></li>
+        <li><a href="#founding"><span data-l="en">Founding Pass &amp; codes</span><span data-l="es">Pase Fundador y códigos</span></a></li>
+        <li><a href="#privacy"><span data-l="en">Privacy &amp; no ads</span><span data-l="es">Privacidad y sin anuncios</span></a></li>
+        <li><a href="#contact"><span data-l="en">Contact</span><span data-l="es">Contacto</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="overview">
+      <h2><span class="badge" style="--tint: var(--caramel)" aria-hidden="true">🏡</span><span data-l="en">Using Doorhook &amp; household scope</span><span data-l="es">Uso de Doorhook y alcance del hogar</span></h2>
+      <p><span data-l="en">By using Doorhook or purchasing Doorhook Plus, you agree to these Terms of Use and our <a href="https://doorhook.app/privacy">Privacy Policy</a>. If you use Doorhook on an Apple device, Apple’s standard App Store terms also apply to your App Store transactions.</span><span data-l="es">Al usar Doorhook o comprar Doorhook Plus, aceptas estos Términos de uso y nuestra <a href="https://doorhook.app/privacy?lang=es">Política de privacidad</a>. Si usas Doorhook en un dispositivo Apple, también aplican las condiciones del App Store de Apple a tus compras.</span></p>
+      <ul>
+        <li><span data-l="en"><strong>One pass per household:</strong> Doorhook Plus covers one household at a time—including every parent, child, Wall Display, and relative within their existing household permissions. Apple Family Sharing is not required.</span><span data-l="es"><strong>Un pase por hogar:</strong> Doorhook Plus cubre a un hogar completo—papás, hijos, Pizarrón de pared y parientes dentro de sus permisos actuales. No necesitas Compartir en Familia de Apple.</span></li>
+        <li><span data-l="en"><strong>Separate homes stay separate:</strong> Linking your home to a grandparent’s or sibling’s home does not confer Doorhook Plus onto the other home, and never widens access or shares billing details with guests.</span><span data-l="es"><strong>Cada hogar es independiente:</strong> Conectar tu hogar con el hogar de abuelos o hermanos no transfiere Doorhook Plus al otro hogar, ni amplía permisos ni comparte datos de pago con invitados.</span></li>
+        <li><span data-l="en"><strong>Verified parents only:</strong> Only a verified parent administrator of a household may view pricing, purchase, restore, redeem codes, or manage Doorhook Plus. Children, relatives, web guests, and Wall Board displays never see purchase prompts.</span><span data-l="es"><strong>Solo papás verificados:</strong> Únicamente un papá o mamá verificado del hogar puede ver precios, comprar, restaurar, canjear códigos o administrar Doorhook Plus. Niños, parientes, visitas web y Pizarrones de pared nunca ven avisos de compra.</span></li>
+      </ul>
+    </section>
+
+    <section id="free">
+      <h2><span class="badge" style="--tint: var(--mint)" aria-hidden="true">🌿</span><span data-l="en">What stays free forever</span><span data-l="es">Lo que sigue gratis para siempre</span></h2>
+      <p><span data-l="en">Every household keeps core Doorhook features free without advertising: Calendar, Today, typed Quick Add, iCal and Apple Calendar busy blocks, tonight’s dinner and Meal Library, shared groceries, chores, basic Star Jar, household cloud sync, Family Table chat, relative web boards, RSVPs, potluck lists, guest chat, widgets, Live Activity, Apple Watch, English and Spanish, safety and check-in controls, local Wall Board preview, and 3 Smart Reading scans per household per calendar month.</span><span data-l="es">Cada hogar conserva gratis y sin anuncios las funciones esenciales de Doorhook: Calendario, Hoy, Agregar rápido escribiendo, bloques de iCal y Calendario de Apple, cena de hoy y recetario, lista del súper, quehaceres, frasco de estrellas básico, nube familiar, chat de Mesa familiar, tableros web para parientes, confirmaciones RSVP, listas para llevar comida, chat de invitados, widgets, Actividad en vivo, Apple Watch, español e inglés, avisos y seguridad, vista previa local del Pizarrón de pared y 3 lecturas inteligentes por hogar cada mes calendario.</span></p>
+      <p class="aside"><span data-l="en"><strong>If Plus ends, your family’s data stays yours.</strong> Saved dinners, plans, photos, existing home connections, and saved reward coupons remain readable and usable under the free plan. Doorhook never deletes household data or forces an exit from safety controls when a subscription lapses.</span><span data-l="es"><strong>Si termina Plus, los datos de tu familia siguen siendo tuyos.</strong> Tus cenas, planes, fotos, conexiones actuales y cupones de premios guardados siguen disponibles en el plan gratis. Doorhook nunca borra los datos del hogar ni te saca de los controles de seguridad cuando vence una suscripción.</span></p>
+    </section>
+
+    <section id="subscriptions">
+      <h2><span class="badge" style="--tint: var(--blueberry)" aria-hidden="true">📅</span><span data-l="en">Doorhook Plus subscriptions, 14-day free trial &amp; auto-renewal</span><span data-l="es">Suscripciones de Doorhook Plus, prueba gratis de 14 días y renovación automática</span></h2>
+      <p><span data-l="en">Doorhook Plus unlocks paired Wall Board / dedicated iPad displays, unlimited on-device Smart Reading scans, connecting additional households, creating new custom Reward Coupons, and the Plan Our Week multi-night planner.</span><span data-l="es">Doorhook Plus desbloquea la vinculación de pantallas o iPad dedicado para el Pizarrón de pared, lecturas inteligentes ilimitadas en tu dispositivo, conectar hogares adicionales, crear nuevos cupones de premios y Planear la semana para varias noches.</span></p>
+      <ul>
+        <li><span data-l="en"><strong>Monthly plan (<code>doorhook.plus.monthly</code>):</strong> Auto-renewable monthly subscription (US reference price $4.99/month). Billed at confirmation. No free trial.</span><span data-l="es"><strong>Plan mensual (<code>doorhook.plus.monthly</code>):</strong> Suscripción mensual con renovación automática (precio de referencia en EE. UU.: $4.99 USD/mes). Se cobra al confirmar. Sin prueba gratis.</span></li>
+        <li><span data-l="en"><strong>Annual plan (<code>doorhook.plus.annual</code>):</strong> Auto-renewable annual subscription (US reference price $39.99/year). Includes a <strong>14-day free trial</strong> for eligible new subscribers only, as determined by Apple. After the trial, the subscription renews annually unless canceled at least 24 hours before the trial ends.</span><span data-l="es"><strong>Plan anual (<code>doorhook.plus.annual</code>):</strong> Suscripción anual con renovación automática (precio de referencia en EE. UU.: $39.99 USD/año). Incluye una <strong>prueba gratis de 14 días</strong> solo para suscriptores nuevos elegibles, según Apple. Al terminar la prueba, se renueva cada año salvo que canceles al menos 24 horas antes de que termine la prueba.</span></li>
+        <li><span data-l="en"><strong>Localized storefront pricing:</strong> Prices shown in the App Store are billed in your local currency and confirmed by Apple before you pay.</span><span data-l="es"><strong>Precios locales:</strong> El App Store muestra y cobra el precio exacto en tu moneda local antes de confirmar la compra.</span></li>
+        <li><span data-l="en"><strong>Auto-renewal terms:</strong> Apple charges your Apple Account at confirmation or when your free trial ends. Your subscription renews automatically unless you cancel at least 24 hours before the current period ends. Apple charges for renewal within the last 24 hours of that period.</span><span data-l="es"><strong>Renovación automática:</strong> Apple cobra a tu cuenta de Apple al confirmar la compra o al terminar la prueba gratis. La suscripción se renueva automáticamente, salvo que canceles al menos 24 horas antes de que termine el periodo actual. Apple cobra la renovación en las últimas 24 horas de ese periodo.</span></li>
+      </ul>
+    </section>
+
+    <section id="billing">
+      <h2><span class="badge" style="--tint: var(--coral)" aria-hidden="true">🧾</span><span data-l="en">Apple billing, cancellation, refunds &amp; leaving a household</span><span data-l="es">Cobros de Apple, cancelación, reembolsos y salir del hogar</span></h2>
+      <ul>
+        <li><span data-l="en"><strong>Manage or cancel with Apple:</strong> You can manage or cancel a subscription anytime in your <a href="https://apps.apple.com/account/subscriptions">Apple Account Subscriptions</a> or from <strong>Settings → Doorhook Plus → Manage Subscription</strong>.</span><span data-l="es"><strong>Administra o cancela con Apple:</strong> Puedes administrar o cancelar tu suscripción cuando quieras en <a href="https://apps.apple.com/account/subscriptions">Suscripciones de tu cuenta de Apple</a> o desde <strong>Ajustes → Doorhook Plus → Administrar suscripción</strong>.</span></li>
+        <li><span data-l="en"><strong>Refunds:</strong> All App Store payments and refund requests are processed by Apple under App Store policies. If Apple issues a refund or revocation, the associated household grant ends upon verification.</span><span data-l="es"><strong>Reembolsos:</strong> Todos los cobros y solicitudes de reembolso del App Store los procesa Apple según sus políticas. Si Apple aprueba un reembolso o revocación, el acceso asociado del hogar termina al confirmarse.</span></li>
+        <li><span data-l="en"><strong>Leaving or deleting a household:</strong> Leaving a household or deleting your Doorhook account does <em>not</em> cancel your Apple subscription automatically. If you leave, the household remains covered through the paid period (and retains a Founding Family Pass), while you can cancel renewal directly with Apple without accessing family data.</span><span data-l="es"><strong>Salir o borrar un hogar:</strong> Salir de un hogar o borrar tu cuenta de Doorhook <em>no</em> cancela automáticamente tu suscripción con Apple. Si sales, el hogar mantiene acceso durante el periodo pagado (y conserva un Pase de Familia Fundadora), y tú puedes cancelar la renovación directo con Apple sin ver datos de la familia.</span></li>
+        <li><span data-l="en"><strong>Restoring on a new phone:</strong> Recover your household and sign in with the same verified Doorhook account and purchasing Apple Account, then tap <strong>Restore Purchases</strong>. Purchases are tied to your household binding and are not silently transferred to another home.</span><span data-l="es"><strong>Restaurar en un teléfono nuevo:</strong> Recupera tu hogar e inicia sesión con la misma cuenta verificada de Doorhook y la cuenta de Apple que compró Plus; luego toca <strong>Restaurar compras</strong>. Las compras se vinculan a tu hogar y no se transfieren automáticamente a otro hogar.</span></li>
+      </ul>
+    </section>
+
+    <section id="founding">
+      <h2><span class="badge" style="--tint: var(--sunflower)" aria-hidden="true">🏅</span><span data-l="en">Founding Family Pass &amp; complimentary / offer codes</span><span data-l="es">Pase de Familia Fundadora y códigos de cortesía u oferta</span></h2>
+      <ul>
+        <li><span data-l="en"><strong>Founding Family Pass (<code>doorhook.plus.founding_lifetime</code>):</strong> A one-time non-consumable purchase (US reference price $79.99 once) granting lifetime Doorhook Plus access for one household for the life of the Doorhook service, with no recurring renewal. Limited to the first 1,000 paid households. Buying a one-time pass does not automatically cancel an existing recurring subscription; cancel any recurring plan separately with Apple.</span><span data-l="es"><strong>Pase de Familia Fundadora (<code>doorhook.plus.founding_lifetime</code>):</strong> Compra única no consumible (precio de referencia en EE. UU.: $79.99 USD una sola vez) que da acceso de por vida a Doorhook Plus para un hogar mientras el servicio de Doorhook opere, sin renovación. Disponible para los primeros 1,000 hogares de pago. Comprar el pase único no cancela automáticamente una suscripción recurrente; cancela cualquier plan recurrente por separado con Apple.</span></li>
+        <li><span data-l="en"><strong>Complimentary Founding Family households:</strong> Households created before Doorhook Plus launch activation receive complimentary Founding Family status for that household at no charge and without consuming any of the 1,000 paid pass slots.</span><span data-l="es"><strong>Hogares de Familia Fundadora de cortesía:</strong> Los hogares creados antes de la activación de Doorhook Plus reciben estatus de Familia Fundadora sin costo para ese hogar y sin ocupar ninguno de los 1,000 pases de pago.</span></li>
+        <li><span data-l="en"><strong>Founding Codes &amp; Apple Offer Codes:</strong> Verified parents may apply eligible Doorhook Founding Codes or redeem Apple Offer Codes inside <strong>Settings → Doorhook Plus</strong>. Codes are single-household, non-transferable, have no cash value, and may expire or be limited by availability. Apple Offer Codes are also subject to Apple’s offer-code eligibility and renewal terms.</span><span data-l="es"><strong>Códigos de fundador y códigos de oferta de Apple:</strong> Los papás verificados pueden aplicar códigos de fundador elegibles o canjear códigos de oferta de Apple en <strong>Ajustes → Doorhook Plus</strong>. Los códigos son para un solo hogar, intransferibles, sin valor en efectivo y sujetos a vigencia y disponibilidad. Los códigos de oferta de Apple también se rigen por las condiciones de elegibilidad y renovación de Apple.</span></li>
+      </ul>
+    </section>
+
+    <section id="privacy">
+      <h2><span class="badge" style="--tint: var(--sage)" aria-hidden="true">🔒</span><span data-l="en">Privacy, family safety &amp; our no-ads promise</span><span data-l="es">Privacidad, seguridad familiar y nuestra promesa sin anuncios</span></h2>
+      <p><span data-l="en">Doorhook has <strong>no advertisements</strong> and never sells or shares your family’s calendar, chats, groceries, photos, or child names for advertising. Billing reconciliation uses a server-minted pseudonymous household identifier and never sends family content to our billing processor.</span><span data-l="es">Doorhook <strong>no tiene anuncios</strong> y nunca vende ni comparte el calendario, los chats, el súper, las fotos ni los nombres de tus hijos para publicidad. La verificación de pagos usa un identificador seudónimo del hogar creado en el servidor y nunca envía contenido familiar al procesador de pagos.</span></p>
+      <p><span data-l="en">When you delete a household in <strong>Settings → Account</strong>, Doorhook removes your family content and active subscription bindings while keeping only minimal pseudonymous receipt and capacity records needed to prevent duplicate grants. Read full details in our <a href="https://doorhook.app/privacy#delete">Privacy Policy</a>.</span><span data-l="es">Cuando borras un hogar en <strong>Ajustes → Cuenta</strong>, Doorhook elimina el contenido de tu familia y los vínculos activos de suscripción, conservando solo registros seudónimos mínimos de recibos y cupo necesarios para evitar duplicados. Consulta todos los detalles en nuestra <a href="https://doorhook.app/privacy?lang=es#delete">Política de privacidad</a>.</span></p>
+    </section>
+
+    <section id="contact">
+      <h2><span class="badge" style="--tint: var(--bubblegum)" aria-hidden="true">✉️</span><span data-l="en">Changes &amp; contact</span><span data-l="es">Cambios y contacto</span></h2>
+      <p><span data-l="en">We may update these Terms from time to time as Doorhook evolves. Material changes will be reflected by the effective date above. Questions about Doorhook Plus, Founding Family passes, or codes? Email <a href="mailto:support@doorhook.app">support@doorhook.app</a> or visit <a id="inline-support" href="support.html">Support &amp; quick start</a>.</span><span data-l="es">Podemos actualizar estos Términos de vez en cuando conforme evolucione Doorhook. Los cambios relevantes se reflejarán en la fecha de vigencia de arriba. ¿Tienes dudas sobre Doorhook Plus, el Pase de Familia Fundadora o algún código? Escribe a <a href="mailto:support@doorhook.app">support@doorhook.app</a> o visita <a id="inline-support-es" href="support.html?lang=es">Ayuda y primeros pasos</a>.</span></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a id="footer-support" href="support.html"><span data-l="en">Support</span><span data-l="es">Ayuda</span></a>
+      <span aria-hidden="true">·</span>
+      <a id="footer-privacy" href="https://doorhook.app/privacy"><span data-l="en">Privacy Policy</span><span data-l="es">Política de privacidad</span></a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:support@doorhook.app">support@doorhook.app</a>
+    </p>
+  </footer>
+</div>
+
+<script>
+(function (global) {
+  "use strict";
+
+  var root = document.documentElement;
+  var nav = document.getElementById("page-nav");
+  var privacyLink = document.getElementById("footer-privacy");
+  var supportLink = document.getElementById("footer-support");
+  var langButtons = Array.prototype.slice.call(document.querySelectorAll(".lang button"));
+  var lang = root.lang === "es" ? "es" : "en";
+
+  function applyLanguage(next, persistChoice) {
+    lang = next === "es" ? "es" : "en";
+    root.lang = lang;
+    document.title = lang === "es"
+      ? "Términos de uso · Doorhook"
+      : "Terms of Use · Doorhook";
+    if (nav) nav.setAttribute("aria-label", lang === "es" ? "En esta página" : "On this page");
+    if (privacyLink) privacyLink.href = lang === "es" ? "https://doorhook.app/privacy?lang=es" : "https://doorhook.app/privacy";
+    if (supportLink) supportLink.href = lang === "es" ? "support.html?lang=es" : "support.html";
+    langButtons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.getAttribute("data-lang") === lang));
+    });
+    if (persistChoice) {
+      try { window.localStorage.setItem("doorhook.lang", lang); } catch (error) { /* Storage unavailable. */ }
+      try {
+        var place = window.location;
+        var combined = (place.search || "") + (place.hash || "");
+        var updated = combined.replace(/([?&#]lang=)[^&#]*/gi, "$1" + lang);
+        if (updated !== combined && window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", place.pathname + updated);
+        }
+      } catch (error) { /* Ignore file:// replaceState restrictions. */ }
+    }
+  }
+
+  langButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      applyLanguage(button.getAttribute("data-lang"), true);
+    });
+  });
+
+  applyLanguage(lang, false);
+
+  if (global.__DOORHOOK_TERMS_HARNESS__) {
+    global.__DOORHOOK_TERMS_TEST__ = {
+      getLanguage: function () { return lang; },
+      setLanguage: function (next) { applyLanguage(next, true); }
+    };
+  }
+})(typeof globalThis !== "undefined" ? globalThis : window);
+</script>
+</body>
+</html>
