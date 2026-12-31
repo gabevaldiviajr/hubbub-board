@@ -1080,7 +1080,7 @@
     margin: 0;
     list-style: none;
   }
-  /* Actual Fridge Notes keep their gentle handmade tilt. */
+  /* Family notes keep their gentle handmade tilt. */
   .fridge-note {
     padding: 14px;
     font-family: var(--handwritten);
@@ -1664,7 +1664,7 @@
     <section aria-labelledby="notes-title" id="notes-section" hidden>
       <div class="section-head">
         <span class="emoji" aria-hidden="true">📝</span>
-        <h2 id="notes-title"><span data-l="en">Fridge Notes</span><span data-l="es">Notitas del refri</span></h2>
+        <h2 id="notes-title"><span data-l="en">Family Notes</span><span data-l="es">Notas de la familia</span></h2>
       </div>
       <ul class="fridge-notes" id="notes"></ul>
     </section>
@@ -4788,7 +4788,7 @@
         return JSON.parse(JSON.stringify(value, function (key, part) { return part && part.en && part.es ? t(part.en, part.es) : part; }));
       }
       function snapshot() {
-        return copy({ familyName: "Valdivia", timeZoneID: browserZone() || "UTC", web_guest_chat_enabled: true, event: event });
+        return copy({ familyName: "Marlowe", timeZoneID: browserZone() || "UTC", web_guest_chat_enabled: true, event: event });
       }
 
       function server(name, body) {
